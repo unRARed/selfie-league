@@ -1,0 +1,2 @@
+collect: rails runner Evidence::Collector.run
+submit: rails runner Evidence::Submitter.run
