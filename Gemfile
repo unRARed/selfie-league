@@ -39,6 +39,8 @@ gem "slim-rails"
 # Factory Bot for test data
 gem 'factory_bot_rails'
 
+gem "aws-sdk-s3", require: false
+
 gem 'active_storage_base64'
 
 gem 'listen'
