@@ -16,7 +16,7 @@ module Evidence
         ) unless @@platform.present?
         `ffmpeg #{ffmpeg_flags} #{FFMPEG_DEFAULTS} #{
           Rails.root.join("tmp/evidence")
-        }/#{Time.current.strftime('%Y-%m-%d--%H%M-UTC')}.jpg`
+        }/#{Time.current.strftime('%Y-%m-%d_%H-%M-%S-UTC')}.jpg`
         sleep (10..30).to_a.sample
       end
     end
