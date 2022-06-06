@@ -13,27 +13,10 @@ ruby:
  #         .c-score__user-profile-initials = score.profile.initials
  #         .c-score__user-profile-selfie = score.profile.selfie
 
-- @scores.group_by(&:venue).each do |venue_scores|
-  h3 = venue_scores[0]
-  - venue_scores[1].group_by(&:title).each do |title_scores|
-    h4 = title_scores[0]
-    = image_tag url_for(title_scores[1].first.evidence),
-      width: "100%"
-    table class="c-table c-table--striped c-table--condensed"
-      thead class="c-table__head"
-        tr class="c-table__row c-table__row--heading"
-          th class="c-table__cell" &nbsp;
-          th class="c-table__cell" Set By
-          th class="c-table__cell" Score
-          th class="c-table__cell" Recorded On
-      tbody class="c-table__body"
-        - title_scores[1].each_with_index do |score, index|
-          tr class="c-table__row"
-            - if index == 0
-              td class="c-table__cell" Grand Champ
-            - else
-              td class="c-table__cell" = index
-            td class="c-table__cell" = score.profile.initials
-            td class="c-table__cell"
-              = number_to_human(score.value, precision: 3)
-            td class="c-table__cell" = score.created_at.strftime("%b %d, %y")
+- @scores.group_by(&:venue).each do |venue, venue_scores|
+  h3 = venue
+  .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
+    - venue_scores.group_by(&:title).each do |title, title_scores|
+      .o-grid__cell class="o-grid__cell--width-50@medium"
+        h4 = title
+        = render partial: "table", locals: { scores: title_scores }

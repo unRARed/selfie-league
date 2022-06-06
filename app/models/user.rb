@@ -8,8 +8,4 @@ class User < ApplicationRecord
   has_many :scores,
     :through => :profile
 
-  def profile
-    [] # TODO - gen profile with bio, avatar and initials
-        # maybe also move the scores link here
-  end
 end

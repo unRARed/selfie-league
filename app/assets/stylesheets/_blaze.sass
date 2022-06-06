@@ -181,3 +181,63 @@ button:not(.c-button)
     background-color: $blue
   &.c-alert--alert
     background-color: $red
+
+////////////
+// TABLES //
+////////////
+.c-table--striped:not(.c-table__row--heading)
+  .c-table__row:nth-of-type(even)
+    background-color: darken($gray, 25%)
+    &.c-table__row--winner
+      border-bottom: 4px solid $pink
+      border-left: 4px solid $pink
+      border-right: 4px solid $pink
+      background-color: darken($pink, 30%)
+      color: white
+      font-weight: bold
+
+.c-table.c-table--striped
+  .c-table__row.c-table__row:nth-of-type(odd)
+    &.c-table__row--winner
+      background-color: darken($pink, 30%)
+      color: white
+      font-weight: bold
+      border-top: 4px solid $pink
+      border-left: 4px solid $pink
+      border-right: 4px solid $pink
+    &.c-table__row--evidence
+      background-color: darken($black, 10%)
+      padding-left: 10%
+      padding-right: 10%
+      position: relative
+      &:before
+        content: ''
+        position: absolute
+        background-image: linear-gradient(to left, rgba(255,0,0,0), darken($black, 20%) 80%)
+        width: 50%
+        height: 100%
+        left: 0
+      &:after
+        content: ''
+        position: absolute
+        background-image: linear-gradient(to right, rgba(255,0,0,0), darken($black, 20%) 80%)
+        width: 50%
+        height: 100%
+        right: 0
+      .c-table__cell
+        background-size: cover
+        min-height: 200px
+        background-position: center
+        background-image: var(--bg)
+
+
+@media screen and (max-width: 768px)
+  .c-table.c-table--striped
+    .c-table__row.c-table__row:nth-of-type(odd)
+      &.c-table__row--evidence
+        padding-left: 10%
+        padding-right: 10%
+        &:before
+          background-image: linear-gradient(to left, rgba(255,0,0,0), darken($black, 20%) 90%)
+        &:after
+          background-image: linear-gradient(to right, rgba(255,0,0,0), darken($black, 20%) 90%)

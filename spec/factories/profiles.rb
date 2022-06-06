@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :profile do
-    initials { ("A".."Z").to_a.sample(3).join }
+    initials { Faker::Name.initials }
 
     trait :with_name do
       first_name { Faker::Name.first_name }

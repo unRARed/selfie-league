@@ -11,6 +11,7 @@ class Score < ApplicationRecord
       where.not(value: nil).
       where.not(title: nil).
       where.not(venue: nil).
-      where.not(profile: nil)
+      where.not(profile: nil).
+      order("value DESC")
   }
 end

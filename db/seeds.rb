@@ -5,7 +5,15 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+users = []
+12.times do
+  user = FactoryBot.create(:user)
+  user.create_profile FactoryBot.attributes_for(:profile)
+  users << user
+end
 
-user = FactoryBot.create(:user)
-profile = user.create_profile FactoryBot.attributes_for(:profile)
-profile.scores.create FactoryBot.attributes_for(:score)
+4.times do
+  users.sample(5).each do |user|
+    user.profile.scores.create FactoryBot.attributes_for(:score)
+  end
+end
