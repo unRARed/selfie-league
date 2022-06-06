@@ -1,0 +1,36 @@
+.o-grid.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
+  .o-grid__cell(
+    class="o-grid__cell--width-60@medium o-grid__cell--offset-20@medium"
+  )
+    fieldset.o-fieldset
+      .o-fieldset__legend
+        h2 Log in
+    = form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
+      .o-form-element
+        .c-label = f.label :email
+        = f.email_field :email, autofocus: true, autocomplete: "email",
+          class: 'c-field'
+        .c-label = f.label :password
+        = f.password_field :password, autocomplete: "current-password",
+          class: 'c-field'
+      - if devise_mapping.rememberable?
+        .o-form-element
+          label(
+            for="user_remember_me"
+            class="c-toggle"
+          )
+            | Remember me?
+            = f.check_box :remember_me
+            div class="c-toggle__track"
+              div class="c-toggle__handle"
+      .actions
+        = f.submit "Log in", data: { turbo: false },
+          class: "c-button c-button--primary"
+        p
+          span> Don’t have an account, yet?
+          = link_to "Sign up", new_registration_path(resource_name)
+          span .
+        p
+          span> If you have forgotten your password, you can
+          = link_to "request a new one", new_password_path(resource_name)
+          span .

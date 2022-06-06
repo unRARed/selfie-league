@@ -5,6 +5,7 @@ class CreateScores < ActiveRecord::Migration[7.0]
       t.string :title
       t.string :venue
       t.boolean :is_public
+      t.references :profile, index: true, null: true
 
       t.timestamps
     end

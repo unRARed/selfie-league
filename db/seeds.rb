@@ -5,3 +5,7 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+
+user = FactoryBot.create(:user)
+profile = user.create_profile FactoryBot.attributes_for(:profile)
+profile.scores.create FactoryBot.attributes_for(:score)

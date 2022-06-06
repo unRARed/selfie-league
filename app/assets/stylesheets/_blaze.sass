@@ -1,0 +1,183 @@
+/*************/
+/* Variables */
+/*************/
+:root,
+:host
+  /* Screen widths */
+  --screen-limit-xsmall: 20em
+  --screen-limit-small: 30em
+  --screen-limit-medium: 48em
+  --screen-limit-large: 64em
+  --screen-limit-xlarge: 78em
+  --screen-limit-super: 116em
+
+  /* Spacing */
+  --spacing-super: 3em
+  --spacing-xlarge: 2em
+  --spacing-large: 1.5em
+  --spacing-medium: 1em
+  --spacing-small: 0.5em
+  --spacing-xsmall: 0.25em
+  --spacing-tiny: 0.125em
+
+  /* Grid */
+  --grid-gutter: 1em
+
+  /* Colors */
+  --color-default: $gray
+  --color-quiet: #a6a6bf
+  --color-text: #000
+  --color-dark: #eee
+  --color-background: #f9f9f9
+  --color-light: #fdfdfd
+  --color-link: #4267ff
+  --color-outline: #4267ff
+  --color-brand: #2c3e50
+  --color-info: #4267ff
+  --color-warning: #ffa500
+  --color-success: #088a05
+  --color-error: #ee0202
+  --color-highlight: #ffef14
+  --color-disabled: var(--color-default)
+  --color-disabled-background: #f2f2f4
+  --color-transparent: transparent
+
+  /* Borders */
+  --border-width: 1px
+  --border-style: solid
+  --border-color: var(--color-default)
+  --border-radius: 4px
+  --border-radius-rounded: 30em
+
+  /* Box shadows */
+  --box-shadow: 0 0 1px rgb(0 0 0 / 60%)
+  --box-shadow-high: 0 5px 10px -3px rgb(0 0 0 / 40%)
+  --box-shadow-higher: 0 10px 25px -4px rgb(0 0 0 / 40%)
+  --box-shadow-highest: 0 20px 55px -8px rgb(0 0 0 / 40%)
+
+  /* Focus styles */
+  --border-color-focus: var(--color-outline)
+  --box-shadow-focus: inset 0 0 0 1px var(--color-outline)
+
+  /* Disabled */
+  --disabled-opacity: 0.5
+
+  /* Z Indexes */
+  --z-over-content: 100
+  --z-over-control: 200
+  --z-over-page: 300
+  --z-over-screen: 400
+  --z-over-everything: 500
+
+  /* Typography */
+  --text-font-family-sans-serif: sans-serif
+  --text-font-family-serif: serif
+  --text-font-family-mono: monospace
+  --text-font-family: var(--text-font-family-sans-serif)
+  --text-font-size-super: 2em
+  --text-font-size-xlarge: 1.5em
+  --text-font-size-large: 1.25em
+  --text-font-size-medium: 1em
+  --text-font-size-small: 0.8em
+  --text-font-size-xsmall: 0.67em
+  --text-font-weight: normal
+  --text-font-weight-heavy: bold
+  --text-line-height: 1.55
+
+/***********/
+/* Library */
+/***********/
+@import "@blaze/css/src/scss/mixins/_components.buttons.scss"
+@import "@blaze/css/src/scss/mixins/_components.inputs.scss"
+@import "@blaze/css/src/scss/mixins/_objects.grid.scss"
+@import "@blaze/css/src/scss/mixins/_tools.mediaqueries.scss"
+@import "@blaze/css/src/scss/mixins/_utilities.alignment.scss"
+@import "@blaze/css/src/scss/mixins/_utilities.states.scss"
+@import "@blaze/css/src/scss/mixins/_utilities.visibility.scss"
+@import "@blaze/css/src/scss/_components.addresses.scss"
+@import "@blaze/css/src/scss/_components.alerts.scss"
+@import "@blaze/css/src/scss/_components.avatars.scss"
+@import "@blaze/css/src/scss/_components.back-to-top.scss"
+@import "@blaze/css/src/scss/_components.badges.scss"
+@import "@blaze/css/src/scss/_components.breadcrumbs.scss"
+@import "@blaze/css/src/scss/_components.buttons.scss"
+@import "@blaze/css/src/scss/_components.calendars.scss"
+@import "@blaze/css/src/scss/_components.cards.scss"
+@import "@blaze/css/src/scss/_components.divider.scss"
+@import "@blaze/css/src/scss/_components.file-upload.scss"
+@import "@blaze/css/src/scss/_components.github-buttons.scss"
+@import "@blaze/css/src/scss/_components.headings.scss"
+@import "@blaze/css/src/scss/_components.hints.scss"
+@import "@blaze/css/src/scss/_components.input-groups.scss"
+@import "@blaze/css/src/scss/_components.inputs.scss"
+@import "@blaze/css/src/scss/_components.links.scss"
+@import "@blaze/css/src/scss/_components.lists.scss"
+@import "@blaze/css/src/scss/_components.overlays.scss"
+@import "@blaze/css/src/scss/_components.pagination.scss"
+@import "@blaze/css/src/scss/_components.progress.scss"
+@import "@blaze/css/src/scss/_components.ranges.scss"
+@import "@blaze/css/src/scss/_components.tables.scss"
+@import "@blaze/css/src/scss/_components.tabs.scss"
+@import "@blaze/css/src/scss/_components.tags.scss"
+@import "@blaze/css/src/scss/_components.timelines.scss"
+@import "@blaze/css/src/scss/_components.toggles.scss"
+@import "@blaze/css/src/scss/_components.tooltips.scss"
+@import "@blaze/css/src/scss/_components.trees.scss"
+@import "@blaze/css/src/scss/_generics.global.scss"
+@import "@blaze/css/src/scss/_objects.containers.scss"
+@import "@blaze/css/src/scss/_objects.drawers.scss"
+@import "@blaze/css/src/scss/_objects.forms.scss"
+@import "@blaze/css/src/scss/_objects.grid.responsive.scss"
+@import "@blaze/css/src/scss/_objects.grid.scss"
+@import "@blaze/css/src/scss/_objects.images.scss"
+@import "@blaze/css/src/scss/_objects.media.scss"
+@import "@blaze/css/src/scss/_objects.modals.scss"
+@import "@blaze/css/src/scss/_objects.panels.scss"
+@import "@blaze/css/src/scss/_utilities.alignment.scss"
+@import "@blaze/css/src/scss/_utilities.boxing.scss"
+@import "@blaze/css/src/scss/_utilities.elevation.scss"
+@import "@blaze/css/src/scss/_utilities.radius.scss"
+@import "@blaze/css/src/scss/_utilities.sizes.scss"
+@import "@blaze/css/src/scss/_utilities.typography.scss"
+@import "@blaze/css/src/scss/_utilities.visibility.scss"
+
+/*************/
+/* Overrides */
+/*************/
+.c-alert[role="alert"]
+  &.c-alert--toast
+    position: fixed
+    right: 0
+
+.c-label
+  padding-bottom: 4px
+
+.c-toggle,
+.c-label
+  @extend h5
+
+.c-button
+  cursor: pointer
+  &.c-button--primary
+    background-color: $pink
+  &.c-button--secondary
+    background-color: $gray
+
+button:not(.c-button)
+  @extend a
+  font-size: 18px
+  background: transparent
+  display: inline
+  border: 0
+  &:hover
+    color: rgba(256,120,190,1)
+
+.c-alert[role=alert]
+  background-color: $gray
+  margin: 0
+  &.c-alert--success
+    background-color: $green
+  &.c-alert--notice
+    background-color: $blue
+  &.c-alert--alert
+    background-color: $red

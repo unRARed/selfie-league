@@ -1,0 +1,19 @@
+doctype html
+html
+  head
+    title Selfie League
+    meta[name="viewport" content="width=device-width,initial-scale=1"]
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_include_tag "application", "data-turbo-track": "reload", defer: true
+  body
+    header.c-layout-header
+      .o-container.o-container--large
+        = render partial: "layouts/menu"
+    main.c-layout-main
+      .o-container.o-container--large
+        = render partial: "layouts/flash"
+        = yield
+    footer.c-layout-footer
+      = render partial: "layouts/footer"

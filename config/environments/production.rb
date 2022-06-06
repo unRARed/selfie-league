@@ -2,12 +2,25 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
-
-  url_options = {
-    host: 'selfieleague.com',
-    protocol: 'https://'
-  }
+  config.x.host = "selfieleague.com"
+  config.x.protocol = "https://"
+  url_options = { host: config.x.host, protocol: config.x.protocol }
+  Rails.application.routes.default_url_options[:host] = config.x.host
+  Rails.application.routes.
+    default_url_options[:protocol] = config.x.protocol
   config.action_mailer.default_url_options = url_options
+
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address:              ENV['SMTP_HOST'],
+    port:                 ENV['SMTP_PORT'],
+    domain:               config.x.host,
+    user_name:            ENV['SMTP_USER'],
+    password:             ENV['SMTP_PASSWORD'],
+    authentication:       'plain',
+    enable_starttls_auto: true
+  }
+  config.action_mailer.perform_deliveries = true
 
   # Code is not reloaded between requests.
   config.cache_classes = true

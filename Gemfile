@@ -37,13 +37,28 @@ gem "redis", "~> 4.0"
 gem "slim-rails"
 
 # Factory Bot for test data
-gem 'factory_bot_rails'
+gem "factory_bot_rails"
 
+# Dependency for ActiveStorage in Amazon S3
 gem "aws-sdk-s3", require: false
 
-gem 'active_storage_base64'
+# Image uploads via API/JSON requests
+gem "active_storage_base64"
 
-gem 'listen'
+# Admin via /shadow-knows
+# gem "rails_admin", "~> 3.0" - no propshaft support yet... =(
+
+# User authentication
+gem "devise", "~> 4.8"
+
+gem "inline_svg"
+
+#################
+## Client Deps ##
+#################
+
+gem "listen"
+
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
@@ -83,5 +98,8 @@ group :development do
 
   # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
   # gem "spring"
+
+  gem "letter_opener"
 end
 
+gem "tailwindcss-rails", "~> 2.0"

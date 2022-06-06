@@ -1,0 +1,5 @@
+- if flash.any?
+  - flash.each do |key, value|
+    div class="c-alert c-alert--#{key}" role="alert"
+      button.c-button.c-button--close ×
+      = value

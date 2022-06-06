@@ -1,0 +1,22 @@
+.c-branding
+  position: relative
+  &:after
+    content: ""
+    position: absolute
+    left: 0
+    bottom: 0
+    width: 100%
+    z-index: -1
+  .c-branding__title
+    margin-top: 64px
+
+@media screen and (max-width: 768px)
+  .c-branding
+    background-color: $mocha
+    padding: 20px
+    border-bottom: 1px solid darken($mocha, 10%)
+    &:after
+      box-shadow: 4px 8px 20px #000
+      height: 9px
+    .c-branding__title
+      margin: 0
