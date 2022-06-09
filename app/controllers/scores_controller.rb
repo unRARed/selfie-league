@@ -1,14 +1,21 @@
 class ScoresController < ApplicationController
   protect_from_forgery :with => :null_session,
     only: [:create]
+  before_action :authenticate, only: [:create]
 
   def index
     @scores = Score.published
   end
 
   def create
-    raise NotAuthorized unless auth_token
-    score = Score.create(score_params)
+    score = Score.new
+    score.assign_attributes score_params
+    unless base64_image = evidence_param
+      raise ActiveRecord::RecordInvalid
+    end
+    # fix the image
+    score.evidence = { data: "data:image/png;base64,#{base64_image}" }
+    score.save!
 
     respond_to do |format|
       format.html
@@ -18,16 +25,17 @@ class ScoresController < ApplicationController
 
   private
 
-  def auth_token
-    pattern = /^Bearer /
-    auth_header = request.authorization
-    token = auth_header.gsub(pattern, '') if auth_header&.match(pattern)
-    return token if token == ENV['SELFIE_LEAGUE_API_TOKEN']
-    nil
+  def authenticate
+    authenticate_or_request_with_http_basic do |_, password|
+      password == ENV['SELFIE_LEAGUE_API_TOKEN']
+    end
   end
 
   def score_params
-    params.require(:score).
-      permit(:title, :venue, evidence: [:data])
+    params.require(:score).permit(:title, :venue)
+  end
+
+  def evidence_param
+    params.require(:score).permit(evidence: [:data])
   end
 end

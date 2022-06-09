@@ -2,7 +2,8 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
-
+  LOG_LEVEL = :debug
+  
   config.x.host = "localhost:3000"
   config.x.protocol = "https://"
   url_options = { host: config.x.host, protocol: config.x.protocol }
