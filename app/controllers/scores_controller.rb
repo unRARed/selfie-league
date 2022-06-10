@@ -14,7 +14,7 @@ class ScoresController < ApplicationController
       raise ActiveRecord::RecordInvalid
     end
     # fix the image
-    score.evidence = { data: "data:image/png;base64,#{base64_image}" }
+    score.evidence = { data: "data:image/jpeg;base64,#{base64_image}" }
     score.save!
 
     respond_to do |format|
