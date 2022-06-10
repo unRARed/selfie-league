@@ -10,7 +10,7 @@ class ScoresController < ApplicationController
   def create
     score = Score.new
     score.assign_attributes score_params
-    unless base64_image = evidence_param
+    unless base64_image = evidence_param.dig(:evidence, :data)
       raise ActiveRecord::RecordInvalid
     end
     # fix the image
