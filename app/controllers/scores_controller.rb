@@ -8,7 +8,7 @@ class ScoresController < ApplicationController
   end
 
   def evidence
-    @scores = Score.all
+    @scores = Score.order(:id => :desc).limit(25)
   end
 
   def create
