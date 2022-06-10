@@ -7,6 +7,10 @@ class ScoresController < ApplicationController
     @scores = Score.published
   end
 
+  def evidence
+    @scores = Score.all
+  end
+
   def create
     score = Score.new
     score.assign_attributes score_params

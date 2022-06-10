@@ -1,0 +1,9 @@
+h2 Captured Evidence
+
+- @scores.each do |score|
+  = image_tag url_for(\
+    score.fit(\
+      'evidence', width: 200, height: 200, crop: true)),
+    data: { "2x_src": url_for(score.fit(\
+      'evidence', width: 400, height: 400, crop: true)) },
+    alt: "Score Evidence"

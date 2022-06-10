@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+require "image_processing/mini_magick"
+
+module ActiveStorable
+  extend ActiveSupport::Concern
+
+  def attachment_missing?(attribute_name)
+    object_attached = send(attribute_name)
+    !object_attached.attached? || !fit(
+      attribute_name,
+      width: object_attached.metadata["width"],
+      height: object_attached.metadata["height"]
+    )
+  end
+
+  def fit(attribute_name, options = {})
+    object_attached = send(attribute_name)
+    return nil unless object_attached.attached?
+
+    options = {
+      width: object_attached.metadata["width"],
+      height: object_attached.metadata["height"],
+      crop: false,
+    }.merge(options)
+    variant_config = {
+      auto_orient: true,
+      rotate: 0,
+      gravity: "center",
+      resize: "#{options[:width]}x#{options[:height]}^",
+    }
+    variant_config[:crop] =
+      "#{options[:width]}x#{options[:height]}+0+0" if options[:crop]
+    if options[:contain]
+      variant_config[:resize] =
+        "#{(options[:width] * 0.9).to_i}x#{(options[:height] * 0.9).to_i}"
+      variant_config[:extent] =
+        "#{options[:width]}x#{options[:height]}"
+    end
+    send(attribute_name).variant(variant_config).processed
+  rescue ActiveStorage::FileNotFoundError
+    nil
+  end
+end
