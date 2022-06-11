@@ -1,13 +1,44 @@
 .c-menu
-  font-size: 18px
-  display: flex
-  flex-flow: row wrap
-  justify-content: flex-start
-  align-items: center
-  align-content: center
+  @include flex-default
+  justify-content: space-between
+  a, button:not(.c-button)
+    font-size: 18px
+    line-height: 1
+    padding: unset
+  .c-menu__group
+    @include flex-default
+    &.c-menu__group--right
+      justify-content: flex-end
   .c-menu__item
+    @include flex-default
+    height: 60px
     margin-left: 8px
+    // *
+    //   display: inline-block
+    //   vertical-align: middle
+    //   height: 100%
     &:first-child
       margin-left: initial
     &.c-menu__item--primary
       font-weight: 700
+    &.c-menu__item--acronym
+      display: none
+      font-family: $font-heading
+      font-size: 36px
+      height: 100%
+  form
+    display: inline
+
+
+@media screen and (max-width: 48em)
+  .c-menu
+    a, button:not(.c-button)
+      font-size: 14px
+    form
+      margin-top: -1px
+    .c-menu__item
+      &.c-menu__item--logo
+        display: none
+    .c-menu__item
+      &.c-menu__item--acronym
+        display: block

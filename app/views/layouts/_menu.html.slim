@@ -1,14 +1,17 @@
 .c-menu
-  .c-menu__item
-    = inline_svg_tag("selfie-league-logo.svg", width: 60)
-  .c-menu__item
-    = link_to "Current High Scores", scores_path
-  - if user_signed_in?
-    .c-menu__item
-      = button_to "Log out", destroy_user_session_path,
-        :method => :delete, data: { "turbo-method": :delete }
-  - else
-    .c-menu__item
-      = link_to "Log in", new_session_path(:user)
-    /* .c-menu__item */
-    /*   = link_to "Sign up", new_registration_path(:user) */
+  .c-menu__group
+      .c-menu__item.c-menu__item--logo
+        = inline_svg_tag("selfie-league-logo.svg", width: 60)
+      .c-menu__item.c-menu__item--acronym SL
+      .c-menu__item
+        = link_to "Scores", scores_path
+  .c-menu__group.c-menu__group--right
+      - if user_signed_in?
+        .c-menu__item
+          = link_to "Curate", evidence_path
+        .c-menu__item
+          = button_to "Log out", destroy_user_session_path,
+            :method => :delete, data: { "turbo-method": :delete }
+      - else
+        .c-menu__item
+          = link_to "Log in", new_session_path(:user)
