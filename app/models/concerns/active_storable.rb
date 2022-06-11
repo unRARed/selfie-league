@@ -38,6 +38,7 @@ module ActiveStorable
     end
     send(attribute_name).variant(variant_config).processed
   rescue ActiveStorage::FileNotFoundError
+    Rails.logger.error("active storage file not found")
     nil
   end
 end

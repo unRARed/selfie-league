@@ -36,6 +36,8 @@ module CurrentHighScore
     # Don't generate system test files.
     config.generators.system_tests = nil
 
+    config.active_storage.resolve_model_to_route = :rails_storage_proxy
+
     config.generators do |g|
       g.test_framework :rspec,
         feature_specs:    true,

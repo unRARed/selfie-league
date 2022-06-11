@@ -13,4 +13,8 @@ FactoryBot.define do
     is_public { true }
     evidence { { data: "data:image/jpeg;base64,#{encoded.sample}" } }
   end
+
+  trait :submitted do
+    evidence { { data: encoded.sample } }
+  end
 end

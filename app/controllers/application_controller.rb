@@ -1,5 +1,7 @@
 class ApplicationController < ActionController::Base
+  # for ActiveStorage->variant handling
   include ActiveStorage::SetCurrent
+
   NotAuthorized = Class.new(StandardError)
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
 

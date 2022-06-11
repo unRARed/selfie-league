@@ -7,6 +7,13 @@ class Score < ApplicationRecord
 
   belongs_to :profile, optional: true
 
+  after_create_commit { broadcast_prepend_to :curation_index,
+    partial: 'scores/evidence',
+    locals: { score: self },
+    target: "score_#{id}"
+  }
+  after_destroy_commit { broadcast_remove_to :curation_index }
+
   scope :published, -> {
     where(is_public: true).
       where.not(value: nil).

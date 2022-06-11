@@ -1,0 +1,12 @@
+= turbo_frame_tag dom_id(score),
+  class: "o-flex-grid__item"
+  - if score.evidence.attached?
+    = link_to url_for(score.evidence), target: "_blank"
+      - if img = score.fit(\
+          'evidence', width: 200, height: 200, crop: true)
+        = image_tag img.url,
+          data: { "2x_src": score.fit(\
+            'evidence', width: 400, height: 400, crop: true).url },
+          alt: "Score Evidence"
+      - else
+        = image_tag url_for(score.evidence), alt: "Score Evidence"

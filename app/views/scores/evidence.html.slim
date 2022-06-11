@@ -1,8 +1,6 @@
+= turbo_stream_from :curation_index
 h2 Captured Evidence
-
-- @scores.each do |score|
-  = image_tag score.fit(\
-      'evidence', width: 200, height: 200, crop: true).url,
-    data: { "2x_src": score.fit(\
-      'evidence', width: 400, height: 400, crop: true).url },
-    alt: "Score Evidence"
+= turbo_frame_tag :evidence
+  .o-flex-grid.u-centered
+    = render partial: 'scores/evidence',
+      collection: @scores, as: :score
