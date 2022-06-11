@@ -4,11 +4,11 @@ class ScoresController < ApplicationController
   before_action :authenticate, only: [:create]
 
   def index
-    @scores = Score.published
+    @scores = Score.published.with_attached_evidence
   end
 
   def evidence
-    @scores = Score.order(:id => :desc).limit(25)
+    @scores = Score.with_attached_evidence.order(:id => :desc).limit(25)
   end
 
   def create
