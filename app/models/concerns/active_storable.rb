@@ -23,10 +23,17 @@ module ActiveStorable
       crop: false,
     }.merge(options)
     variant_config = {
+      quality: 90,
       auto_orient: true,
       rotate: 0,
       gravity: "center",
       resize: "#{options[:width]}x#{options[:height]}^",
+      brightness_contrast: "-2x10",
+      # hue-saturation-lightness,
+      modulate: "100,75,100",
+      sharpen: "0.4",
+      # this next one auto-sharpens but loses the crop...
+      #resize_to_fit: [options[:width], options[:height]],
     }
     variant_config[:crop] =
       "#{options[:width]}x#{options[:height]}+0+0" if options[:crop]
