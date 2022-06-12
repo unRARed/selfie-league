@@ -1,0 +1,12 @@
+FactoryBot.define do
+  factory :title do
+		sequence(:name) { |n|
+      ["Demolition Man", "Family Guy", "Game of Thrones"].sample + n.to_s
+    }
+    manufacturer_name { 'Bally/Williams' }
+
+    after :build do |title|
+      title.acronym = title.name.split(/ |-/).map(&:first).join.upcase
+    end
+  end
+end

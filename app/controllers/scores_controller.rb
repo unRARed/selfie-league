@@ -2,13 +2,10 @@ class ScoresController < ApplicationController
   protect_from_forgery :with => :null_session,
     only: [:create]
   before_action :authenticate, only: [:create]
+  before_action :set_score, except: [:index, :create, :evidence]
 
   def index
     @scores = Score.published.with_attached_evidence
-  end
-
-  def evidence
-    @scores = Score.with_attached_evidence.order(:id => :desc).limit(25)
   end
 
   def create
@@ -19,7 +16,7 @@ class ScoresController < ApplicationController
     end
     # fix the image
     score.evidence = { data: "data:image/jpeg;base64,#{base64_image}" }
-    score.save!
+    Score.create! score.attributes
 
     respond_to do |format|
       format.html
@@ -27,7 +24,19 @@ class ScoresController < ApplicationController
     end
   end
 
-  private
+  def edit
+  end
+
+  def update
+    @score.update! score_params
+    redirect_back fallback_location: scores_path
+  end
+
+  def evidence
+    @scores = Score.with_attached_evidence.order(:id => :desc).limit(25)
+  end
+
+private
 
   def authenticate
     authenticate_or_request_with_http_basic do |_, password|
@@ -35,8 +44,14 @@ class ScoresController < ApplicationController
     end
   end
 
+  def set_score
+    raise ActiveRecord::RecordNotFound unless (
+      @score = Score.find(params[:id])
+    )
+  end
+
   def score_params
-    params.require(:score).permit(:title, :venue)
+    params.require(:score).permit(:title_id, :venue_id, :value)
   end
 
   def evidence_param

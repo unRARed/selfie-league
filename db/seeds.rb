@@ -5,6 +5,11 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+venues = []
+2.times{ venues << FactoryBot.create(:venue) }
+titles = []
+2.times{ titles << FactoryBot.create(:title) }
+
 users = []
 12.times do
   user = FactoryBot.create(:user)
@@ -14,6 +19,9 @@ end
 
 4.times do
   users.sample(5).each do |user|
-    user.profile.scores.create FactoryBot.attributes_for(:score)
+    user.profile.scores.create FactoryBot.attributes_for(:score).merge(
+      title: titles.sample,
+      venue: venues.sample
+    )
   end
 end

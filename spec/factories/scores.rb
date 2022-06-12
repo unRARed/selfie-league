@@ -8,10 +8,12 @@ FactoryBot.define do
 
   factory :score do
     value { (100..1000).to_a.sample * 18260 }
-    title { ["Demolition Man", "Family Guy", "Game of Thrones"].sample }
-    venue { ["1up Gaming Lounge", "The Racket"].sample }
-    is_public { true }
     evidence { { data: "data:image/jpeg;base64,#{encoded.sample}" } }
+    is_public { true }
+
+    # associations
+    title
+    venue
   end
 
   trait :submitted do

@@ -7,3 +7,4 @@ import "@blaze/atoms/dist"
 
 // Custom
 import "./modules/_alerts.js"
+import "./modules/_modal.js"

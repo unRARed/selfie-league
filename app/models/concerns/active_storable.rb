@@ -23,6 +23,7 @@ module ActiveStorable
       crop: false,
     }.merge(options)
     variant_config = {
+      format: 'png',
       quality: 90,
       auto_orient: true,
       rotate: 0,
@@ -30,7 +31,7 @@ module ActiveStorable
       resize: "#{options[:width]}x#{options[:height]}^",
       brightness_contrast: "-2x10",
       # hue-saturation-lightness,
-      modulate: "100,75,100",
+      # modulate: "100,75,100",
       sharpen: "0.4",
       # this next one auto-sharpens but loses the crop...
       #resize_to_fit: [options[:width], options[:height]],
@@ -44,8 +45,11 @@ module ActiveStorable
         "#{options[:width]}x#{options[:height]}"
     end
     send(attribute_name).variant(variant_config).processed
+  rescue MiniMagick::Error
+    send(attribute_name)
+    Rails.logger.error("MiniMagick could not convert image")
   rescue ActiveStorage::FileNotFoundError
-    Rails.logger.error("active storage file not found")
-    nil
+    # probably a result of :local/disk service on localhost/dev
+    send(attribute_name)
   end
 end

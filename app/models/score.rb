@@ -6,12 +6,11 @@ class Score < ApplicationRecord
   #       has_one_base64_attached :selfie
 
   belongs_to :profile, optional: true
+  belongs_to :venue, optional: true
+  belongs_to :title, optional: true
 
-  after_create_commit { broadcast_prepend_to :curation_index,
-    partial: 'scores/evidence',
-    locals: { score: self },
-    target: "score_#{id}"
-  }
+  after_create_commit { broadcast_prepend_to :curation_index }
+  after_update_commit { broadcast_replace_to :curation_index }
   after_destroy_commit { broadcast_remove_to :curation_index }
 
   scope :published, -> {
@@ -22,4 +21,11 @@ class Score < ApplicationRecord
       where.not(profile: nil).
       order("value DESC")
   }
+
+  def evidence_thumb(size)
+    if (variant = fit('evidence', width: size, height: size, crop: true))
+      return variant
+    end
+    evidence
+  end
 end

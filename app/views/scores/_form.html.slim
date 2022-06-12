@@ -1,0 +1,35 @@
+= form_with model: @score do |form|
+  = turbo_frame_tag dom_id(@score, "for_curation")
+    .c-score.c-score--form
+      - if @score.errors.any?
+        .c-alert role="alert" dismissible="dismissible"
+          - @score.errors.full_messages.each do |error|
+            p = error
+            .c-button.c-button--close &times;
+      .c-score__item.c-score__item--value
+        = form.text_field :value, class: "c-field u-small",
+          placeholder: "Type score here..."
+      - if @score.evidence.attached?
+        .c-score__item.c-score__item--evidence.b-modal-item style="background-image: url(#{@score.evidence_thumb(200).url});"
+          script type="modal-content"
+            = h(image_tag url_for(@score.evidence))
+          = render partial: "evidence_fit",
+            locals: { score: @score, fit: 200 }
+      .c-score__item.c-score__item--title
+        span Title
+        = form.select :title_id,
+          options_for_select(Title.all.\
+            collect{|t| [t.name, t.id]}, selected: @score.title),
+          { prompt: " - Select Venue - "  },
+          class: "c-field u-small"
+      .c-score__item.c-score__item--venue
+        span Venue
+        = form.select :venue_id,
+          options_for_select(Venue.all.\
+            collect{|v| [v.name, v.id]}, selected: @score.venue),
+          { prompt: " - Select Venue - "  },
+          class: "c-field u-small"
+      .c-score__item.pt2
+        = form.submit class: "c-button c-button--info"
+        = link_to "Cancel", @score,
+          class: "c-button c-button--default"

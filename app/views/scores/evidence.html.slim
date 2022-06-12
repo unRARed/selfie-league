@@ -1,6 +1,4 @@
 = turbo_stream_from :curation_index
 h2 Captured Evidence
-= turbo_frame_tag :evidence
-  .o-flex-grid.u-centered
-    = render partial: 'scores/evidence',
-      collection: @scores, as: :score
+.o-flex-grid.u-centered
+  = render @scores

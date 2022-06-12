@@ -1,0 +1,49 @@
+.c-score
+  border: 1px solid transparent
+  border-radius: 6px
+  padding: 8px
+  min-width: 200px
+  max-height: 200px
+  min-height: 200px
+  position: relative
+  overflow: hidden
+  &.c-score--form
+    overflow-y: auto
+    background-color: darken($pink, 30%)
+    padding: 0
+    border: 1px solid #bbb
+    max-width: 200px
+    .c-score__item
+      text-align: left
+      margin: 8px
+      &.c-score__item--value
+        text-align: center
+  .c-score__item
+    font-size: 12px
+    &.c-score__item--value
+      font-size: 18px
+      margin-bottom: 8px
+  .c-score__item--value
+    font-family: $font-heading
+  .c-score__item--evidence
+    position: relative
+    max-height: 80px
+    height: 80px
+    width: 100%
+    overflow: hidden
+    border-radius: 6px
+    &:hover
+      cursor: pointer
+      &:before
+        padding: 12px
+        @include darker-overlay
+        content: 'Click to inspect'
+  .c-score__item--background
+    position: absolute
+    top: 0
+    left: 0
+    z-index: -1
+    overflow: hidden
+    &:before
+      @include dark-overlay
+      background-image: $dark-pixel, linear-gradient(darken($black, 5%) 35%, transparent)
