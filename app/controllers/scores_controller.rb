@@ -16,7 +16,7 @@ class ScoresController < ApplicationController
     end
     # fix the image
     score.evidence = { data: "data:image/jpeg;base64,#{base64_image}" }
-    Score.create! score.attributes
+    score.save!
 
     respond_to do |format|
       format.html

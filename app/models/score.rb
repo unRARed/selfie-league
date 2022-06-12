@@ -9,7 +9,12 @@ class Score < ApplicationRecord
   belongs_to :venue, optional: true
   belongs_to :title, optional: true
 
-  after_create_commit { broadcast_prepend_to :curation_index }
+  after_save_commit {
+    # puts "time diff", (created_at - Time.current).abs.to_s
+    if (created_at - Time.current).abs < 30
+      broadcast_prepend_to(:curation_index)
+    end
+  }
   after_update_commit { broadcast_replace_to :curation_index }
   after_destroy_commit { broadcast_remove_to :curation_index }
 
