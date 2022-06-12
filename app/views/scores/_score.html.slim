@@ -1,9 +1,5 @@
 = turbo_frame_tag dom_id(score, "for_curation")
   .c-score
-    - if score.evidence.attached?
-      .c-score__item.c-score__item--background
-        = render partial: "scores/evidence_fit",
-          locals: { score: score, fit: 200 }
     - if score.value
       .c-score__item.c-score__item--value
         = ActiveSupport::NumberHelper.number_to_delimited(score.value)
@@ -11,4 +7,8 @@
       = score.title&.name || "Some Title"
     .c-score__item.c-score__item--venue
       = score.venue&.name || "Some Place"
+    - if score.evidence.attached?
+      .c-score__item.c-score__item--background
+        = render partial: "scores/evidence_fit",
+          locals: { score: score, fit: 200 }
     = link_to "", edit_score_path(score), class: "u-absolute-layer"
