@@ -2,10 +2,14 @@ class ScoresController < ApplicationController
   protect_from_forgery :with => :null_session,
     only: [:create]
   before_action :authenticate, only: [:create]
-  before_action :set_score, except: [:index, :create, :evidence]
+  before_action :set_score, only: [:edit, :update, :show]
 
   def index
-    @scores = Score.published.with_attached_evidence
+    @scores = Score.published
+  end
+
+  def venue_index
+    @scores = Score.at_venue(params[:venue_slug])
   end
 
   def create

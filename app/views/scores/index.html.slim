@@ -1,22 +1,6 @@
-h2 Current High Scores
-ruby:
- # - @scores.each do |score|
- #   .c-score
- #     .c-score__value = score.value
- #     .c-score__title = score.title
- #     .c-score__venue = score.venue
- #     - if score.evidence.attached?
- #       .c-score__evidence
- #         = image_tag url_for(score.evidence)
- #     - if score.profile.present?
- #       - if score.profile.present?
- #         .c-score__user-profile-initials = score.profile.initials
- #         .c-score__user-profile-selfie = score.profile.selfie
-
-- @scores.group_by(&:venue).each do |venue, venue_scores|
-  h3 = venue
-  .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
-    - venue_scores.group_by(&:title).each do |title, title_scores|
-      .o-grid__cell class="o-grid__cell--width-50@medium"
-        h4 = title
-        = render partial: "table", locals: { scores: title_scores }
+h2 High Scores
+.o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
+  - @scores.group_by(&:title).each do |title, title_scores|
+    .o-grid__cell class="o-grid__cell--width-50@medium"
+      h3 = title.name
+      = render partial: "table", locals: { scores: title_scores }

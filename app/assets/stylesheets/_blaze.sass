@@ -197,6 +197,16 @@ button:not(.c-button)
       font-weight: bold
 
 .c-table.c-table--striped
+  .c-table__cell
+    padding: 4px
+  .c-table__row.c-table__row:nth-of-type(even)
+    align-items: center
+    &.c-table__row--winner
+      .c-table__cell
+        vertical-align: middle
+        &:first-child
+          font-size: 32px
+          text-shadow: 2px 2px 4px darken($pink, 40%)
   .c-table__row.c-table__row:nth-of-type(odd)
     &.c-table__row--winner
       background-color: darken($pink, 30%)

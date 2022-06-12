@@ -5,10 +5,12 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+  ActiveStorage::Current.url_options = { protocol: "https", host: "localhost:3000" }
+
 venues = []
-2.times{ venues << FactoryBot.create(:venue) }
+3.times{ venues << FactoryBot.create(:venue) }
 titles = []
-2.times{ titles << FactoryBot.create(:title) }
+3.times{ titles << FactoryBot.create(:title) }
 
 users = []
 12.times do

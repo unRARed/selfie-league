@@ -7,6 +7,7 @@ Rails.application.routes.draw do
   }
 
   resources :scores, only: [:index, :edit, :show, :update]
+  get "at/:venue_slug", to: "scores#venue_index"
 
   # for the Spy Cam - TODO: change path and then update devices
   resources :scores, path: "current-high-scores", only: [:create]

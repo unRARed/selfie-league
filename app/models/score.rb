@@ -19,12 +19,19 @@ class Score < ApplicationRecord
   after_destroy_commit { broadcast_remove_to :curation_index }
 
   scope :published, -> {
-    where(is_public: true).
+    with_attached_evidence.
+      where(is_public: true).
       where.not(value: nil).
       where.not(title: nil).
       where.not(venue: nil).
       where.not(profile: nil).
       order("value DESC")
+  }
+
+  scope :at_venue, -> (venue_slug) {
+    published.
+      joins(:venue).
+      where("venues.slug = ?", venue_slug)
   }
 
   def evidence_thumb(size)

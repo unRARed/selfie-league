@@ -1,0 +1,7 @@
+- @scores.group_by(&:venue).each do |venue, venue_scores|
+  h2 #{venue.name} Scores
+  .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
+    - venue_scores.group_by(&:title).each do |title, title_scores|
+      .o-grid__cell class="o-grid__cell--width-50@medium"
+        h3 = title.name
+        = render partial: "table", locals: { scores: title_scores }
