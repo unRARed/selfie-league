@@ -23,7 +23,7 @@ module ActiveStorable
       crop: false,
     }.merge(options)
     variant_config = {
-      format: 'png',
+      format: 'jpg',
       quality: 90,
       auto_orient: true,
       rotate: 0,
@@ -31,7 +31,7 @@ module ActiveStorable
       resize: "#{options[:width]}x#{options[:height]}^",
       brightness_contrast: "-2x10",
       # hue-saturation-lightness,
-      # modulate: "100,75,100",
+      modulate: "100,85,100",
       sharpen: "0.4",
       # this next one auto-sharpens but loses the crop...
       #resize_to_fit: [options[:width], options[:height]],
