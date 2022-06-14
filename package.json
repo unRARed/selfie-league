@@ -6,6 +6,7 @@
     "@blaze/css": "^10.0.4",
     "@hotwired/stimulus": "^3.0.1",
     "@hotwired/turbo-rails": "^7.1.2",
+    "animate.css": "^4.1.1",
     "esbuild": "^0.14.39",
     "sass": "^1.52.1",
     "tachyons": "^4.12.0"
