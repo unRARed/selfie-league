@@ -10,7 +10,7 @@
         = form.text_field :value, class: "c-field",
           placeholder: "Enter score..."
       - if @score.evidence.attached?
-        .c-score__item.c-score__item--evidence.b-modal-item style="background-image: url(#{@score.evidence_thumb(400).url});"
+        .c-score__item.c-score__item--evidence.b-modal-item style="background-image: url(#{cdn_image_url(@score.evidence_thumb(400))});"
           .c-label Evidence
           script type="modal-content"
             = h(image_tag cdn_image_url(@score.evidence))
