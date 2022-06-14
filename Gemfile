@@ -53,6 +53,10 @@ gem "devise", "~> 4.8"
 
 gem "inline_svg"
 
+# for fonts via cloudfront
+gem 'rack-cors'
+
+
 #################
 ## Client Deps ##
 #################

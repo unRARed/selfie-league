@@ -12,6 +12,7 @@ Rails.application.configure do
   end
 
   config.x.host = "localhost:3000"
+  config.hosts << config.x.host
   config.x.protocol = "https://"
   url_options = { host: config.x.host, protocol: config.x.protocol }
   Rails.application.routes.default_url_options[:host] = config.x.host

@@ -42,6 +42,13 @@ module CurrentHighScore
     config.asset_host =
       ENV["ASSET_HOST"] || "#{config.x.protocol}#{config.x.host}"
 
+    config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins ["https://selfieleague.com"]
+        resource "*", headers: :any, methods: [:get, :post, :options]
+      end
+    end
+
     config.generators do |g|
       g.test_framework :rspec,
         feature_specs:    true,
