@@ -44,6 +44,8 @@ module CurrentHighScore
 
     config.active_storage.resolve_model_to_route = :rails_storage_proxy
 
+    config.middleware.insert_after ActionDispatch::Static, Rack::Deflater
+
     # Per "direct :cdn_image" in config/routes.rb
     config.asset_host =
       ENV["ASSET_HOST"] || "#{config.x.protocol}#{config.x.host}"

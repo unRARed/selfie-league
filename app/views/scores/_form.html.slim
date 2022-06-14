@@ -21,7 +21,7 @@
         = form.select :title_id,
           options_for_select(Title.all.\
             collect{|t| [t.name, t.id]}, selected: @score.title),
-          { prompt: " - Select Venue - "  },
+          { prompt: " - Select Title - "  },
           class: "c-field"
       .c-score__item.c-score__item--venue
         .c-label Venue
