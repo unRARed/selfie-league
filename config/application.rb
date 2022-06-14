@@ -23,6 +23,12 @@ module CurrentHighScore
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.0
 
+    config.public_file_server.headers = {
+      'Cache-Control' => 'public, max-age=31536000'
+    }
+
+    config.action_controller.forgery_protection_origin_check = false
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
@@ -45,7 +51,7 @@ module CurrentHighScore
     config.middleware.insert_before 0, Rack::Cors do
       allow do
         origins ["https://selfieleague.com"]
-        resource "*", headers: :any, methods: [:get, :post, :options]
+        resource '/assets/*', headers: :any, methods: [:get, :post, :options]
       end
     end
 
