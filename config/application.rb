@@ -38,6 +38,10 @@ module CurrentHighScore
 
     config.active_storage.resolve_model_to_route = :rails_storage_proxy
 
+    # Per "direct :cdn_image" in config/routes.rb
+    config.asset_host =
+      ENV["ASSET_HOST"] || "#{config.x.protocol}#{config.x.host}"
+
     config.generators do |g|
       g.test_framework :rspec,
         feature_specs:    true,

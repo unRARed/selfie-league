@@ -20,6 +20,9 @@ Rails.application.configure do
   config.action_mailer.default_url_options = url_options
   config.action_mailer.delivery_method = :letter_opener
   config.action_mailer.perform_deliveries = true
+  # Per "direct :cdn_image" in config/routes.rb
+  config.asset_host =
+    ENV["ASSET_HOST"] || "#{config.x.protocol}#{config.x.host}"
 
   # In the development environment your application's code is reloaded any time
   # it changes. This slows down response time but is perfect for development
