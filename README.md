@@ -10,7 +10,9 @@ Client-side calls
 
 ```
 DATA=$( base64 ~/Desktop/breakers.jpg ) && echo \
-  "{\"score\":{\"evidence\":{\"data\":\"$DATA\"}},\"format\":\"json\"}" | \
+  "{\"score\":{\"evidence\":{\"data\":\"$DATA\"}, \
+  \"velma_attributes\": {\"mac\":\"93:47:09:27:ce:37\"}},\
+  \"format\":\"json\"}" | \
   curl -k https://localhost:3000/current-high-scores \
   -H 'Content-Type: application/json' -u \
   "selfie:$SELFIE_LEAGUE_API_TOKEN" -d @-

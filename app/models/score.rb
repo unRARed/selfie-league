@@ -8,6 +8,9 @@ class Score < ApplicationRecord
   belongs_to :profile, optional: true
   belongs_to :venue, optional: true
   belongs_to :title, optional: true
+  belongs_to :velma, optional: true
+
+  before_validation :init_from_velma
 
   after_save_commit {
     # puts "time diff", (created_at - Time.current).abs.to_s
@@ -17,6 +20,9 @@ class Score < ApplicationRecord
   }
   after_update_commit { broadcast_replace_to :curation_index }
   after_destroy_commit { broadcast_remove_to :curation_index }
+
+  accepts_nested_attributes_for :velma,
+    reject_if: :all_blank
 
   scope :published, -> {
     with_attached_evidence.
@@ -39,5 +45,14 @@ class Score < ApplicationRecord
       return variant
     end
     evidence
+  end
+
+private
+
+  def init_from_velma
+    return unless new_record?
+    return unless velma.present?
+    self.title = velma.title
+    self.venue = velma.venue
   end
 end

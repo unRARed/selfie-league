@@ -19,9 +19,12 @@ users = []
   users << user
 end
 
-4.times do
+velmas = []
+4.times{ velmas << FactoryBot.create(:velma) }
+velmas.each do |velma|
   users.sample(5).each do |user|
     user.profile.scores.create FactoryBot.attributes_for(:score).merge(
+      velma: velma,
       title: titles.sample,
       venue: venues.sample
     )

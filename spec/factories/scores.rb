@@ -12,6 +12,7 @@ FactoryBot.define do
     is_public { true }
 
     # associations
+    velma
     title
     venue
   end

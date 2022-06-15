@@ -2,6 +2,7 @@ class Venue < ApplicationRecord
   before_validation :ensure_slug
 
   has_many :titles
+  has_many :velmas
 
   validates :name, :slug,
     presence: true,

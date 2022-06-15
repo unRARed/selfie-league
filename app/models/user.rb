@@ -7,5 +7,5 @@ class User < ApplicationRecord
   has_one :profile
   has_many :scores,
     :through => :profile
-
+  has_many :velmas
 end

@@ -15,10 +15,16 @@ class ScoresController < ApplicationController
   def create
     score = Score.new
     score.assign_attributes score_params
+    # nested attributes assumes :id is the
+    # key... but it ain't in this case
+    if velma_mac = score.velma&.mac
+      velma = Velma.find_or_create_by(mac: velma_mac)
+      score.velma = velma
+    end
     unless base64_image = evidence_param.dig(:evidence, :data)
       raise ActiveRecord::RecordInvalid
     end
-    # fix the image
+    # convert the uploaded base64 data into valid Data URI
     score.evidence = { data: "data:image/jpeg;base64,#{base64_image}" }
     score.save!
 
@@ -55,7 +61,12 @@ private
   end
 
   def score_params
-    params.require(:score).permit(:title_id, :venue_id, :value)
+    params.require(:score).permit(
+      :title_id,
+      :venue_id,
+      :value,
+      velma_attributes: [:mac]
+    )
   end
 
   def evidence_param
