@@ -1,36 +1,51 @@
 = form_with model: @score do |form|
-  = turbo_frame_tag dom_id(@score, "for_curation")
+  = turbo_frame_tag dom_id(@score, "for_curation"),
+    class: "animate__animated animate__fadeIn",
+    data: { animate_out: "animate__fadeOut" }
     .c-score.c-score--form
       - if @score.errors.any?
         .c-alert role="alert" dismissible="dismissible"
           - @score.errors.full_messages.each do |error|
             p = error
             .c-button.c-button--close &times;
-      .c-score__item.c-score__item--value
-        = form.text_field :value, class: "c-field",
-          placeholder: "Enter score..."
       - if @score.evidence.attached?
+        .c-label.pt0 Photo Evidence
         .c-score__item.c-score__item--evidence.b-modal-item style="background-image: url(#{cdn_image_url(@score.evidence_thumb(400))});"
-          .c-label Evidence
           script type="modal-content"
             = h(image_tag cdn_image_url(@score.evidence))
           = render partial: "evidence_fit",
             locals: { score: @score, fit: 400 }
+      .c-score__item
+        .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
+          .o-grid__cell class="o-grid__cell--width-70"
+            .o-field
+              .c-label Score
+              = form.text_field :value, class: "c-field u-xlarge",
+                placeholder: "Enter score..."
+          .o-grid__cell class="o-grid__cell--offset-5"
+            .o-field
+              .c-label Initials
+              - if @score.profile&.initials&.present?
+                .c-field.u-xlarge = @score.profile&.initials
+              - else
+                = form.text_field :initials, maxlength: 3,
+                  class: "c-field u-xlarge",
+                  placeholder: "Initials"
       .c-score__item.c-score__item--title
         .c-label Title
         = form.select :title_id,
           options_for_select(Title.all.\
-            collect{|t| [t.name, t.id]}, selected: @score.title),
+            collect{|t| [t.name, t.id]}, selected: @score.title_id),
           { prompt: " - Select Title - "  },
-          class: "c-field"
+          class: "c-field u-large"
       .c-score__item.c-score__item--venue
         .c-label Venue
         = form.select :venue_id,
           options_for_select(Venue.all.\
-            collect{|v| [v.name, v.id]}, selected: @score.venue),
+            collect{|v| [v.name, v.id]}, selected: @score.venue_id),
           { prompt: " - Select Venue - "  },
-          class: "c-field"
-      .c-score__item.pt4
-        = form.submit class: "c-button c-button--info"
+          class: "c-field u-large"
+      .pt4
+        = form.submit class: "c-button c-button--success"
         = link_to "Cancel", @score,
-          class: "c-button c-button--default"
+          class: "c-button c-button--info c-button--ghost ml2"

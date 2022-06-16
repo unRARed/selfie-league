@@ -10,6 +10,8 @@ class Score < ApplicationRecord
   belongs_to :title, optional: true
   belongs_to :velma, optional: true
 
+  validates :initials, :length => { :maximum => 3 }
+
   before_validation :init_from_velma
 
   after_save_commit {
@@ -21,16 +23,35 @@ class Score < ApplicationRecord
   after_update_commit { broadcast_replace_to :curation_index }
   after_destroy_commit { broadcast_remove_to :curation_index }
 
-  accepts_nested_attributes_for :velma,
-    reject_if: :all_blank
+  accepts_nested_attributes_for :velma, reject_if: :all_blank
 
-  scope :published, -> {
+  scope :submitted, -> {
     with_attached_evidence.
-      where(is_public: true).
+      where("value IS NULL or title_id IS NULL or venue_id IS NULL").
+      order("created_at DESC")
+      limit(100)
+  }
+
+  scope :curated, -> {
+    with_attached_evidence.
+      left_joins(:profile).
       where.not(value: nil).
       where.not(title: nil).
       where.not(venue: nil).
+      where.not(venue: nil).
+      where.not('scores.initials IS NULL OR profiles.initials IS NULL').
+      order("created_at DESC")
+  }
+
+  scope :assigned, -> {
+    curated.
       where.not(profile: nil).
+      order("created_at DESC")
+  }
+
+  scope :published, -> {
+    assigned.
+      where(is_public: true).
       order("value DESC")
   }
 
@@ -45,6 +66,11 @@ class Score < ApplicationRecord
       return variant
     end
     evidence
+  end
+
+  def initials
+    return profile.initials if profile.present?
+    self[:initials]
   end
 
 private

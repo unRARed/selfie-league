@@ -4,11 +4,13 @@
         = inline_svg_tag("selfie-league-logo.svg", width: 60)
       .c-menu__item.c-menu__item--acronym SL
       .c-menu__item
-        = link_to "Scores", scores_path
+        = link_to "High Scores", scores_path
   .c-menu__group.c-menu__group--right
       - if user_signed_in?
         .c-menu__item
-          = link_to "Curate", evidence_path
+          = link_to "Submitted", scores_submitted_path
+        .c-menu__item
+          = link_to "Curated", scores_curated_path
         .c-menu__item
           = button_to "Log out", destroy_user_session_path,
             :method => :delete, data: { "turbo-method": :delete }

@@ -1,4 +1,5 @@
-document.documentElement.style.setProperty('--animate-duration', '6s');
+document.documentElement.style.setProperty('--animate-duration', '1s');
+
 document.addEventListener("turbo:before-fetch-response", (event)=>{
   if (event.target.action==="remove"){
     const targetFrame=document.getElementById(event.target.target)

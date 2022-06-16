@@ -1,4 +1,22 @@
 = turbo_frame_tag dom_id(@score, "for_curation"),
   class: "animate__animated animate__fadeOut",
   data: { animate_out: "animate__fadeIn" }
-  = render @score
+  .c-score
+    - if @score.initials
+      .c-score__item.c-score__item--initials
+        - if @score.profile&.initials&.present?
+          = @score.profile&.initials
+        - else
+          = @score.initials
+    - if @score.value
+      .c-score__item.c-score__item--value
+        = ActiveSupport::NumberHelper.number_to_delimited(@score.value)
+    .c-score__item.c-score__item--title
+      = @score.title&.name || "Some Title"
+    .c-score__item.c-score__item--venue
+      = @score.venue&.name || "Some Place"
+    - if @score.evidence.attached?
+      .c-score__item.c-score__item--background
+        = render partial: "scores/evidence_fit",
+          locals: { score: @score, fit: 400 }
+    = link_to "", edit_score_path(@score), class: "u-absolute-layer"

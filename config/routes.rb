@@ -6,13 +6,17 @@ Rails.application.routes.draw do
     sessions: 'users/sessions'
   }
 
-  resources :scores, only: [:index, :edit, :show, :update]
   get "at/:venue_slug", to: "scores#venue_index"
+
+  scope "/scores", as: :scores do
+    get "submitted", to: "scores#submitted"
+    get "curated", to: "scores#curated"
+  end
+  get "evidence", to: redirect("/scores/submitted")
+  resources :scores, only: [:index, :edit, :show, :update]
 
   # for the Spy Cam - TODO: change path and then update devices
   resources :scores, path: "current-high-scores", only: [:create]
-  get "evidence", to: "scores#evidence"
-
   # mount RailsAdmin::Engine => '/shadow-knows', as: 'rails_admin'
 
   # Per https://edgeguides.rubyonrails.org/\

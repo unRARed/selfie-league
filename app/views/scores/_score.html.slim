@@ -1,14 +1,9 @@
-= turbo_frame_tag dom_id(score, "for_curation")
+= turbo_frame_tag dom_id(score, "for_curation"),
+  src: score_path(score), loading: :lazy
   .c-score
-    - if score.value
-      .c-score__item.c-score__item--value
-        = ActiveSupport::NumberHelper.number_to_delimited(score.value)
-    .c-score__item.c-score__item--title
-      = score.title&.name || "Some Title"
-    .c-score__item.c-score__item--venue
-      = score.venue&.name || "Some Place"
-    - if score.evidence.attached?
-      .c-score__item.c-score__item--background
-        = render partial: "scores/evidence_fit",
-          locals: { score: score, fit: 400 }
-    = link_to "", edit_score_path(score), class: "u-absolute-layer"
+    .c-score__item.c-score__item--initials ___
+    .c-score__item.c-score__item--value _________
+    .c-score__item.c-score__item--title _________
+    .c-score__item.c-score__item--venue _________
+    .c-score__item.c-score__item--background
+      = inline_svg_tag("selfie-league-logo.svg", width: 300)

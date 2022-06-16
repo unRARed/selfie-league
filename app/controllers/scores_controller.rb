@@ -4,8 +4,34 @@ class ScoresController < ApplicationController
   before_action :authenticate, only: [:create]
   before_action :set_score, only: [:edit, :update, :show]
 
+  META = {
+    title: "Current High Scores | Selfie League",
+    description: "All the best scores set on Selfie League-enhanced
+      games. Backed by photo evidence carefully curated by the Selfie
+      League community."
+  }
+
   def index
-    @scores = Score.published
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Current High Scores",
+        content: Score.published
+    )
+  end
+
+  def submitted
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Submitted Scores for Curation",
+        content: Score.submitted
+    )
+    render :evidence
+  end
+
+  def curated
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Candidates for Publishing",
+        content: Score.curated
+    )
+    render :evidence
   end
 
   def venue_index
@@ -38,12 +64,9 @@ class ScoresController < ApplicationController
   end
 
   def update
+  byebug
     @score.update! score_params
-    redirect_back fallback_location: scores_path
-  end
-
-  def evidence
-    @scores = Score.with_attached_evidence.order(:id => :desc).limit(25)
+    redirect_to @score
   end
 
 private
@@ -65,6 +88,7 @@ private
       :title_id,
       :venue_id,
       :value,
+      :initials,
       velma_attributes: [:mac]
     )
   end
