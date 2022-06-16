@@ -1,5 +1,4 @@
 window.addEventListener('turbo:frame-load', (loadEvent) => {
-  console.log('loaded');
   const modal = document.querySelectorAll('.b-modal')[0];
   const modalItems = document.querySelectorAll('.b-modal-item');
 
