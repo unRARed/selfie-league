@@ -28,7 +28,7 @@ class Score < ApplicationRecord
   scope :submitted, -> {
     with_attached_evidence.
       where("value IS NULL or title_id IS NULL or venue_id IS NULL").
-      order("created_at DESC")
+      order("created_at DESC").
       limit(100)
   }
 
