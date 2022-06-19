@@ -32,7 +32,6 @@ FactoryBot.define do
     }
   end
 
-  factory :published_score, traits: [:public, :curated, :claimed]
 
   factory :score do
     # trying to set as base64 works for
@@ -46,5 +45,7 @@ FactoryBot.define do
         content_type: "image/jpeg"
       )
     end
+
+    factory :published_score, traits: [:public, :curated, :claimed]
   end
 end

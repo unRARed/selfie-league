@@ -3,15 +3,12 @@ require 'rails_helper'
 RSpec.describe Score, type: :model do
   context :instance_methods do
     describe :evidence_thumb do
-      it "returns a variant at given :size" do
+      it "returns a variant cropped square at given :size" do
         score = create :score
 
         expect(
           score.evidence_thumb(200).variation.transformations[:crop]
         ).to eq "200x200+0+0"
-        expect(
-          score.evidence_thumb(200).variation.transformations[:quality]
-        ).to eq 80
       end
     end
 
@@ -25,9 +22,23 @@ RSpec.describe Score, type: :model do
       end
 
       it "returns the initials saved to the record" do
-        score = create :score, :curated
+        score = build :score, :curated
 
         expect(score.initials).to eq score.initials
+      end
+    end
+
+    describe :formatted_value do
+      it "returns the string '0' when value unset" do
+        score = build :score
+        expect(score.formatted_value).to eq "0"
+      end
+
+      it "returns the value formatted with commas" do
+        score = build :published_score
+
+        expect(score.formatted_value).to include ","
+        expect(score.formatted_value.tr(',', '').to_i).to eq score.value
       end
     end
   end

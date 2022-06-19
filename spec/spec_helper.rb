@@ -24,11 +24,19 @@ require 'active_storage_validations/matchers'
 SimpleCov.start do
   enable_coverage :branch
 
+  # pro tip: don't cover that which provides cover
   add_filter "/spec/"
+  add_filter "/initializers/"
+  add_filter "/config/"
 
   add_group "Models", "app/models"
   add_group "Controllers", "app/controllers"
+  add_group "Jobs", "app/jobs"
+  add_group "Mailers", "app/mailers"
+  add_group "Helpers", "app/helpers"
   add_group "Services", "app/services"
+  add_group "Channels", "app/channels"
+  add_group "Custom Libraries", "app/lib"
 end
 SimpleCov.minimum_coverage line: 90, branch: 80
 
