@@ -1,4 +1,4 @@
-= turbo_frame_tag dom_id(@score, "for_curation"),
+= turbo_frame_tag dom_id(@score, :for_curation),
   class: "animate__animated animate__fadeOut",
   data: { animate_out: "animate__fadeIn" }
   .c-score
@@ -10,7 +10,7 @@
           = @score.initials
     - if @score.value
       .c-score__item.c-score__item--value
-        = ActiveSupport::NumberHelper.number_to_delimited(@score.value)
+        = @score.formatted_value
     .c-score__item.c-score__item--title
       = @score.title&.name || "Some Title"
     .c-score__item.c-score__item--venue

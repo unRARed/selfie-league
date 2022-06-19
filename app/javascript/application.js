@@ -3,9 +3,10 @@ import "@hotwired/turbo-rails"
 import "./controllers"
 
 // Libraries
-import "@blaze/atoms/dist"
+// import "@blaze/atoms/dist"
 
 // Custom
 import "./modules/_alerts.js"
 import "./modules/_modal.js"
 import "./modules/_animation.js"
+import "./modules/_scroller.js"

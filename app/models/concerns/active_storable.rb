@@ -24,7 +24,7 @@ module ActiveStorable
     }.merge(options)
     variant_config = {
       format: 'jpg',
-      quality: 90,
+      quality: 80,
       auto_orient: true,
       rotate: 0,
       gravity: "center",

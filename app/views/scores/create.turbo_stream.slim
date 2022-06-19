@@ -1,0 +1,5 @@
+= turbo_stream.prepend :curation_index
+  = turbo_frame_tag dom_id(@score, :for_curation),
+    class: "animate__animated animate__fadeIn",
+    data: { animate_out: "animate__fadeOut" }
+    = render @score

@@ -1,4 +1,5 @@
 = turbo_stream_from :curation_index
 h2 = @view_detail.heading
 .o-flex-grid.o-flex-grid--space-evenly.u-centered
-  = render @view_detail.content
+  - # = render partial: "score", collection: @view_detail.content
+  = render @scores

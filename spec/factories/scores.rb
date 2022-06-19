@@ -1,23 +1,50 @@
 FactoryBot.define do
-  encoded = []
-  3.times do |n|
-    encoded << Base64.strict_encode64(File.open(
-      Rails.root.join('spec', 'support', "evidence-example-#{n+1}.jpg")
-    ).read)
+  filename = "evidence-example-#{[1,2,3].sample}.jpg"
+
+  trait :public do
+    is_approved { true }
   end
 
-  factory :score do
-    value { (100..1000).to_a.sample * 18260 }
-    evidence { { data: "data:image/jpeg;base64,#{encoded.sample}" } }
-    is_public { true }
+  trait :claimed do
+    profile
+  end
 
-    # associations
-    velma
+  trait :assigned do
+    initials { Faker::Name.initials }
+  end
+
+  trait :curated do
+    value { (100..1000).to_a.sample * 18260 }
+
     title
     venue
   end
 
+  trait :with_velma do
+    velma
+  end
+
+  # Data missing the metadata (as Velma payload arrives)
   trait :submitted do
-    evidence { { data: encoded.sample } }
+    evidence {
+      { data: Base64.strict_encode64(File.open(Rails.root.
+          join('spec', 'support', filename)).read) }
+    }
+  end
+
+  factory :published_score, traits: [:public, :curated, :claimed]
+
+  factory :score do
+    # trying to set as base64 works for
+    # seeding but fails with testing
+    after(:build) do |score|
+      score.evidence.attach(
+        io: File.open(Rails.root.
+          join('spec', 'support', filename)
+        ),
+        filename: "#{SecureRandom.uuid}_#{filename}",
+        content_type: "image/jpeg"
+      )
+    end
   end
 end

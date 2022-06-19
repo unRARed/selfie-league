@@ -5,7 +5,8 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
-  ActiveStorage::Current.url_options = { protocol: "https", host: "localhost:3000" }
+ActiveStorage::Current.
+  url_options = { protocol: "https", host: "localhost:3000" }
 
 venues = []
 3.times{ venues << FactoryBot.create(:venue) }
@@ -19,14 +20,24 @@ users = []
   users << user
 end
 
+# curated scores
 velmas = []
 4.times{ velmas << FactoryBot.create(:velma) }
 velmas.each do |velma|
+  # users.sample(5).each do |user|
+  #   user.profile.scores.create(
+  #     FactoryBot.attributes_for(:published_score).merge(
+  #     velma: velma,
+  #     title: titles.sample,
+  #     venue: venues.sample
+  #   ))
+  # end
+
+  # submitted scores
   users.sample(5).each do |user|
     user.profile.scores.create FactoryBot.attributes_for(:score).merge(
-      velma: velma,
-      title: titles.sample,
-      venue: venues.sample
+      velma: velma
     )
   end
 end
+

@@ -1,4 +1,4 @@
-window.addEventListener('turbo:load', (loadEvent) => {
+window.addEventListener('turbo:frame-load', (loadEvent) => {
   const alerts = document.querySelectorAll('.c-alert');
 
   alerts.forEach( (a) => {

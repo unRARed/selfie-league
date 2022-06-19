@@ -1,6 +1,8 @@
 class ScoresController < ApplicationController
+  # So Velmas can post JSON from anywhere
   protect_from_forgery :with => :null_session,
     only: [:create]
+
   before_action :authenticate, only: [:create]
   before_action :set_score, only: [:edit, :update, :show]
 
@@ -14,8 +16,9 @@ class ScoresController < ApplicationController
   def index
     @view_detail = ViewDetail.new(
       META.merge heading: "Current High Scores",
-        content: Score.published
+        content: Score.leaderboard
     )
+    @scores = Score.leaderboard
   end
 
   def submitted
@@ -23,6 +26,11 @@ class ScoresController < ApplicationController
       META.merge heading: "Submitted Scores for Curation",
         content: Score.submitted
     )
+    @scores = Score.submitted
+    # respond_to do |format|
+    #   format.html
+    #   format.turbo_stream
+    # end
     render :evidence
   end
 
@@ -31,6 +39,7 @@ class ScoresController < ApplicationController
       META.merge heading: "Candidates for Publishing",
         content: Score.curated
     )
+    @scores = Score.curated
     render :evidence
   end
 
@@ -39,24 +48,25 @@ class ScoresController < ApplicationController
   end
 
   def create
-    score = Score.new
-    score.assign_attributes score_params
+    @score = Score.new
+    @score.assign_attributes score_params
     # nested attributes assumes :id is the
     # key... but it ain't in this case
-    if velma_mac = score.velma&.mac
+    if velma_mac = @score.velma&.mac
       velma = Velma.find_or_create_by(mac: velma_mac)
-      score.velma = velma
+      @score.velma = velma
     end
     unless base64_image = evidence_param.dig(:evidence, :data)
       raise ActiveRecord::RecordInvalid
     end
     # convert the uploaded base64 data into valid Data URI
-    score.evidence = { data: "data:image/jpeg;base64,#{base64_image}" }
-    score.save!
+    @score.evidence = { data: "data:image/jpeg;base64,#{base64_image}" }
+    @score.save!
 
     respond_to do |format|
-      format.html
-      format.json  { render :json => score }
+      format.turbo_stream
+      format.html { redirect_to @score }
+      format.json  { render :json => @score }
     end
   end
 
@@ -64,9 +74,13 @@ class ScoresController < ApplicationController
   end
 
   def update
-  byebug
     @score.update! score_params
-    redirect_to @score
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to @score }
+      format.json  { render :json => @score }
+    end
   end
 
 private
@@ -89,6 +103,7 @@ private
       :venue_id,
       :value,
       :initials,
+      :is_approved,
       velma_attributes: [:mac]
     )
   end

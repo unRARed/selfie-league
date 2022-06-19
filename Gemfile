@@ -45,6 +45,9 @@ gem "aws-sdk-s3", require: false
 # Image uploads via API/JSON requests
 gem "active_storage_base64"
 
+# So we can validate image uploads better
+gem 'active_storage_validations'
+
 # Admin via /shadow-knows
 # gem "rails_admin", "~> 3.0" - no propshaft support yet... =(
 
@@ -93,6 +96,11 @@ group :development, :test do
   gem 'pry-byebug'
 end
 
+group :test do
+  gem 'simplecov', require: false
+  gem "capybara"
+end
+
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
@@ -105,5 +113,3 @@ group :development do
 
   gem "letter_opener"
 end
-
-gem "tailwindcss-rails", "~> 2.0"

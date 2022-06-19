@@ -1,9 +1,13 @@
 class ApplicationController < ActionController::Base
   # for ActiveStorage->variant handling
   include ActiveStorage::SetCurrent
+  include ApplicationHelper
 
   NotAuthorized = Class.new(StandardError)
-  rescue_from ActiveRecord::RecordNotFound, with: :not_found
+
+  rescue_from ActiveRecord::RecordInvalid do
+    render :edit
+  end
 
   rescue_from ActiveRecord::RecordNotFound do |exception|
     render_error_page(status: 404, text: 'Not found')
@@ -13,10 +17,12 @@ class ApplicationController < ActionController::Base
     render_error_page(status: 403, text: 'Forbidden')
   end
 
+
 private
 
   def render_error_page(status:, text:, template: 'errors/routing')
     respond_to do |format|
+      format.turbo_stream
       format.json { render json: {errors: [message: "#{status} #{text}"]}, status: status }
       # format.html { render template: template, status: status, layout: false }
       format.any  { head status }

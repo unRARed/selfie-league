@@ -144,10 +144,7 @@
 /*************/
 /* Overrides */
 /*************/
-.c-alert[role="alert"]
-  &.c-alert--toast
-    position: fixed
-    right: 0
+@import "blaze-overrides/alerts"
 
 .c-label
   padding-bottom: 4px
@@ -171,16 +168,6 @@ button:not(.c-button)
   border: 0
   &:hover
     color: rgba(256,120,190,1)
-
-.c-alert[role=alert]
-  background-color: $gray
-  margin: 0
-  &.c-alert--success
-    background-color: $green
-  &.c-alert--notice
-    background-color: $blue
-  &.c-alert--alert
-    background-color: $red
 
 ////////////
 // TABLES //

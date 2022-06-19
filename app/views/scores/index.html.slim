@@ -1,6 +1,10 @@
-h2 = @view_detail.heading
-.o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
-  - @view_detail.content.group_by(&:title).each do |title, title_scores|
-    .o-grid__cell class="o-grid__cell--width-50@medium"
-      h3 = title.name
-      = render partial: "table", locals: { scores: title_scores }
+= turbo_stream_from :curation_index
+.b-scroller data-selector=".b-score-grid" data-seconds="5"
+.b-score-grid
+  h2 = @view_detail.heading
+- @view_detail.content.group_by(&:title).each_slice(3) do |title_slice|
+  .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.b-score-grid
+    - title_slice.each do |title, title_scores|
+      .o-grid__cell class="o-grid__cell--width-33@medium"
+        h3 = title.name
+        = render partial: "table", locals: { scores: title_scores }
