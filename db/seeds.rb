@@ -35,9 +35,8 @@ velmas.each do |velma|
 
   # submitted scores
   users.sample(5).each do |user|
-    user.profile.scores.create FactoryBot.attributes_for(:score).merge(
-      velma: velma
-    )
+    user.profile.scores.create FactoryBot.
+      attributes_for(:score, :with_base64_evidence).merge(velma: velma)
   end
 end
 

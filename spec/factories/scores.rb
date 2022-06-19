@@ -2,14 +2,31 @@ FactoryBot.define do
   filename = "evidence-example-#{[1,2,3].sample}.jpg"
 
   factory :score do
-    after(:build) do |score|
-      score.evidence.attach(
-        io: File.open(Rails.root.
-          join('spec', 'support', filename)
-        ),
-        filename: "#{SecureRandom.uuid}_#{filename}",
-        content_type: "image/jpeg"
-      )
+    # NOTE: For use with rspec testing
+    trait :with_blob_evidence do
+      # the after(:build) seems to assume some
+      # base value and blows up in isolation
+      value { Faker::Number.number(digits: 8) }
+      after(:build) do |score|
+        score.evidence.attach(
+          io: File.open(Rails.root.
+            join('spec', 'support', filename)
+          ),
+          filename: "#{SecureRandom.uuid}_#{filename}",
+          content_type: "image/jpeg"
+        )
+      end
+    end
+
+    # NOTE: For use with db/seeds
+    trait :with_base64_evidence do
+      evidence {
+        { data: "data:image/jpeg;base64,#{Base64.strict_encode64(
+          File.open(Rails.root.
+            join('spec', 'support', filename)
+          ).read
+        )}" }
+      }
     end
 
     trait :public do
@@ -35,14 +52,7 @@ FactoryBot.define do
       velma
     end
 
-    # Data missing the metadata (as Velma payload arrives)
-    trait :submitted do
-      evidence {
-        { data: Base64.strict_encode64(File.open(Rails.root.
-            join('spec', 'support', filename)).read) }
-      }
-    end
-
-    factory :published_score, traits: [:public, :curated, :assigned]
+    factory :published_score,
+      traits: [:public, :curated, :assigned, :with_blob_evidence]
   end
 end

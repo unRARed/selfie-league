@@ -4,7 +4,7 @@ RSpec.describe Score, type: :model do
   context :instance_methods do
     describe :evidence_thumb do
       it "returns a variant cropped square at given :size" do
-        score = create :score
+        score = create :score, :with_blob_evidence, value: 1
 
         expect(
           score.evidence_thumb(200).variation.transformations[:crop]
@@ -15,7 +15,7 @@ RSpec.describe Score, type: :model do
     describe :initials do
       context "with associated profile" do
         it "returns the initials saved on the profile record" do
-          score = create :score, :claimed
+          score = create :score, :claimed, :with_blob_evidence
 
           expect(score.initials).to eq score.profile.initials
         end
@@ -44,7 +44,7 @@ RSpec.describe Score, type: :model do
 
     describe :is_published? do
       it "returns true if score includes in :published SQL scope" do
-        curated_score = create :score, :curated
+        curated_score = create :score, :curated, :with_blob_evidence
         published_score = create :published_score
 
         expect(curated_score.is_published?).to eq false
