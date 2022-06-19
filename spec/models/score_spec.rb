@@ -91,6 +91,30 @@ RSpec.describe Score, type: :model do
         expect(Score.curated).to include score
       end
     end
+
+    describe :assigned do
+      it "contains pending, curated, assigned scores" do
+        score = create :score
+        expect(Score.assigned).not_to include score
+        score.update value: 123456
+        expect(Score.assigned).not_to include score
+        score.create_title attributes_for(:title)
+        score.save
+        expect(Score.assigned).not_to include score
+        score.create_venue attributes_for(:venue)
+        score.save
+        expect(Score.assigned).not_to include score
+
+        # admin can set initials on a score - does
+        # not make the score "assigned"
+        score.update initials: 'RAR'
+        expect(Score.assigned).not_to include score
+
+        score.create_profile attributes_for(:profile)
+        score.save
+        expect(Score.assigned).to include score
+      end
+    end
   end
 
   context :hooks do
@@ -108,9 +132,9 @@ RSpec.describe Score, type: :model do
             and change{score_with_velma.venue}
           expect{score.valid?}.not_to change{score.title}
           expect{score.valid?}.not_to change{score.venue}
-          # expect(score_with_velma.venue).to eq velma.venue
         end
       end
+
       describe :sanitize_initials do
         it "converts initials to upcase, max 3 chars"
       end

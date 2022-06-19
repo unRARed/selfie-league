@@ -2,6 +2,8 @@ FactoryBot.define do
   filename = "evidence-example-#{[1,2,3].sample}.jpg"
 
   factory :score do
+    is_approved { false }
+
     # NOTE: For use with rspec testing
     trait :with_blob_evidence do
       # the after(:build) seems to assume some
