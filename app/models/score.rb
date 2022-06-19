@@ -42,11 +42,12 @@ class Score < ApplicationRecord
       where.not(value: nil).
       where.not(title: nil).
       where.not(venue: nil).
-      where(
-        'scores.initials IS NOT NULL OR profiles.initials IS NOT NULL'
-      ).
+      where("
+        scores.initials IS NOT NULL OR
+          profiles.initials IS NOT NULL
+      ").
       order("scores.created_at DESC").
-      limit(100)
+      limit(nil)
   }
 
   scope :assigned, -> {

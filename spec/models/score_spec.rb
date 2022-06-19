@@ -53,6 +53,46 @@ RSpec.describe Score, type: :model do
     end
   end
 
+  context :scopes do
+    describe :published do
+      it "contains fully curated, approved scores" do
+        score = create :score
+        expect(Score.published).not_to include score
+        score.update initials: 'RAR'
+        expect(Score.published).not_to include score
+        score.update value: 123456
+        expect(Score.published).not_to include score
+        score.create_title attributes_for(:title)
+        score.save
+        expect(Score.published).not_to include score
+        score.create_venue attributes_for(:venue)
+        score.save
+        expect(Score.published).not_to include score
+
+        score.update is_approved: true
+        expect(Score.published).to include score
+      end
+    end
+
+    describe :curated do
+      it "contains pending, curated scores" do
+        score = create :score
+        expect(Score.curated).not_to include score
+        score.update initials: 'RAR'
+        expect(Score.curated).not_to include score
+        score.update value: 123456
+        expect(Score.curated).not_to include score
+        score.create_title attributes_for(:title)
+        score.save
+        expect(Score.curated).not_to include score
+
+        score.create_venue attributes_for(:venue)
+        score.save
+        expect(Score.curated).to include score
+      end
+    end
+  end
+
   context :hooks do
     context :before_validation do
       describe :init_from_velma do
