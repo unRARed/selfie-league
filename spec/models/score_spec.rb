@@ -3,11 +3,36 @@ require 'rails_helper'
 RSpec.describe Score, type: :model do
   context :instance_methods do
     describe :evidence_thumb do
-      it "returns a variant cropped square at given :size" do
+      context "when fit fails to create the variant" do
+        it "returns the original asset" do
+          score = create :score, :with_blob_evidence, value: 1
+          asset_path = ActiveStorage::Service::DiskService.
+            new(root: Rails.root.to_s + '/tmp/storage/').
+            send(:path_for, score.evidence.blob.key)
+
+          # simulate that the original asset can't be found
+          File.delete(asset_path)
+          result = score.evidence_thumb(200)
+
+          expect(result).not_to be_a_kind_of(
+            ActiveStorage::VariantWithRecord
+          )
+          expect(result).to be_a_kind_of(
+            ActiveStorageSupport::Base64One
+          )
+        end
+      end
+
+      it "leverages active_storable#fit for square variant of given :size" do
         score = create :score, :with_blob_evidence, value: 1
 
+        result = score.evidence_thumb(200)
+
+        expect(result).to be_a_kind_of(
+          ActiveStorage::VariantWithRecord
+        )
         expect(
-          score.evidence_thumb(200).variation.transformations[:crop]
+          result.variation.transformations[:crop]
         ).to eq "200x200+0+0"
       end
     end
