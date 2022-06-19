@@ -61,7 +61,6 @@ class Score < ApplicationRecord
     curated.
       joins(:title).
       joins(:venue).
-      joins(:profile).
       where(is_approved: true).
       order("scores.value DESC").
       limit(nil)

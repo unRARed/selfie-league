@@ -41,10 +41,36 @@ RSpec.describe Score, type: :model do
         expect(score.formatted_value.tr(',', '').to_i).to eq score.value
       end
     end
+
+    describe :is_published? do
+      it "returns true if score includes in :published SQL scope" do
+        curated_score = create :score, :curated
+        published_score = create :published_score
+
+        expect(curated_score.is_published?).to eq false
+        expect(published_score.is_published?).to eq true
+      end
+    end
   end
 
   context :hooks do
     context :before_validation do
+      describe :init_from_velma do
+        it "presets the title and/or venue per the associated velma" do
+          score = build :score
+          velma = create :velma
+          score_with_velma = build :score, velma: velma
+
+          expect(score.title).to eq nil
+          expect(score.venue).to eq nil
+          expect{score_with_velma.valid?}.
+            to change{score_with_velma.title}.
+            and change{score_with_velma.venue}
+          expect{score.valid?}.not_to change{score.title}
+          expect{score.valid?}.not_to change{score.venue}
+          # expect(score_with_velma.venue).to eq velma.venue
+        end
+      end
       describe :sanitize_initials do
         it "converts initials to upcase, max 3 chars"
       end
