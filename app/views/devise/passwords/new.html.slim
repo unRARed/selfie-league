@@ -1,11 +1,16 @@
 .o-grid.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
   .o-grid__cell(
-    class="o-grid__cell--width-60@medium o-grid__cell--offset-20@medium"
+    class="o-grid__cell--width-40@medium o-grid__cell--offset-30@medium"
   )
     fieldset.o-fieldset
       .o-fieldset__legend
         h2 Forgot your password?
-      = form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f|
+        p No worries. It happens to the best of us. Type your email
+          here to receive a link where you can reset your password.
+      = form_for(\
+        resource, as: resource_name,
+        url: password_path(resource_name), html: { method: :post }\
+      ) do |f|
         = render "devise/shared/error_messages", resource: resource
         .o-form-element
           .c-label
@@ -13,7 +18,7 @@
           = f.email_field :email, autofocus: true, autocomplete: "email",
             class: 'c-field'
         .o-form-element
-          = f.submit "Send me reset password instructions",
+          = f.submit "Send me a reset link",
             data: { turbo: false },
             class: "c-button c-button--primary"
           p

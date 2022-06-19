@@ -1,6 +1,9 @@
 .c-alert[role=alert]
-  padding: var(--spacing-xsmall)
+  margin: 0 0 12px
   background-color: $gray
+  padding: var(--spacing-xsmall)
+  padding-left: var(--spacing-medium)
+  padding-right: var(--spacing-medium)
   &.c-alert--success
     background-color: $green
   &.c-alert--notice
@@ -11,4 +14,4 @@
     position: fixed
     right: 0
   &.c-alert--model-errors
-    margin: 0 0 12px
+    padding: var(--spacing-xsmall)
