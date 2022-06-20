@@ -3,7 +3,8 @@ class GenerateScoreEvidenceVariantsJob < ApplicationJob
 
   def perform(*args)
     Score.submitted.find_each do |score|
-      score.evidence_thumb(300).processed
+      next unless score.evidence.attached?
+      score.evidence_thumb(300)
     end
   end
 end
