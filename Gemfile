@@ -62,6 +62,9 @@ gem 'rack-cors'
 # better HTML emails
 gem 'premailer-rails'
 
+# pagination
+gem 'kaminari'
+
 #################
 ## Client Deps ##
 #################

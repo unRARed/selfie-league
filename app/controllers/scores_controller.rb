@@ -24,9 +24,9 @@ class ScoresController < ApplicationController
   def submitted
     @view_detail = ViewDetail.new(
       META.merge heading: "New Evidence",
-        content: Score.submitted
+        content: Score.submitted.page(params[:page])
     )
-    @scores = Score.submitted
+    @scores = Score.submitted.page(params[:page])
   end
 
   def selected

@@ -1,0 +1,20 @@
+.pagination
+  max-width: 200px
+  margin: 0 auto
+  font-family: $font-heading
+  font-size: 20px
+  text-align: center
+  margin-bottom: 12px
+  position: relative
+  &:before
+    content: 'Page: '
+    position: relative
+  .first,
+  .last
+    display: none
+  .next,
+  .prev
+    display: none
+  .page
+    &.current
+      text-shadow: 3px 3px 6px #000

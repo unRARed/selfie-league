@@ -1,4 +1,5 @@
 h2 = @view_detail.heading
+= paginate @scores
 .o-flex-grid.o-flex-grid--space-evenly.u-centered
   - @scores.each do |score|
     = form_with(\
@@ -12,3 +13,5 @@ h2 = @view_detail.heading
         .c-score__item.c-score__item--actions
           = form.submit class: "c-button c-button--success",
             value: "✔"
+.pt3
+  = paginate @scores
