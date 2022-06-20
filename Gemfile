@@ -59,13 +59,14 @@ gem "inline_svg"
 # for fonts via cloudfront
 gem 'rack-cors'
 
+# better HTML emails
+gem 'premailer-rails'
 
 #################
 ## Client Deps ##
 #################
 
 gem "listen"
-
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
