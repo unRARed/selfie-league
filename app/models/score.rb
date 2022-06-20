@@ -39,6 +39,11 @@ class Score < ApplicationRecord
       order("created_at DESC")
   }
 
+  scope :stale, -> {
+    submitted.
+      where("created_at < ?", 1.day.ago.utc)
+  }
+
   # STATE 2
   # The community has "selected" these scores and now
   # need to see their values (points) and other metadata set.
