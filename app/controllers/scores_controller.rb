@@ -23,20 +23,24 @@ class ScoresController < ApplicationController
 
   def submitted
     @view_detail = ViewDetail.new(
-      META.merge heading: "Submitted Scores for Curation",
+      META.merge heading: "New Evidence",
         content: Score.submitted
     )
     @scores = Score.submitted
-    # respond_to do |format|
-    #   format.html
-    #   format.turbo_stream
-    # end
+  end
+
+  def selected
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Evidence for Curation",
+        content: Score.selected
+    )
+    @scores = Score.selected
     render :evidence
   end
 
   def curated
     @view_detail = ViewDetail.new(
-      META.merge heading: "Candidates for Publishing",
+      META.merge heading: "Curated Scores",
         content: Score.curated
     )
     @scores = Score.curated
@@ -71,6 +75,21 @@ class ScoresController < ApplicationController
   end
 
   def edit
+  end
+
+  def select
+    @score = Score.find(params[:id])
+    unless @score.is_submitted?
+      raise ArgumentError, 'Not a selectable score.'
+    end
+    @score.update is_selected: true
+    flash[:success] =
+      "That score has been moved into the curation process."
+
+    respond_to do |format|
+      format.html { redirect_to scores_submitted_path }
+      format.json  { render :json => @score }
+    end
   end
 
   def update

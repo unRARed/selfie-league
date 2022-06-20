@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_06_19_213513) do
+ActiveRecord::Schema[7.0].define(version: 2022_06_20_030916) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -62,6 +62,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_06_19_213513) do
     t.bigint "title_id"
     t.bigint "velma_id"
     t.string "initials"
+    t.boolean "is_selected", default: false, null: false
     t.index ["profile_id"], name: "index_scores_on_profile_id"
     t.index ["title_id"], name: "index_scores_on_title_id"
     t.index ["velma_id"], name: "index_scores_on_velma_id"

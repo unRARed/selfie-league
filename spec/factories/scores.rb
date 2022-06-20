@@ -31,6 +31,10 @@ FactoryBot.define do
       }
     end
 
+    trait :selected do
+      is_selected { true }
+    end
+
     trait :public do
       is_approved { true }
     end
@@ -39,7 +43,7 @@ FactoryBot.define do
       profile
     end
 
-    trait :assigned do
+    trait :stamped do
       initials { Faker::Name.initials }
     end
 
@@ -55,6 +59,8 @@ FactoryBot.define do
     end
 
     factory :published_score,
-      traits: [:public, :curated, :assigned, :with_blob_evidence]
+      traits: [
+        :selected, :stamped, :curated, :public, :with_blob_evidence
+      ]
   end
 end

@@ -10,10 +10,16 @@ Rails.application.routes.draw do
 
   scope "/scores", as: :scores do
     get "submitted", to: "scores#submitted"
+    get "selected", to: "scores#selected"
     get "curated", to: "scores#curated"
   end
   get "evidence", to: redirect("/scores/submitted")
-  resources :scores, only: [:index, :edit, :show, :update]
+
+  resources :scores, only: [:index, :edit, :show, :update] do
+    member do
+      patch :select
+    end
+  end
 
   # for the Spy Cam - TODO: change path and then update devices
   resources :scores, path: "current-high-scores", only: [:create]

@@ -29,24 +29,56 @@ class Score < ApplicationRecord
 
   accepts_nested_attributes_for :velma, reject_if: :all_blank
 
+  # STATE 1
+  # These scores have arrived via the automation and contain
+  # only the evidence and what can be determined upfront
+  # per the associated velma.
   scope :submitted, -> {
     with_attached_evidence.
+      where(is_selected: false)
+  }
+
+  # STATE 2
+  # The community has "selected" these scores and now
+  # need to see their values (points) and other metadata set.
+  scope :selected, -> {
+    with_attached_evidence.
+      where(is_selected: true).
       where("value IS NULL or title_id IS NULL or venue_id IS NULL").
+      left_joins(:profile).
+      where("
+        scores.initials IS NULL OR
+          profiles.initials IS NULL
+      ").
       order("created_at DESC").
       limit(100)
   }
 
+  # STATE 3
+  # The community has fully "curated" these scores and only
+  # need to have an admin (or pragmatically via "vouches")
+  # approve the scores for publishing.
   scope :curated, -> {
     with_attached_evidence.
+      where(is_selected: true).
       left_joins(:profile).
+      joins(:title).
+      joins(:venue).
       where.not(value: nil).
-      where.not(title: nil).
-      where.not(venue: nil).
       where("
         scores.initials IS NOT NULL OR
           profiles.initials IS NOT NULL
       ").
       order("scores.created_at DESC").
+      limit(nil)
+  }
+
+  # STATE 3 (final)
+  # These scores have been fully curated and approved.
+  scope :published, -> {
+    curated.
+      where(is_approved: true).
+      order("scores.value DESC").
       limit(nil)
   }
 
@@ -56,15 +88,6 @@ class Score < ApplicationRecord
       where(is_approved: false).
       order("scores.created_at DESC").
       limit(100)
-  }
-
-  scope :published, -> {
-    curated.
-      joins(:title).
-      joins(:venue).
-      where(is_approved: true).
-      order("scores.value DESC").
-      limit(nil)
   }
 
   scope :at_venue, -> (venue_slug) {
@@ -98,6 +121,10 @@ class Score < ApplicationRecord
 
   def is_published?
     Score.published.include? self
+  end
+
+  def is_submitted?
+    Score.submitted.include? self
   end
 
 private

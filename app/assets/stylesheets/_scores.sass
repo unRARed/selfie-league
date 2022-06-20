@@ -9,9 +9,20 @@
   position: relative
   overflow: hidden
   margin-bottom: 10px
+  &.c-score--select
+    .c-score__item--background
+      &:before
+        display: none
+    .c-score__item--actions
+      position: absolute
+      bottom: 0
+      right: 0
+      .c-button
+        padding-top: 0px
+        padding-bottom: 0px
+        font-size: 36px
   &.c-score--form
     overflow-y: auto
-    // background-color: darken($pink, 30%)
     padding: 12px
     padding-top: 36px
     max-width: 300px

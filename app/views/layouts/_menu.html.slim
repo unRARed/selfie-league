@@ -8,7 +8,10 @@
   .c-menu__group.c-menu__group--right
       - if user_signed_in?
         .c-menu__item
-          = link_to "Submitted", scores_submitted_path
+          = link_to "New Evidence", scores_submitted_path
+        .c-menu__item
+          = link_to "Selected", scores_selected_path
+        - # TODO: wrap inside a admin policy check
         .c-menu__item
           = link_to "Curated", scores_curated_path
         .c-menu__item

@@ -83,6 +83,8 @@ RSpec.describe Score, type: :model do
       it "contains fully curated, approved scores" do
         score = create :score
         expect(Score.published).not_to include score
+        score.update is_selected: true
+        expect(Score.published).not_to include score
         score.update initials: 'RAR'
         expect(Score.published).not_to include score
         score.update value: 123456
@@ -103,6 +105,8 @@ RSpec.describe Score, type: :model do
       it "contains pending, curated scores" do
         score = create :score
         expect(Score.curated).not_to include score
+        score.update is_selected: true
+        expect(Score.curated).not_to include score
         score.update initials: 'RAR'
         expect(Score.curated).not_to include score
         score.update value: 123456
@@ -120,6 +124,8 @@ RSpec.describe Score, type: :model do
     describe :assigned do
       it "contains pending, curated, assigned scores" do
         score = create :score
+        expect(Score.assigned).not_to include score
+        score.update is_selected: true
         expect(Score.assigned).not_to include score
         score.update value: 123456
         expect(Score.assigned).not_to include score

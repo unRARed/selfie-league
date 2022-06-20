@@ -18,5 +18,5 @@
     - if @score.evidence.attached?
       .c-score__item.c-score__item--background
         = render partial: "scores/evidence_fit",
-          locals: { score: @score, fit: 400 }
+          locals: { score: @score, fit: 300 }
     = link_to "", edit_score_path(@score), class: "u-absolute-layer"

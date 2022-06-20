@@ -17,3 +17,10 @@ DATA=$( base64 ~/Desktop/breakers.jpg ) && echo \
   -H 'Content-Type: application/json' -u \
   "selfie:$SELFIE_LEAGUE_API_TOKEN" -d @-
 ```
+Development
+-----------
+
+### User accounts
+
+    Email: user1@example.com # user2@, user3@, etc. (up to 12)
+    Password: password
