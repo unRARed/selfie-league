@@ -45,17 +45,18 @@
             collect{|v| [v.name, v.id]}, selected: @score.venue_id),
           { prompt: " - Select Venue - "  },
           class: "c-field u-large"
-      .c-score__item.c-score__item--publish
-        .o-form-element
-          label(
-            for="score_#{form.object_id}_is_approved"
-            class="c-toggle"
-          )
-            | Publish?
-            = form.check_box :is_approved, value: @score.is_approved?,
-              id: "score_#{form.object_id}_is_approved"
-            div class="c-toggle__track"
-              div class="c-toggle__handle"
+      - if current_user&.is_admin?
+        .c-score__item.c-score__item--publish
+          .o-form-element
+            label(
+              for="score_#{form.object_id}_is_approved"
+              class="c-toggle"
+            )
+              | Publish?
+              = form.check_box :is_approved, value: @score.is_approved?,
+                id: "score_#{form.object_id}_is_approved"
+              div class="c-toggle__track"
+                div class="c-toggle__handle"
       .pt2
         = form.submit class: "c-button c-button--success"
         = link_to "Cancel", @score,

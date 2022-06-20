@@ -43,6 +43,12 @@ class ScoresController < ApplicationController
   end
 
   def curated
+    unless current_user&.is_admin?
+      flash[:alert] =
+        "You need to be admin to do that."
+      return redirect_to root_path
+    end
+
     @view_detail = ViewDetail.new(
       META.merge heading: "Curated Scores",
         content: Score.curated
