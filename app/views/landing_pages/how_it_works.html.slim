@@ -1,0 +1,55 @@
+h2 How it Works
+h3.u-centered Curating Score Evidence
+.o-grid.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
+  .o-grid__cell(
+    class="o-grid__cell--width-80@medium o-grid__cell--offset-10@medium"
+  )
+    .o-grid.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
+      .o-grid__cell
+        h4 Step 1
+        = image_tag 'velma-v1.jpg', width: "100%"
+        p New evidence is sent from the game and
+          processed by the system.
+      .o-grid__cell
+        h4 Step 2
+        = image_tag 'evidence-example.jpg',
+          width: "100%"
+        p
+          span> Community looks through the
+          = link_to "pool of new, incoming evidence",
+            scores_submitted_path
+          span< selecting the clearest, strongest
+            evidence for further curation.
+    .o-grid.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
+      .o-grid__cell
+        h4 Step 3
+        = image_tag 'curation-example.png',
+          width: "100%"
+        p
+          span> Community
+          = link_to "curates the selected evidence",
+            scores_selected_path
+          span , setting the Score’s value, player
+            initials and other metadata, along with
+            some which might not be able to possible
+            to determine. An example of this would be
+            the player initials for a game which
+            doesn't have a mechanism for recording
+            that information (such as EM games and
+            earlier solid state, street-level games).
+      .o-grid__cell
+        h4 Step 4
+        p
+          span> The final step asks that a system admin
+            provide one further sanity check of the
+            curated score, and upon approval, the
+            score is immediately published and becomes
+            a candidate for
+          = link_to "the leaderboard here",
+            scores_path
+          span .
+        = image_tag 'board-example.jpg',
+          width: "100%"
+        p In the near future, the community will be
+          able to "vouch" for scores as an alternative
+          to the system admin inspection.

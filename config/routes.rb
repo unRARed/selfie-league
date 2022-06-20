@@ -25,6 +25,10 @@ Rails.application.routes.draw do
   resources :scores, path: "current-high-scores", only: [:create]
   # mount RailsAdmin::Engine => '/shadow-knows', as: 'rails_admin'
 
+  namespace :landing_pages, path: '/' do
+    get "how-it-works", to: "how_it_works"
+  end
+
   # Per https://edgeguides.rubyonrails.org/\
   #   active_storage_overview.html#putting-a-cdn-in-front-of-active-storage
   direct :cdn_image do |model, options|

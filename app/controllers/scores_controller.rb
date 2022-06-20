@@ -4,10 +4,11 @@ class ScoresController < ApplicationController
     only: [:create]
 
   before_action :authenticate, only: [:create]
-  before_action :set_score, only: [:edit, :update, :show]
+  before_action :set_score,
+    only: [:edit, :update, :show]
 
   META = {
-    title: "Current High Scores | Selfie League",
+    title: "Selfie League",
     description: "All the best scores set on Selfie League-enhanced
       games. Backed by photo evidence carefully curated by the Selfie
       League community."
@@ -15,8 +16,11 @@ class ScoresController < ApplicationController
 
   def index
     @view_detail = ViewDetail.new(
-      META.merge heading: "Current High Scores",
+      META.merge(
+        title: "Global Leaderboard | Selfie League",
+        heading: "Global Leaderboard",
         content: Score.leaderboard
+      )
     )
     @scores = Score.leaderboard
   end

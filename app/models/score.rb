@@ -36,12 +36,12 @@ class Score < ApplicationRecord
   scope :submitted, -> {
     with_attached_evidence.
       where(is_selected: false).
-      order("created_at DESC")
+      order("scores.created_at DESC")
   }
 
-  scope :stale, -> {
+  scope :ignored, -> {
     submitted.
-      where("created_at < ?", 1.day.ago.utc)
+      where("scores.created_at < ?", 1.day.ago.utc)
   }
 
   # STATE 2
@@ -56,8 +56,12 @@ class Score < ApplicationRecord
         scores.initials IS NULL OR
           profiles.initials IS NULL
       ").
-      order("created_at DESC").
-      limit(100)
+      order("scores.created_at DESC")
+  }
+
+  scope :stale, -> {
+    selected.
+      where("scores.created_at < ?", 1.week.ago.utc)
   }
 
   # STATE 3
@@ -75,8 +79,7 @@ class Score < ApplicationRecord
         scores.initials IS NOT NULL OR
           profiles.initials IS NOT NULL
       ").
-      order("scores.created_at DESC").
-      limit(nil)
+      order("scores.created_at DESC")
   }
 
   # STATE 3 (final)
@@ -84,16 +87,14 @@ class Score < ApplicationRecord
   scope :published, -> {
     curated.
       where(is_approved: true).
-      order("scores.value DESC").
-      limit(nil)
+      order("scores.value DESC")
   }
 
   scope :assigned, -> {
     curated.
       where.not(profile: nil).
       where(is_approved: false).
-      order("scores.created_at DESC").
-      limit(100)
+      order("scores.created_at DESC")
   }
 
   scope :at_venue, -> (venue_slug) {
@@ -105,7 +106,7 @@ class Score < ApplicationRecord
   scope :leaderboard, -> {
     published.
       group("titles.name, scores.id").
-      order("titles.name ASC, scores.value DESC")
+      reorder("scores.value DESC")
   }
 
   def evidence_thumb(size)

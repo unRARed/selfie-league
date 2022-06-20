@@ -4,7 +4,10 @@
         = inline_svg_tag("selfie-league-logo.svg", width: 60)
       .c-menu__item.c-menu__item--acronym SL
       .c-menu__item
-        = link_to "High Scores", scores_path
+        = link_to "Leaderboard", scores_path
+      .c-menu__item
+        = link_to "How it works",
+          landing_pages_how_it_works_path
   .c-menu__group.c-menu__group--right
       - if user_signed_in?
         .c-menu__item
