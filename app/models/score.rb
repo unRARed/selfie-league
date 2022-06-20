@@ -35,7 +35,8 @@ class Score < ApplicationRecord
   # per the associated velma.
   scope :submitted, -> {
     with_attached_evidence.
-      where(is_selected: false)
+      where(is_selected: false).
+      order("created_at DESC")
   }
 
   # STATE 2
