@@ -28,8 +28,13 @@
           autocomplete: "new-password",
           class: 'c-field'
       .actions
-        = f.submit "Sign up", data: { turbo: false },
-          class: "c-button c-button--primary"
+        .u-text--quiet As you may be aware,
+          Cloud-based email deliverability can be frustrating. If you
+          do not receive an account confirmation email within a few
+          minutes, please your check your bulk/spam folder for the link.
+        .mt3
+          = f.submit "Sign up", data: { turbo: false },
+            class: "c-button c-button--primary u-xlarge"
         p
           span> Already have an account?
           = link_to "Log in", new_session_path(resource_name)
