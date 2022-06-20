@@ -45,7 +45,7 @@ RSpec.describe ActiveStorable do
         instance.save
 
         expect(
-          instance.fit('as_id', width: 200)
+          instance.fit('as_id', width: 1)
         ).to eq nil
       end
     end

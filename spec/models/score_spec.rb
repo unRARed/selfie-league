@@ -12,7 +12,7 @@ RSpec.describe Score, type: :model do
 
           # simulate that the original asset can't be found
           File.delete(asset_path)
-          result = score.evidence_thumb(200)
+          result = score.evidence_thumb(1)
 
           expect(result).not_to be_a_kind_of(
             ActiveStorage::VariantWithRecord
@@ -26,14 +26,14 @@ RSpec.describe Score, type: :model do
       it "leverages active_storable#fit for square variant of given :size" do
         score = create :score, :with_blob_evidence, value: 1
 
-        result = score.evidence_thumb(200)
+        result = score.evidence_thumb(1)
 
         expect(result).to be_a_kind_of(
           ActiveStorage::VariantWithRecord
         )
         expect(
           result.variation.transformations[:crop]
-        ).to eq "200x200+0+0"
+        ).to eq "1x1+0+0"
       end
     end
 

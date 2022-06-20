@@ -2,7 +2,7 @@
   = turbo_frame_tag dom_id(@score, :for_curation),
     class: "animate__animated animate__fadeIn",
     data: { animate_out: "animate__fadeOut" }
-    - thumb = cdn_image_url(@score.evidence_thumb(400))
+    - thumb = cdn_image_url(@score.evidence_thumb(300))
     .c-score.c-score--form
       = turbo_frame_tag "#{dom_id(@score, :for_curation)}_errors"
       = render partial: "shared/model_errors", locals: { record: @score }
@@ -14,7 +14,7 @@
           script type="modal-content"
             = h(image_tag cdn_image_url(@score.evidence))
           = render partial: "evidence_fit",
-            locals: { score: @score, fit: 400 }
+            locals: { score: @score, fit: 300 }
       .c-score__item
         .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
           .o-grid__cell class="o-grid__cell--width-65"
