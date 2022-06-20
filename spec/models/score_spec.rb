@@ -47,7 +47,7 @@ RSpec.describe Score, type: :model do
       end
 
       it "returns the initials saved to the record" do
-        score = build :score, :curated
+        score = build :score, :recorded
 
         expect(score.initials).to eq score.initials
       end
@@ -69,10 +69,10 @@ RSpec.describe Score, type: :model do
 
     describe :is_published? do
       it "returns true if score includes in :published SQL scope" do
-        curated_score = create :score, :curated, :with_blob_evidence
+        recorded_score = create :score, :recorded, :with_blob_evidence
         published_score = create :published_score
 
-        expect(curated_score.is_published?).to eq false
+        expect(recorded_score.is_published?).to eq false
         expect(published_score.is_published?).to eq true
       end
     end

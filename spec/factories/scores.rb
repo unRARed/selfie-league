@@ -47,7 +47,7 @@ FactoryBot.define do
       initials { Faker::Name.initials }
     end
 
-    trait :curated do
+    trait :recorded do
       value { (100..1000).to_a.sample * 18260 }
 
       title
@@ -60,7 +60,7 @@ FactoryBot.define do
 
     factory :published_score,
       traits: [
-        :selected, :stamped, :curated, :public, :with_blob_evidence
+        :selected, :stamped, :recorded, :public, :with_blob_evidence
       ]
   end
 end
