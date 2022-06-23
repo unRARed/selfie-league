@@ -29,19 +29,19 @@ class Score < ApplicationRecord
 
   accepts_nested_attributes_for :velma, reject_if: :all_blank
 
+  scope :arrived, -> {
+    with_attached_evidence.
+      where(is_processed: false)
+  }
   # STATE 1
   # These scores have arrived via the automation and contain
   # only the evidence and what can be determined upfront
   # per the associated velma.
   scope :submitted, -> {
     with_attached_evidence.
+      where(is_processed: true).
       where(is_selected: false).
       order("scores.created_at DESC")
-  }
-
-  scope :ignored, -> {
-    submitted.
-      where("scores.created_at < ?", 1.day.ago.utc)
   }
 
   # STATE 2
@@ -49,6 +49,7 @@ class Score < ApplicationRecord
   # need to see their values (points) and other metadata set.
   scope :selected, -> {
     with_attached_evidence.
+      where(is_processed: true).
       where(is_selected: true).
       where("value IS NULL or title_id IS NULL or venue_id IS NULL").
       left_joins(:profile).
@@ -59,17 +60,13 @@ class Score < ApplicationRecord
       order("scores.created_at DESC")
   }
 
-  scope :stale, -> {
-    selected.
-      where("scores.created_at < ?", 1.week.ago.utc)
-  }
-
   # STATE 3
   # The community has fully "curated" these scores and only
   # need to have an admin (or pragmatically via "vouches")
   # approve the scores for publishing.
   scope :curated, -> {
     with_attached_evidence.
+      where(is_processed: true).
       where(is_selected: true).
       left_joins(:profile).
       joins(:title).
@@ -82,7 +79,7 @@ class Score < ApplicationRecord
       order("scores.created_at DESC")
   }
 
-  # STATE 3 (final)
+  # STATE 4 (final)
   # These scores have been fully curated and approved.
   scope :published, -> {
     curated.
@@ -90,6 +87,20 @@ class Score < ApplicationRecord
       order("scores.value DESC")
   }
 
+  # For use with PurgeStaleScoresJob
+  scope :ignored, -> {
+    submitted.
+      where("scores.created_at < ?", 1.day.ago.utc)
+  }
+
+  # For use with PurgeStaleScoresJob
+  scope :stale, -> {
+    selected.
+      where("scores.created_at < ?", 1.week.ago.utc)
+  }
+
+  # Scores that have not gone public yet and
+  # have been directly assigned to profile
   scope :assigned, -> {
     curated.
       where.not(profile: nil).
@@ -97,12 +108,15 @@ class Score < ApplicationRecord
       order("scores.created_at DESC")
   }
 
+  # Published scores tied to a particular venue
   scope :at_venue, -> (venue_slug) {
     published.
       joins(:venue).
-      where("venues.slug = ?", venue_slug)
+      where("venues.slug = ?", venue_slug).
+      reorder("scores.value DESC")
   }
 
+  # Global leaderboard
   scope :leaderboard, -> {
     published.
       group("titles.name, scores.id").

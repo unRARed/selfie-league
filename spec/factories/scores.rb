@@ -2,6 +2,7 @@ FactoryBot.define do
   filename = "evidence-example-#{[1,2,3].sample}.jpg"
 
   factory :score do
+    is_processed { true }
     is_approved { false }
 
     # NOTE: For use with rspec testing
@@ -62,5 +63,8 @@ FactoryBot.define do
       traits: [
         :selected, :stamped, :recorded, :public, :with_blob_evidence
       ]
+    factory :arrived_score do
+      is_processed { false }
+    end
   end
 end
