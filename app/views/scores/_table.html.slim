@@ -17,7 +17,7 @@
         td class="c-table__cell" colspan="3" Grand Champion
       - for i in 0..4
         tr class="c-table__row#{' c-table__row--winner' if i == 0}"
-          td class="c-table__cell" #{i unless i == 0} #{scores[i].initials || ""}
+          td class="c-table__cell" #{i unless i == 0} #{scores[i]&.initials || ""}
           td class="c-table__cell"
             = number_to_human(scores[i]&.value, precision: 3)
           td class="c-table__cell"
