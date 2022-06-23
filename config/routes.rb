@@ -16,7 +16,7 @@ Rails.application.routes.draw do
   end
   get "evidence", to: redirect("/scores/submitted")
 
-  resources :scores, only: [:index, :edit, :show, :update] do
+  resources :scores, only: [:index, :edit, :show, :update, :destroy] do
     member do
       patch :select
     end

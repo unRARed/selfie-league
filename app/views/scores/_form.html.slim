@@ -61,3 +61,11 @@
         = form.submit class: "c-button c-button--success"
         = link_to "Cancel", @score,
           class: "c-button c-button--info c-button--ghost ml2"
+        = link_to "×", score_path(@score),
+          :method => :delete,
+          :data => {\
+            turbo_method: :delete,
+            turbo_frame: dom_id(@score, :for_curation),
+            turbo_confirm: "You really want to destroy the evidence?"\
+          },
+          :class => "c-button c-button--error c-button--ghost ml2"

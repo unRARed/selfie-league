@@ -27,7 +27,7 @@
             = link_to "2. Curate Scores", scores_selected_path
           .c-menu__item
             - if current_user&.is_admin?
-              = link_to "3. Approve Scores",
+              = link_to "3. Publish Scores",
                 scores_curated_path
             - else
               span 3. Admin Required

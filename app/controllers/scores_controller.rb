@@ -5,7 +5,7 @@ class ScoresController < ApplicationController
 
   before_action :authenticate, only: [:create]
   before_action :set_score,
-    only: [:edit, :update, :show]
+    only: [:edit, :update, :show, :destroy]
 
   META = {
     title: "Selfie League",
@@ -36,9 +36,9 @@ class ScoresController < ApplicationController
   def selected
     @view_detail = ViewDetail.new(
       META.merge heading: "Evidence for Curation",
-        content: Score.selected
+        content: Score.selected.page(params[:page])
     )
-    @scores = Score.selected
+    @scores = Score.selected.page(params[:page])
     render :evidence
   end
 
@@ -51,9 +51,9 @@ class ScoresController < ApplicationController
 
     @view_detail = ViewDetail.new(
       META.merge heading: "Curated Scores",
-        content: Score.curated
+        content: Score.curated.page(params[:page])
     )
-    @scores = Score.curated
+    @scores = Score.curated.page(params[:page])
     render :evidence
   end
 
@@ -66,18 +66,18 @@ class ScoresController < ApplicationController
 
     @view_detail = ViewDetail.new(
       META.merge heading: "Published Scores",
-        content: Score.published
+        content: Score.published.page(params[:page])
     )
-    @scores = Score.published
+    @scores = Score.published.page(params[:page])
     render :evidence
   end
-
 
   def venue_index
     raise ActiveRecord::RecordNotFound unless (
       venue = Venue.find_by(slug: params[:venue_slug])
     )
     @scores = Score.at_venue(venue.slug)
+
     @venue_name = venue.name
     render :index
   end
@@ -131,6 +131,18 @@ class ScoresController < ApplicationController
     respond_to do |format|
       format.turbo_stream
       format.html { redirect_to @score }
+      format.json  { render :json => @score }
+    end
+  end
+
+  def destroy
+    @score.destroy!
+
+    respond_to do |format|
+      format.turbo_stream {
+        render turbo_stream: turbo_stream.remove("for_curation_score_#{@score.id}")
+      }
+      format.html { redirect_back fallback_location: scores_curated_path }
       format.json  { render :json => @score }
     end
   end

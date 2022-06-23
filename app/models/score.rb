@@ -31,7 +31,7 @@ class Score < ApplicationRecord
   # }
   # after_save_commit { broadcast_replace_to :curation_index }
   # after_update_commit { broadcast_replace_to :curation_index }
-  # after_destroy_commit { broadcast_remove_to :curation_index }
+  after_destroy_commit { broadcast_remove_to :curation_index }
 
   accepts_nested_attributes_for :velma, reject_if: :all_blank
 
@@ -72,6 +72,7 @@ class Score < ApplicationRecord
   # approve the scores for publishing.
   scope :curated, -> {
     with_attached_evidence.
+      where(is_approved: false).
       where(is_processed: true).
       where(is_selected: true).
       left_joins(:profile).
@@ -88,8 +89,18 @@ class Score < ApplicationRecord
   # STATE 4 (final)
   # These scores have been fully curated and approved.
   scope :published, -> {
-    curated.
+    with_attached_evidence.
       where(is_approved: true).
+      where(is_processed: true).
+      where(is_selected: true).
+      left_joins(:profile).
+      joins(:title).
+      joins(:venue).
+      where.not(value: nil).
+      where("
+        scores.initials IS NOT NULL OR
+          profiles.initials IS NOT NULL
+      ").
       order("scores.value DESC")
   }
 

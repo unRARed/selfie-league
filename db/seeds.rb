@@ -14,6 +14,7 @@ titles = []
 3.times{ titles << FactoryBot.create(:title) }
 
 users = []
+FactoryBot.create :user, :admin
 12.times do
   user = FactoryBot.create(:user)
   user.create_profile FactoryBot.attributes_for(:profile)
