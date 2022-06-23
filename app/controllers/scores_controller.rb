@@ -79,6 +79,7 @@ class ScoresController < ApplicationController
     )
     @scores = Score.at_venue(venue.slug)
     @venue_name = venue.name
+    render :index
   end
 
   def create
@@ -117,7 +118,9 @@ class ScoresController < ApplicationController
       "That score has been moved into the curation process."
 
     respond_to do |format|
-      format.html { redirect_to scores_submitted_path }
+      format.html {
+        redirect_to scores_submitted_path(page: params[:page])
+      }
       format.json  { render :json => @score }
     end
   end

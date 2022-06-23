@@ -3,6 +3,8 @@ class ApplicationController < ActionController::Base
   include ActiveStorage::SetCurrent
   include ApplicationHelper
 
+  helper_method :is_display?
+
   NotAuthorized = Class.new(StandardError)
 
   rescue_from ActiveRecord::RecordInvalid do
@@ -17,6 +19,9 @@ class ApplicationController < ActionController::Base
     render_error_page(status: 403, text: 'Forbidden')
   end
 
+  def is_display?
+    params.has_key?(:display)
+  end
 
 private
 
