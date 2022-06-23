@@ -20,7 +20,7 @@ html
             .o-grid__cell = render partial: "layouts/menu"
     main.c-layout-main
       .o-container.o-container--xlarge
-        = render partial: "layouts/flash"
+        /* = render partial: "layouts/flash" */
         = turbo_frame_tag :toast_flash
           = render partial: "layouts/toast_flash"
         = yield

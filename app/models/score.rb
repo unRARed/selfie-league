@@ -165,6 +165,10 @@ class Score < ApplicationRecord
     Score.submitted.include? self
   end
 
+  def is_curated?
+    Score.curated.include? self
+  end
+
 private
 
   def init_from_velma

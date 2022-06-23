@@ -128,6 +128,9 @@ class ScoresController < ApplicationController
 
   def update
     @score.update! score_params
+    flash.now[:success] = @score.is_curated? ?
+      "That score is now being considered for publication." :
+      "That score has been updated."
 
     respond_to do |format|
       format.turbo_stream
@@ -139,11 +142,10 @@ class ScoresController < ApplicationController
   def destroy
     @score.destroy!
 
+    flash.now[:success] = "That score has been removed."
+
     respond_to do |format|
-      format.turbo_stream {
-        render turbo_stream: turbo_stream.
-          remove("for_curation_score_#{@score.id}")
-      }
+      format.turbo_stream
       format.html { redirect_back fallback_location: scores_curated_path }
       format.json  { render :json => @score }
     end
