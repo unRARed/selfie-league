@@ -114,7 +114,7 @@ class ScoresController < ApplicationController
       raise ArgumentError, 'Not a selectable score.'
     end
     @score.update is_selected: true
-    flash[:success] =
+    flash.now[:success] =
       "That score has been moved into the curation process."
 
     respond_to do |format|
