@@ -21,6 +21,8 @@ html
     main.c-layout-main
       .o-container.o-container--xlarge
         = render partial: "layouts/flash"
+        = turbo_frame_tag :toast_flash
+          = render partial: "layouts/toast_flash"
         = yield
     - unless is_display?
       footer.c-layout-footer

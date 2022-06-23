@@ -19,6 +19,11 @@ class ApplicationController < ActionController::Base
     render_error_page(status: 403, text: 'Forbidden')
   end
 
+  def render_flash
+    render turbo_stream: turbo_stream.
+      update(:flash, partial: "layouts/flash")
+  end
+
   def is_display?
     params.has_key?(:display)
   end

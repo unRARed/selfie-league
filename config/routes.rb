@@ -18,6 +18,7 @@ Rails.application.routes.draw do
 
   resources :scores, only: [:index, :edit, :show, :update, :destroy] do
     member do
+      get :preview
       patch :select
     end
   end

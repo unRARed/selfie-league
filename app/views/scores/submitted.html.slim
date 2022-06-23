@@ -2,17 +2,12 @@ h2 = @view_detail.heading
 = paginate @scores, remote: true
 .o-flex-grid.o-flex-grid--space-evenly.u-centered
   - @scores.each do |score|
-    = form_with(\
-      model: score, url: select_score_path(score)\
-    ) do |form|
-      = hidden_field_tag :page, params[:page]
+    = turbo_frame_tag dom_id(score, :for_curation),
+      class: "animate__animated animate__fadeIn",
+      data: { animate_out: "animate__fadeOut" },
+      src: preview_score_path(score), loading: :lazy
       .c-score.c-score--select
-        - if score.evidence.attached?
-          .c-score__item.c-score__item--background
-            = render partial: "scores/evidence_fit",
-              locals: { score: score, fit: 300 }
-        .c-score__item.c-score__item--actions
-          = form.submit class: "c-button c-button--success",
-            value: "✔"
+        .c-score__item.c-score__item--background
+          = inline_svg_tag("selfie-league-logo.svg", width: 300)
 .pt3
   = paginate @scores, remote: true

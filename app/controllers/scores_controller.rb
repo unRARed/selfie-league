@@ -5,7 +5,7 @@ class ScoresController < ApplicationController
 
   before_action :authenticate, only: [:create]
   before_action :set_score,
-    only: [:edit, :update, :show, :destroy]
+    only: [:edit, :update, :show, :preview, :destroy]
 
   META = {
     title: "Selfie League",
@@ -118,6 +118,7 @@ class ScoresController < ApplicationController
       "That score has been moved into the curation process."
 
     respond_to do |format|
+      format.turbo_stream
       format.html {
         redirect_to scores_submitted_path(page: params[:page])
       }
@@ -140,7 +141,8 @@ class ScoresController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream {
-        render turbo_stream: turbo_stream.remove("for_curation_score_#{@score.id}")
+        render turbo_stream: turbo_stream.
+          remove("for_curation_score_#{@score.id}")
       }
       format.html { redirect_back fallback_location: scores_curated_path }
       format.json  { render :json => @score }
