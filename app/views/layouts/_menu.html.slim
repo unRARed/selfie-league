@@ -11,6 +11,11 @@
         .c-menu__item
           = link_to "How it works",
             landing_pages_how_it_works_path
+    .c-menu__sub-menu
+      span.c-menu__item.c-menu__item--parent Places
+      .c-menu__group
+        - Venue.all.each do |venue|
+          .c-menu__item = link_to venue.name, venue_path(venue)
   .c-menu__group.c-menu__group--right
     - if user_signed_in?
       .c-menu__sub-menu
@@ -26,6 +31,10 @@
                 scores_curated_path
             - else
               span 3. Admin Required
+          .c-menu__item
+            - if current_user&.is_admin?
+              = link_to "Published Scores",
+                scores_published_path
     - if user_signed_in?
       .c-menu__item
         = button_to "Log out", destroy_user_session_path,

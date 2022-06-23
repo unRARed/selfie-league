@@ -57,8 +57,28 @@ class ScoresController < ApplicationController
     render :evidence
   end
 
+  def published
+    unless current_user&.is_admin?
+      flash[:alert] =
+        "You need to be admin to do that."
+      return redirect_to root_path
+    end
+
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Published Scores",
+        content: Score.published
+    )
+    @scores = Score.published
+    render :evidence
+  end
+
+
   def venue_index
-    @scores = Score.at_venue(params[:venue_slug])
+    raise ActiveRecord::RecordNotFound unless (
+      venue = Venue.find_by(slug: params[:venue_slug])
+    )
+    @scores = Score.at_venue(venue.slug)
+    @venue_name = venue.name
   end
 
   def create

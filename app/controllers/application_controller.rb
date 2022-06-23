@@ -23,6 +23,7 @@ private
   def render_error_page(status:, text:, template: 'errors/routing')
     respond_to do |format|
       format.turbo_stream
+      format.html { render "shared/404", status: status }
       format.json { render json: {errors: [message: "#{status} #{text}"]}, status: status }
       # format.html { render template: template, status: status, layout: false }
       format.any  { head status }

@@ -8,6 +8,10 @@ class Venue < ApplicationRecord
     presence: true,
     uniqueness: true
 
+  def to_param
+    slug
+  end
+
 private
 
   def ensure_slug

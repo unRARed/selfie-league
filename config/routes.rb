@@ -12,6 +12,7 @@ Rails.application.routes.draw do
     get "submitted", to: "scores#submitted"
     get "selected", to: "scores#selected"
     get "curated", to: "scores#curated"
+    get "published", to: "scores#published"
   end
   get "evidence", to: redirect("/scores/submitted")
 
@@ -24,6 +25,8 @@ Rails.application.routes.draw do
   # for the Spy Cam - TODO: change path and then update devices
   resources :scores, path: "current-high-scores", only: [:create]
   # mount RailsAdmin::Engine => '/shadow-knows', as: 'rails_admin'
+
+  resources :venues, path: 'at', only: [:show]
 
   namespace :landing_pages, path: '/' do
     get "how-it-works", to: "how_it_works"
