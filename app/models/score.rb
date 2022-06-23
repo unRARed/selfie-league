@@ -15,6 +15,12 @@ class Score < ApplicationRecord
   validates :value, :title, :venue,
     presence: true, if: -> { is_approved? }
 
+  validates :value, uniqueness: {
+      scope: [ :title_id, :venue_id, :initials ],
+      message: 'has already been recorded for them on this Title'
+    },
+    if: -> { value.present? }
+
   before_validation :init_from_velma
 
   # after_save_commit {

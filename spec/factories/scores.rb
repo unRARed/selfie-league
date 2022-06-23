@@ -9,7 +9,7 @@ FactoryBot.define do
     trait :with_blob_evidence do
       # the after(:build) seems to assume some
       # base value and blows up in isolation
-      value { Faker::Number.number(digits: 8) }
+      value { Faker::Number.unique.number(digits: 8) }
       after(:build) do |score|
         score.evidence.attach(
           io: File.open(Rails.root.
@@ -36,6 +36,10 @@ FactoryBot.define do
       is_selected { true }
     end
 
+    trait :with_value do
+      value { Faker::Number.unique.number(digits: 8) }
+    end
+
     trait :public do
       is_approved { true }
     end
@@ -49,7 +53,7 @@ FactoryBot.define do
     end
 
     trait :recorded do
-      value { (100..1000).to_a.sample * 18260 }
+      value { Faker::Number.unique.number(digits: 8) }
 
       title
       venue
