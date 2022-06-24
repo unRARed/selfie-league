@@ -32,7 +32,7 @@ RSpec.describe Score, type: :model do
           scores.each do |other_score|
             other_score.evidence.blob.open do |file|
               _, diff, _ = Open3.capture3(
-                "magick compare -metric RMSE \
+                "compare -metric RMSE \
                   #{subject.path} #{file.path} /dev/null"
               )
               diff = diff.to_i
