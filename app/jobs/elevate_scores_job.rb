@@ -13,7 +13,7 @@ class ElevateScoresJob < ApplicationJob
       return if score.is_processed
       return unless score.title.present? && score.venue.present?
 
-      query = Score.where(title: score.title, venue: score.venue)
+      query = Score.published.where(title: score.title, venue: score.venue)
       return unless query.any?
 
       others_sampling = query.sample(3)
