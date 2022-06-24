@@ -37,7 +37,8 @@ class Score < ApplicationRecord
 
   scope :arrived, -> {
     with_attached_evidence.
-      where(is_processed: false)
+      where(is_processed: false).
+      order("scores.created_at ASC")
   }
   # STATE 1
   # These scores have arrived via the automation and contain
@@ -47,7 +48,7 @@ class Score < ApplicationRecord
     with_attached_evidence.
       where(is_processed: true).
       where(is_selected: false).
-      order("scores.created_at DESC")
+      order(Arel.sql("is_elevated = true DESC, scores.created_at DESC"))
   }
 
   # STATE 2
@@ -107,13 +108,13 @@ class Score < ApplicationRecord
   # For use with PurgeStaleScoresJob
   scope :ignored, -> {
     submitted.
-      where("scores.created_at < ?", 1.day.ago.utc)
+      where("scores.created_at < ?", 8.hours.ago.utc)
   }
 
   # For use with PurgeStaleScoresJob
   scope :stale, -> {
     selected.
-      where("scores.created_at < ?", 1.week.ago.utc)
+      where("scores.created_at < ?", 3.days.ago.utc)
   }
 
   # Scores that have not gone public yet and

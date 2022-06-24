@@ -2,6 +2,49 @@ require 'rails_helper'
 
 RSpec.describe Score, type: :model do
   context :instance_methods do
+    describe :is_duplicate? do
+      it "returns true if VERY similar evidence exists" do
+        images = Dir.glob(
+          Rails.root.join('spec', 'support', 'compare', '*.jpg')
+        )
+        scores = []
+        images.each do |image_path|
+          score = Score.new
+          score.evidence.attach(
+            io: File.open(image_path),
+            filename: image_path.split('/').last
+          )
+          score.save
+          scores << score
+        end
+
+        score = Score.new
+        score.evidence.attach(
+          io: File.open(Rails.root.
+            join('spec', 'support', 'compare', 'evidence4.jpg')
+          ),
+          filename: "evidence1a.jpg"
+        )
+        score.save
+
+        score.evidence.blob.open{|tempfile| puts tempfile.path }
+        score.evidence.blob.open do |subject|
+          scores.each do |other_score|
+            other_score.evidence.blob.open do |file|
+              _, diff, _ = Open3.capture3(
+                "magick compare -metric RMSE \
+                  #{subject.path} #{file.path} /dev/null"
+              )
+              diff = diff.to_i
+              puts "#{score.evidence.filename} to #{other_score.evidence.filename}: #{diff}"
+            end
+          end
+        end
+        pending "TODO: refactor with job and find good diff averages"
+        fail
+      end
+    end
+
     describe :evidence_thumb do
       context "when fit fails to create the variant" do
         it "returns the original asset" do

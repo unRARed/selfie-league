@@ -34,6 +34,9 @@ velmas.each do |velma|
       user.profile.scores.create FactoryBot.
         attributes_for(:published_score, :with_base64_evidence).
         merge(velma: velma)
+      user.profile.scores.create FactoryBot.
+        attributes_for(:arrived_score, :with_base64_evidence).
+        merge(velma: velma)
     end
   end
 end
