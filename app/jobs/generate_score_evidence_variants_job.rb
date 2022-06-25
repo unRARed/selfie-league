@@ -3,10 +3,14 @@ class GenerateScoreEvidenceVariantsJob < ApplicationJob
 
   def perform(*args)
     Score.arrived.find_each do |score|
-      return if score.is_processed
-      next unless score.evidence.attached?
+      begin
+        return if score.is_processed
+        next unless score.evidence.attached?
 
-      score.evidence_thumb(300)
+        score.evidence_thumb(300)
+      rescue IO::EINPROGRESSWaitWritable, Errno::ECONNREFUSED
+        next
+      end
     end
   end
 end
