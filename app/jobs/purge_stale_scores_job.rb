@@ -6,7 +6,7 @@ class PurgeStaleScoresJob < ApplicationJob
       Score.ignored.destroy_all
       Score.stale.destroy_all
     rescue IO::EINPROGRESSWaitWritable, Errno::ECONNREFUSED
-      next
+      exit(0)
     end
   end
 end
