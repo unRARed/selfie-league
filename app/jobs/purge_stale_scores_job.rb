@@ -2,11 +2,8 @@ class PurgeStaleScoresJob < ApplicationJob
   queue_as :default
 
   def perform(*args)
-    begin
-      Score.ignored.destroy_all
-      Score.stale.destroy_all
-    rescue IO::EINPROGRESSWaitWritable, Errno::ECONNREFUSED
-      exit(0)
+    (Score.ignored + Score.stale).each do |score|
+      score.destroy!
     end
   end
 end
