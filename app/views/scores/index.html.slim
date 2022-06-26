@@ -1,19 +1,15 @@
 = turbo_stream_from :curation_index
-- if is_display?
-  .b-scroller data-selector=".b-scroll-to" data-seconds="5"
 - name = @venue_name || "Selfie League"
 h2 #{name} Leaderboard
 - if @scores.any?
   - @scores.group_by(&:title).each_slice(3) do |title_slice|
-    div class="o-grid o-grid--wrap o-grid--small-full o-grid--medium-full \
-      o-grid--large-fit#{' b-scroll-to' if is_display?}"
+    div(\
+      class="o-grid o-grid--wrap o-grid--small-full o-grid--medium-full \
+        o-grid--large-fit"
+    )
       - title_slice.each do |title, title_scores|
         .o-grid__cell class="o-grid__cell--width-33@medium"
           h3 = title.name
           = render partial: "table", locals: { scores: title_scores }
 - else
   p.u-centered No scores have been recorded at #{name}, yet.
-- if is_display?
-  .mt4
-  h4.u-centered
-   | Set a High Score? Claim it at selfieleague.com.

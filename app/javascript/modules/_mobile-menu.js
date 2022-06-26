@@ -1,6 +1,8 @@
 window.addEventListener('turbo:load', (loadEvent) => {
   const body = document.querySelectorAll('body')[0];
   const menu = body.querySelectorAll('.c-menu--mobile')[0];
+  if (!menu) { return; }
+
   const menuGroups = menu.querySelectorAll('.c-menu__group');
 
   function reset () {

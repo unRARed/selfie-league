@@ -1,0 +1,12 @@
+= turbo_stream_from :curation_index
+.b-scroller data-selector=".b-scroll-to" data-seconds="10"
+- name = @venue_name || "Selfie League"
+h2 #{name} Leaderboard
+- if @scores.any?
+  = render partial: "marquee",
+    locals: { boards: @scores.group_by(&:title) }
+- else
+  p.u-centered No scores have been recorded at #{name}, yet.
+.mt4
+h4.u-centered
+ | Set a High Score? Claim it at selfieleague.com.

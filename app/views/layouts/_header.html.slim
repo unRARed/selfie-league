@@ -1,0 +1,8 @@
+- unless is_display?
+  header.c-layout-header
+    .o-container.o-container--xlarge
+      div(\
+        class="o-grid o-grid--wrap o-grid--small-full \
+          o-grid--medium-full.o-grid--large-fit"
+      )
+        .o-grid__cell = render partial: "layouts/menu"

@@ -1,30 +1,9 @@
 doctype html
 html
   head
-    title Selfie League
-    = csrf_meta_tags
-    = csp_meta_tag
-    meta(
-      name="viewport"
-      content="width=device-width, initial-scale=1.0,\
-        maximum-scale=1.0, user-scalable=no"
-    )
-    meta name="apple-mobile-web-app-capable" content="yes"
-    = stylesheet_link_tag "application", "data-turbo-track": "reload"
-    = javascript_include_tag "application", "data-turbo-track": "reload", defer: true
-  body class="#{'b-scroll-to' if is_display?}"
-    - unless is_display?
-      header.c-layout-header
-        .o-container.o-container--xlarge
-          .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
-            .o-grid__cell = render partial: "layouts/menu"
-    main.c-layout-main
-      .o-container.o-container--xlarge
-        /* = render partial: "layouts/flash" */
-        = turbo_frame_tag :toast_flash
-          = render partial: "layouts/toast_flash"
-        = yield
-    - unless is_display?
-      footer.c-layout-footer
-        = render partial: "layouts/footer"
-      .b-modal
+    = render partial: "layouts/meta"
+  body.c-layout-body
+    = render partial: "layouts/header"
+    = render partial: "layouts/main",
+      locals: { is_wide: false }
+    = render partial: "layouts/footer"

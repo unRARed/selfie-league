@@ -23,6 +23,9 @@ class ScoresController < ApplicationController
       )
     )
     @scores = Score.leaderboard
+    helpers.is_display? ?
+      render(:index_display, :layout => "wide") :
+      render(:index)
   end
 
   def submitted
@@ -79,7 +82,9 @@ class ScoresController < ApplicationController
     @scores = Score.at_venue(venue.slug)
 
     @venue_name = venue.name
-    render :index
+    helpers.is_display? ?
+      render(:index_display, :layout => "wide") :
+      render(:index)
   end
 
   def create

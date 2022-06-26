@@ -1,2 +1,6 @@
-.o-container.o-container--xlarge.u-centered
-  p &copy;#{Time.current.year} Selfie League.
+- unless is_display?
+  footer.c-layout-footer
+    .o-container.o-container--xlarge.u-centered
+      p &copy;#{Time.current.year} Selfie League.
+  .b-modal
+
