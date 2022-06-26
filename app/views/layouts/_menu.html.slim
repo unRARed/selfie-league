@@ -1,8 +1,9 @@
-.c-menu
+.c-menu.c-menu--desktop
+  .c-menu__mobile-banner Selfie League
   .c-menu__group
     .c-menu__item.c-menu__item--acronym SL
     .c-menu__item.c-menu__item--logo
-      = inline_svg_tag("selfie-league-logo.svg", width: 60)
+      = image_tag asset_path("e.png"), height: 40
     .c-menu__sub-menu
       span.c-menu__item.c-menu__item--parent Selfie League
       .c-menu__group
@@ -42,3 +43,47 @@
     - else
       .c-menu__item
         = link_to "Log in", new_session_path(:user)
+
+.c-menu.c-menu--mobile
+  .c-menu__group
+    .c-menu__item.c-menu__item--parent
+      .c-menu__icon = image_tag asset_path("e.png"), width: 32
+      div Selfie League
+    .c-menu__sub-menu
+      .c-menu__item
+        = link_to "Leaderboard", scores_path
+      .c-menu__item
+        = link_to "How it works",
+          landing_pages_how_it_works_path
+  .c-menu__group
+    .c-menu__item.c-menu__item--parent
+      .c-menu__icon = inline_svg_tag("map.svg")
+      div Locations
+    .c-menu__sub-menu
+      - Venue.all.each do |venue|
+        .c-menu__item = link_to venue.name, venue_path(venue)
+  .c-menu__group
+    .c-menu__item.c-menu__item--parent
+      .c-menu__icon = inline_svg_tag("antenna-bars-4.svg")
+      div Curate
+    .c-menu__sub-menu
+      .c-menu__item
+        = link_to "1. Select Evidence", scores_submitted_path
+      .c-menu__item
+        = link_to "2. Curate Scores", scores_selected_path
+      .c-menu__item
+        - if current_user&.is_admin?
+          = link_to "3. Publish Scores",
+            scores_curated_path
+        - else
+          span 3. Admin Required
+      .c-menu__item
+        - if current_user&.is_admin?
+          = link_to "Published Scores",
+            scores_published_path
+  .c-menu__group
+    .c-menu__item.c-menu__item--parent
+      .c-menu__icon = inline_svg_tag("settings.svg")
+      div Settings
+    .c-menu__sub-menu
+      .c-menu__item Coming Soon

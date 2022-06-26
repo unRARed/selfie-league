@@ -1,78 +1,140 @@
 .c-menu
+  // BEGIN shared mobile and desktop
+  background-color: #444
+  width: 100%
   @include flex-default
-  justify-content: space-between
-  a, button:not(.c-button), span
-    font-size: 18px
-    line-height: 1
-    padding: unset
-  .c-menu__group
-    @include flex-default
-    &.c-menu__group--right
-      justify-content: flex-end
-    .c-menu__sub-menu
-      &:hover
-        .c-menu__group
-          // border-left: 1px solid $pink
-          // border-right: 1px solid $pink
-          // border-bottom: 1px solid $pink
-          background: lighten($blue, 10%)
-        .c-menu__item
-          display: inline-block
-          &.c-menu__item--parent
-            color: white
+  // END shared mobile and desktop
+
+  &.c-menu--desktop
+    justify-content: space-between
+    a, button:not(.c-button), span
+      font-size: 18px
+      line-height: 1
+      padding: unset
+    .c-menu__group
+      @include flex-default
+      &.c-menu__group--right
+        justify-content: flex-end
+      .c-menu__sub-menu
+        &:hover
+          .c-menu__group
             background: lighten($blue, 10%)
-          a
-            color: white
-            &:hover
-              color: lighten($blue, 40%)
-      .c-menu__item
-        margin: 0
-        display: none
-        padding-left: 20px
-        padding-right: 20px
-        // &:hover
-        //   background: $pink
-        //   color: white
-        &.c-menu__item--parent
-          display: flex
-          color: $pink
-          position: static
-      .c-menu__group
-        position: absolute
-        top: 60px
-        z-index: 1
-        padding-top: 8px
-        padding-bottom: 8px
+          .c-menu__item
+            display: inline-block
+            &.c-menu__item--parent
+              color: white
+              background: lighten($blue, 10%)
+            a
+              color: white
+              &:hover
+                color: lighten($blue, 40%)
         .c-menu__item
-          width: 100%
+          margin: 0
+          display: none
+          padding-left: 20px
+          padding-right: 20px
+          &.c-menu__item--parent
+            display: flex
+            color: $pink
+            position: static
+        .c-menu__group
+          position: absolute
+          top: 60px
+          z-index: 1
           padding-top: 8px
           padding-bottom: 8px
-          height: auto
-  .c-menu__item
-    @include flex-default
-    height: 60px
-    margin-left: 8px
-    &.c-menu__item--primary
-      font-weight: 700
-    &.c-menu__item--acronym
-      display: none
-      font-family: $font-heading
-      font-size: 36px
-      height: 100%
-      margin-left: 0
-  form
-    display: inline
-
+          .c-menu__item
+            width: 100%
+            padding-top: 8px
+            padding-bottom: 8px
+            height: auto
+    .c-menu__item
+      @include flex-default
+      height: 60px
+      margin-left: 8px
+      &.c-menu__item--primary
+        font-weight: 700
+      &.c-menu__item--logo
+        padding-right: 12px
+      &.c-menu__item--acronym
+        display: none
+        font-family: $font-heading
+        font-size: 36px
+        height: 100%
+        margin-left: 0
+    form
+      display: inline
+  &.c-menu--mobile
+    display: none
+  .c-menu__mobile-banner
+    display: none
 
 @media screen and (max-width: 48em)
   .c-menu
-    a, button:not(.c-button), span
-      font-size: 14px
-    form
-      margin-top: -1px
-    .c-menu__item
-      &.c-menu__item--logo
-        display: none
-    .c-menu__item
-      &.c-menu__item--acronym
+    background-color: #444
+    &.c-menu--desktop
+      padding-top: 4px
+      padding-bottom: 12px
+      position: relative
+      display: block
+      .c-menu__group
+        .c-menu__sub-menu
+          display: none
+        .c-menu__item
+          display: none
+          &.c-menu__item--logo
+            display: block
+            position: absolute
+            top: 27px
+            left: 50%
+            z-index: 1
+            margin-left: -20px
+      .c-menu__mobile-banner
+        padding-top: 2px
+        padding-bottom: 8px
         display: block
+    .c-menu__item
+      &.c-menu__item--parent
+        text-align: center
+        width: 100%
+    &.c-menu--mobile
+      position: relative
+      @include flex-default
+      position: fixed
+      bottom: 0
+      left: 0
+      z-index: 1
+      > .c-menu__group
+        font-size: 10px
+        padding-top: 6px
+        padding-bottom: 4px
+        display: block !important
+        cursor: pointer
+        @include flex-default
+        width: 25%
+        &.c-menu__group--open
+          background-color: darken($pink, 30%)
+        .c-menu__icon
+          height: 40px
+          width: 40px
+          display: inline-block
+          svg
+            min-width: 32px
+            min-height: 32px
+        .c-menu__sub-menu
+          width: 75%
+          max-height: 500px
+          overflow-y: auto
+          padding: 8px
+          background-image: $darkest-pixel
+          display: none
+          position: absolute
+          bottom: 61px
+          left: 0
+          .c-menu__item
+            font-size: 18px
+            padding: 4px 0
+    .c-menu__mobile-banner
+      display: block
+      text-align: center
+      font-family: $font-heading

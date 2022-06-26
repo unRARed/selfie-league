@@ -7,7 +7,7 @@
       = turbo_frame_tag "#{dom_id(@score, :for_curation)}_errors"
       = render partial: "shared/model_errors", locals: { record: @score }
       - if @score.evidence.attached?
-        .c-label.pt0 Photo Evidence
+        /* .c-label.pt0 Photo Evidence */
         .c-score__item.c-score__item--evidence.b-modal-item(
           style="background-image: url(#{thumb});"
         )
