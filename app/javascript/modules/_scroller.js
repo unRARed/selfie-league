@@ -12,6 +12,8 @@ window.addEventListener('turbo:load', (loadEvent) => {
     }
     let duration = scroller.dataset.seconds;
     if (!duration) { duration = 4; }
+    let is_reloaded = scroller.dataset.reload;
+    if (!is_reloaded) { is_reloaded = true; }
     const elems = document.querySelectorAll(selector);
     if (!elems[0]) { return; }
     let snake = Array.from(elems).
@@ -27,6 +29,9 @@ window.addEventListener('turbo:load', (loadEvent) => {
       });
       cursor += 1;
       if (cursor === snake.length) { cursor = 0; }
+
+      // reload if we have snaked back
+      if (is_reloaded && cursor === 0) { window.location.reload(); }
     }, parseInt(duration, 10) * 1000);
   })();
 });
