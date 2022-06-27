@@ -1,87 +1,95 @@
-.c-score-marquee
-  width: 1920
-  height: 1080px
+.c-marquee
+  aspect-ratio: 16 / 9
   max-width: 100%
   background-size: cover
-  background-position: center 100%
+  background-position: center 110%
   background-image: var(--bg)
+  background-repeat: norepeat
   position: relative
   margin-bottom: 100px
-  &:before
-    content: ''
-    position: absolute
-    background-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0.9) 90%)
-    width: 100%
-    height: 100%
-    right: 0
-  &:after
-    content: ''
-    position: absolute
-    background-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.9) 80%)
-    width: 100%
-    height: 100%
-    right: 0
-  .c-score-marquee__title
+  .c-marquee__heading
     text-align: center
-    position: absolute
-    top: 2%
-    font-size: 6vw
+    font-size: 5vw
+    padding-top: 3.5vw
     font-family: $font-heading
-    z-index: 1
-    padding: 0 20vw
-    margin: 0 auto
-    width: 100%
+  &.c-marquee--board
     &:before
-      z-index: -1
       content: ''
       position: absolute
-      background-image: linear-gradient(to left, darken($black, 20%), rgba(255,0,0,0) 80%)
-      width: 50%
-      height: 100%
-      left: 0
-    &:after
-      z-index: -1
-      content: ''
-      position: absolute
-      background-image: linear-gradient(to right, darken($black, 20%), rgba(255,0,0,0) 80%)
-      width: 50%
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0.9) 90%)
+      width: 100%
       height: 100%
       right: 0
-  .c-score-marquee__gc
-    text-align: center
-    position: absolute
-    bottom: 3vw
-    left: 5vw
-    font-size: 5vw
-    background: $dark-pixel
-    box-shadow: -44px -48px 69px #000
-  .c-score-marquee__gc-initials
-    font-size: 6vw
-    font-family: $font-pinball
-    font-weight: bold
-  .c-score-marquee__gc-value
-    font-size: 5vw
-    font-family: $font-heading
-  .c-score-marquee__board
-    z-index: 1
-    position: absolute
-    bottom: 3vw
-    left: 50%
-    width: 50%
-    padding: 20px 20px 0
-    box-shadow: -44px -48px 69px #000
-    font-size: 3.5vw
-    border-radius: 20px
-    .c-score-marquee__score
-      padding-top: 20px
-      &:first-child
-        padding-top: unset
-    .c-score-marquee__item
-      display: inline-block
-      vertical-align: middle
-      margin-right: 40px
-      &.c-score-marquee__item--initials
-        font-family: $font-pinball
-        width: 9vw
-      &.c-score-marquee__item--value
-        font-family: $font-heading
+    &:after
+      content: ''
+      position: absolute
+      background-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.9) 80%)
+      width: 100%
+      height: 100%
+      right: 0
+    .c-marquee__title
+      text-align: center
+      position: absolute
+      top: 2%
+      font-size: 6vw
+      font-family: $font-heading
+      z-index: 1
+      padding: 0 20vw
+      margin: 0 auto
+      width: 100%
+      &:before
+        z-index: -1
+        content: ''
+        position: absolute
+        background-image: linear-gradient(to left, darken($black, 20%), rgba(255,0,0,0) 80%)
+        width: 50%
+        height: 100%
+        left: 0
+      &:after
+        z-index: -1
+        content: ''
+        position: absolute
+        background-image: linear-gradient(to right, darken($black, 20%), rgba(255,0,0,0) 80%)
+        width: 50%
+        height: 100%
+        right: 0
+    .c-marquee__gc
+      text-align: center
+      position: absolute
+      bottom: 3.5vw
+      left: 4%
+      font-size: 5vw
+      background: $dark-pixel
+      box-shadow: -44px -48px 69px #000
+    .c-marquee__gc-initials
+      font-size: 6vw
+      font-family: $font-pinball
+      font-weight: bold
+      margin-top: 0.5vw
+    .c-marquee__gc-value
+      font-size: 5vw
+      font-family: $font-heading
+      margin-top: 1vw
+    .c-marquee__board
+      z-index: 1
+      position: absolute
+      bottom: 3.5vw
+      right: 4%
+      // width: 50%
+      padding: 20px 20px 0
+      box-shadow: -44px -48px 69px #000
+      font-size: 3.2vw
+      border-radius: 20px
+      .c-marquee__score
+        padding-top: 20px
+        &:first-child
+          padding-top: unset
+      .c-marquee__item
+        display: inline-block
+        vertical-align: middle
+        margin-right: 40px
+        &.c-marquee__item--initials
+          font-family: $font-pinball
+          width: 7vw
+        &.c-marquee__item--value
+          font-family: $font-heading

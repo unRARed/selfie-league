@@ -2,7 +2,7 @@ doctype html
 html
   head
     = render partial: "layouts/meta"
-  body class="c-layout-body c-layout-body--wide#{'b-scroll-to' if is_display?}"
+  body class="c-layout-body c-layout-body--wide#{' b-scroll-to' if is_display?}"
     = render partial: "layouts/header"
     = render partial: "layouts/main",
       locals: { is_wide: true }

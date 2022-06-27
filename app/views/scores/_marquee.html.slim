@@ -1,34 +1,16 @@
 - boards.each do |title, scores|
-  .b-scroll-to.c-score-marquee style="--bg: url(#{url_for(scores.first.evidence)});"
-    .c-score-marquee__title = title.name
-    .c-score-marquee__gc
+  .b-scroll-to.c-marquee.c-marquee--board style="--bg: url(#{url_for(scores.first.evidence)});"
+    .c-marquee__title = title.name
+    .c-marquee__gc
       span Grand Champion
-      .c-score-marquee__gc-initials #{scores.first.initials || ""}
-      .c-score-marquee__gc-value #{scores.first.formatted_value || ""}
-    .c-score-marquee__board
+      .c-marquee__gc-initials #{scores.first.initials || ""}
+      .c-marquee__gc-value #{scores.first.formatted_value || ""}
+    .c-marquee__board
       - scores.each_with_index do |score, i|
         - next if i == 0
         - break if i > 4
-        /* table class="c-table c-table--striped" */
-        /*   thead class="c-table__head" */
-        /*     tr( */
-        /*       class="c-table__row c-table__row--evidence" */
-        /*     ) */
-        /*       td( */
-        /*         class="c-table__cell" colspan="3" */
-        /*         style="--bg: url(#{url_for(scores.first.evidence)});" */
-        /*       ) */
-        /*     /1* tr class="c-table__row c-table__row--heading" *1/ */
-        /*     /1*   th class="c-table__cell" Player *1/ */
-        /*     /1*   th class="c-table__cell" Score *1/ */
-        /*     /1*   th class="c-table__cell" Set on *1/ */
-        /*   tbody class="c-table__body" */
-        /*     tr class="c-table__row c-table__row--winner" */
-        /*       td class="c-table__cell" colspan="3" Grand Champion */
-        /*     - for i in 0..4 */
-        /*       tr class="c-table__row#{' c-table__row--winner' if i == 0}" */
-        .c-score-marquee__score
-          .c-score-marquee__item #{i}.
-          .c-score-marquee__item.c-score-marquee__item--initials #{scores[i]&.initials || ""}
-          .c-score-marquee__item.c-score-marquee__item--value
+        .c-marquee__score
+          .c-marquee__item #{i}.
+          .c-marquee__item.c-marquee__item--initials #{scores[i]&.initials || ""}
+          .c-marquee__item.c-marquee__item--value
             = scores[i]&.formatted_value
