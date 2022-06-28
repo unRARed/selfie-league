@@ -128,12 +128,33 @@ class ScoresController < ApplicationController
 
   def select
     @score = Score.find(params[:id])
+    authorize @score
     unless @score.is_submitted?
       raise ArgumentError, 'Not a selectable score.'
     end
     @score.update is_selected: true
     flash.now[:success] =
       "That score has been moved into the curation process."
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html {
+        redirect_to scores_submitted_path(page: params[:page])
+      }
+      format.json  { render :json => @score }
+    end
+  end
+
+  def ignore
+    @score = Score.find(params[:id])
+    authorize @score
+    unless @score.is_submitted?
+      raise ArgumentError, 'Cannot ignore that score.'
+    end
+    @score.update is_ignored: true
+
+    flash.now[:brand] =
+      "Score ignored. We'll try to ignore similar ones when submitted."
 
     respond_to do |format|
       format.turbo_stream

@@ -24,6 +24,7 @@ Rails.application.routes.draw do
     member do
       get :preview
       patch :select
+      patch :ignore
     end
   end
 

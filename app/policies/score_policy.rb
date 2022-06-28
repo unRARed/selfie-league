@@ -3,7 +3,7 @@ class ScorePolicy < ApplicationPolicy
     true
   end
 
-  def edit?
+  def preview?
     user?
   end
 
@@ -11,16 +11,24 @@ class ScorePolicy < ApplicationPolicy
     user?
   end
 
-  def update?
+  def edit?
     user?
+  end
+
+  def update?
+    edit?
   end
 
   def submitted?
-    user?
+    edit?
   end
 
   def selected?
-    user?
+    edit?
+  end
+
+  def ignore?
+    admin?
   end
 
   def curated?
@@ -28,6 +36,10 @@ class ScorePolicy < ApplicationPolicy
   end
 
   def published?
+    admin?
+  end
+
+  def destroy?
     admin?
   end
 
