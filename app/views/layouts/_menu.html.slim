@@ -22,19 +22,19 @@
       .c-menu__sub-menu
         span.c-menu__item.c-menu__item--parent Curate
         .c-menu__group
+          - if policy(Score).submitted?
+            .c-menu__item
+              = link_to "Select Evidence", scores_submitted_path
+          - if policy(Score).selected?
+            .c-menu__item
+              = link_to "Curate Scores", scores_selected_path
           .c-menu__item
-            = link_to "1. Select Evidence", scores_submitted_path
-          .c-menu__item
-            = link_to "2. Curate Scores", scores_selected_path
-          .c-menu__item
-            - if current_user&.is_admin?
-              = link_to "3. Publish Scores",
+            - if policy(Score).curated?
+              = link_to "Admin: Publish",
                 scores_curated_path
-            - else
-              span 3. Admin Required
           .c-menu__item
-            - if current_user&.is_admin?
-              = link_to "Published Scores",
+            - if policy(Score).published?
+              = link_to "Admin: Edit Published",
                 scores_published_path
     - if user_signed_in?
       .c-menu__item

@@ -2,6 +2,10 @@ Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root to: "scores#index"
 
+  if Rails.env.development?
+    get 'typography', to: "landing_pages#typography"
+  end
+
   devise_for :users, controllers: {
     sessions: 'users/sessions'
   }

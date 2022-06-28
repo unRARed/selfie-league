@@ -65,6 +65,9 @@ gem 'premailer-rails'
 # pagination
 gem 'kaminari'
 
+# authorization
+gem "pundit"
+
 #################
 ## Client Deps ##
 #################

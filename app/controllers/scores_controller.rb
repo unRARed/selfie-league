@@ -7,6 +7,8 @@ class ScoresController < ApplicationController
   before_action :set_score,
     only: [:edit, :update, :show, :preview, :destroy]
 
+  after_action :verify_authorized, except: [:index, :venue_index]
+
   META = {
     title: "Selfie League",
     description: "All the best scores set on Selfie League-enhanced
@@ -14,6 +16,9 @@ class ScoresController < ApplicationController
       League community."
   }
 
+  ########################
+  # BEGIN Public actions #
+  ########################
   def index
     @view_detail = ViewDetail.new(
       META.merge(
@@ -28,7 +33,23 @@ class ScoresController < ApplicationController
       render(:index)
   end
 
+  def venue_index
+    raise ActiveRecord::RecordNotFound unless (
+      venue = Venue.find_by(slug: params[:venue_slug])
+    )
+    @scores = Score.at_venue(venue.slug)
+
+    @venue_name = venue.name
+    helpers.is_display? ?
+      render(:index_display, :layout => "wide") :
+      render(:index)
+  end
+  ######################
+  # END Public actions #
+  ######################
+
   def submitted
+    authorize Score
     @view_detail = ViewDetail.new(
       META.merge heading: "New Evidence",
         content: Score.submitted.page(params[:page])
@@ -37,6 +58,7 @@ class ScoresController < ApplicationController
   end
 
   def selected
+    authorize Score
     @view_detail = ViewDetail.new(
       META.merge heading: "Evidence for Curation",
         content: Score.selected.page(params[:page])
@@ -46,6 +68,7 @@ class ScoresController < ApplicationController
   end
 
   def curated
+    authorize Score
     unless current_user&.is_admin?
       flash[:alert] =
         "You need to be admin to do that."
@@ -61,6 +84,7 @@ class ScoresController < ApplicationController
   end
 
   def published
+    authorize Score
     unless current_user&.is_admin?
       flash[:alert] =
         "You need to be admin to do that."
@@ -75,20 +99,9 @@ class ScoresController < ApplicationController
     render :evidence
   end
 
-  def venue_index
-    raise ActiveRecord::RecordNotFound unless (
-      venue = Venue.find_by(slug: params[:venue_slug])
-    )
-    @scores = Score.at_venue(venue.slug)
-
-    @venue_name = venue.name
-    helpers.is_display? ?
-      render(:index_display, :layout => "wide") :
-      render(:index)
-  end
-
   def create
     @score = Score.new
+    authorize @score
     @score.assign_attributes score_params
     # nested attributes assumes :id is the
     # key... but it ain't in this case
@@ -168,6 +181,7 @@ private
     raise ActiveRecord::RecordNotFound unless (
       @score = Score.find(params[:id])
     )
+    authorize @score
   end
 
   def score_params
