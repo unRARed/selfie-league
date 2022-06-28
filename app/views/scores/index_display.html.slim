@@ -5,11 +5,12 @@
   .c-marquee__heading
     span #{name} Leaderboard
   .u-centered.mt5
-    = inline_svg_tag("selfie-league-logo.svg", width: 640)
+    = image_tag asset_path("selfie-league-logo.svg"),
+      style: "max-width: 640px;"
   h2.u-centered
-   span Set a High Score? Want to see it here?
+   span Did you just set a High Score? Want to see it here?
    br
-   span Find and curate it at https://selfieleague.com.
+   span Find it at https://selfieleague.com.
 - if @scores.any?
   = render partial: "marquee",
     locals: { boards: @scores.group_by(&:title) }

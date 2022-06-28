@@ -30,8 +30,13 @@ window.addEventListener('turbo:load', (loadEvent) => {
       cursor += 1;
       if (cursor === snake.length) { cursor = 0; }
 
-      // reload if we have snaked back
-      if (is_reloaded && cursor === 0) { window.location.reload(); }
+      // reload if we have snaked back, but wait 1 second so
+      // the animation doesn't get messed up
+      if (is_reloaded && cursor === 0) {
+        setTimeout(function () {
+          window.location.reload();
+        }, 1000)
+      }
     }, parseInt(duration, 10) * 1000);
   })();
 });
