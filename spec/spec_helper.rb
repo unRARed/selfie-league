@@ -19,7 +19,7 @@ require 'active_storage_validations/matchers'
 # require 'helpers'
 # require 'webmock/rspec'
 # require 'shoulda/matchers'
-# require 'pundit/rspec'
+require 'pundit/rspec'
 
 SimpleCov.start do
   enable_coverage :branch

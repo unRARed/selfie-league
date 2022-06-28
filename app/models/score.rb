@@ -106,13 +106,13 @@ class Score < ApplicationRecord
   }
 
   # For use with PurgeStaleScoresJob
-  scope :ignored, -> {
+  scope :stale, -> {
     submitted.
       where("scores.created_at < ?", 8.hours.ago.utc)
   }
 
   # For use with PurgeStaleScoresJob
-  scope :stale, -> {
+  scope :abandoned, -> {
     selected.
       where("scores.created_at < ?", 3.days.ago.utc)
   }

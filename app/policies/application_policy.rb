@@ -51,6 +51,8 @@ class ApplicationPolicy
     attr_reader :user, :scope
   end
 
+private
+
   def user?
     user.present? && user.is_admin?
   end

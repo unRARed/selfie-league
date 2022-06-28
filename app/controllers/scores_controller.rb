@@ -153,7 +153,7 @@ class ScoresController < ApplicationController
     end
     @score.update is_ignored: true
 
-    flash.now[:brand] =
+    flash.now[:info] =
       "Score ignored. We'll try to ignore similar ones when submitted."
 
     respond_to do |format|
