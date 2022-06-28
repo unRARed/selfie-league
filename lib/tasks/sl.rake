@@ -5,6 +5,7 @@ namespace :sl do
       GenerateScoreEvidenceVariantsJob.perform_now
       PurgeJunkScoresJob.perform_now
       ElevateScoresJob.perform_now
+      IgnoreScoresJob.perform_now
 
       Score.arrived.update_all is_processed: true
     end

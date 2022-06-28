@@ -117,6 +117,12 @@ class Score < ApplicationRecord
       where("scores.created_at < ?", 3.days.ago.utc)
   }
 
+  # For use with IgnoreScoresJob
+  scope :ignored, -> {
+    with_attached_evidence.
+      where(is_ignored: true)
+  }
+
   # Scores that have not gone public yet and
   # have been directly assigned to profile
   scope :assigned, -> {
