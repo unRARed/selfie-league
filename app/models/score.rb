@@ -48,6 +48,7 @@ class Score < ApplicationRecord
     with_attached_evidence.
       where(is_processed: true).
       where(is_selected: false).
+      where(is_ignored: false).
       order(Arel.sql("is_elevated = true DESC, scores.created_at DESC"))
   }
 
