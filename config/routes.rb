@@ -27,9 +27,8 @@ Rails.application.routes.draw do
       patch :ignore
     end
   end
+  post "current-high-scores", to: "scores#submit"
 
-  # for the Spy Cam - TODO: change path and then update devices
-  resources :scores, path: "current-high-scores", only: [:create]
   # mount RailsAdmin::Engine => '/shadow-knows', as: 'rails_admin'
 
   resources :venues, path: 'at', only: [:show]

@@ -9,7 +9,7 @@ Client-side calls
 ### Upload evidence API call
 
 ```
-DATA=$( base64 ~/Desktop/breakers.jpg ) && echo \
+DATA=$( base64 ./app/assets/images/evidence-example.jpg ) && echo \
   "{\"score\":{\"evidence\":{\"data\":\"$DATA\"}, \
   \"velma_attributes\": {\"mac\":\"93:47:09:27:ce:37\"}},\
   \"format\":\"json\"}" | \

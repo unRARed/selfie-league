@@ -7,7 +7,7 @@ class ScoresController < ApplicationController
   before_action :set_score,
     only: [:edit, :update, :show, :preview, :destroy]
 
-  after_action :verify_authorized, except: [:index, :venue_index]
+  after_action :verify_authorized, except: [:index, :venue_index, :submit]
 
   META = {
     title: "Selfie League",
@@ -99,9 +99,8 @@ class ScoresController < ApplicationController
     render :evidence
   end
 
-  def create
+  def submit
     @score = Score.new
-    authorize @score
     @score.assign_attributes score_params
     # nested attributes assumes :id is the
     # key... but it ain't in this case
