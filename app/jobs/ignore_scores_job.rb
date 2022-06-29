@@ -16,16 +16,17 @@ class IgnoreScoresJob < ApplicationJob
         others_sampling = query.sample(3)
 
         score.evidence.blob.open do |subject|
-          others_sampling.each do |other_score|
-            other_score.evidence.blob.open do |file|
+          others_sampling.each do |ignored_example|
+            ignored_example.evidence.blob.open do |file|
               _, diff, _ = Open3.capture3(
                 "compare -metric RMSE \
                   #{subject.path} #{file.path} /dev/null"
               )
               diff = diff.to_i
-              puts "#{score.evidence.filename} to " \
-                "#{other_score.evidence.filename}: #{diff}"
-              is_similar = diff < SIMILAR_MIN_THRESHOLD
+              Rails.logger.info "#{score.evidence.filename} to " \
+                "#{ignored_example.evidence.filename}: #{diff}"
+
+              is_similar = diff < SIMILAR_MIN_THRESHOLD && diff > 0
 
               if is_similar
                 score.update! is_ignored: true
