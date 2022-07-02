@@ -1,0 +1,10 @@
+h2 My Selfies
+p.u-text--quiet.u-centered This feature is a work in progress.
+= paginate @selfies, remote: true
+- @selfies.each do |selfie|
+  .c-selfie
+    - if selfie.photo.attached?
+      .c-selfie__item.c-selfie__item--photo
+        = image_tag cdn_image_url(selfie.photo)
+.pt4
+  = paginate @selfies, remote: true

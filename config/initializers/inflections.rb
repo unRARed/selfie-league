@@ -14,3 +14,10 @@
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.acronym "RESTful"
 # end
+
+ActiveSupport::Inflector.inflections(:en) do |inflect|
+  # inflect.plural /^(selfie)$/i, "\\1s"
+  # inflect.singular /^(selfie)/i, "\\1"
+  inflect.irregular "selfie", "selfies"
+  # inflect.uncountable %w( fish sheep )
+end

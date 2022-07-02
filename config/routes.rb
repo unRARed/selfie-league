@@ -30,6 +30,11 @@ Rails.application.routes.draw do
   post "current-high-scores", to: "scores#submit"
 
   # mount RailsAdmin::Engine => '/shadow-knows', as: 'rails_admin'
+  resources :selfies do
+    collection do
+      get :mine, as: 'my'
+    end
+  end
 
   resources :venues, path: 'at', only: [:show]
 

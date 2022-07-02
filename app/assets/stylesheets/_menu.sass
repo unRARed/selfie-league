@@ -12,10 +12,17 @@
       line-height: 1
       padding: unset
     .c-menu__group
+      position: relative
       @include flex-default
       &.c-menu__group--right
         justify-content: flex-end
+        .c-menu__sub-menu
+          .c-menu__group
+            right: 0
+            left: unset
       .c-menu__sub-menu
+        .c-menu__group
+          min-width: 300px
         &:hover
           .c-menu__group
             background: lighten($blue, 10%)
@@ -130,9 +137,10 @@
           background-image: $darkest-pixel
           display: none
           position: fixed
-          bottom: 76px
+          bottom: 75px
           padding-left: 16px
           left: 0
+          border-top-right-radius: 8px
           .c-menu__item
             font-size: 18px
             padding: 8px 0

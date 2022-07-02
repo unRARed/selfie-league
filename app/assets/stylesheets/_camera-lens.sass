@@ -1,0 +1,43 @@
+.c-camera__ctrl
+  background-color: #333
+  width: 100%
+  padding: 12px 0
+  text-align: center
+  .c-camera__ctrl__button
+    border: 1px solid transparent
+    opacity: 0.7
+    font-size: 12px
+    position: relative
+    border-radius: 50%
+    width: 60px
+    height: 60px
+    background-color: white !important
+    display: inline-block
+    + .c-camera__ctrl__button
+      margin-left: 12px
+    &:hover
+      background-color: darken($pink, 30%) !important
+      color: white !important
+    &:before
+      position: absolute
+      top: 0
+      left: 0
+      width: 48px
+      height: 48px
+      line-height: 48px
+      border: 1px solid white
+      border-radius: 50%
+      margin-top: -4px
+      margin-left: -4px
+    &.c-camera__ctrl__button--secondary
+      background-color: transparent !important
+      border: 1px solid white
+      color: white !important
+      &:hover
+        border-color: darken($pink, 30%) !important
+
+@media screen and (max-width: 48em)
+  .c-camera__ctrl
+    position: fixed
+    bottom: 78px
+    left: 0

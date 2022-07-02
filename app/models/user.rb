@@ -8,4 +8,8 @@ class User < ApplicationRecord
   has_many :scores,
     :through => :profile
   has_many :velmas
+
+  has_many :selfies,
+    -> { order("created_at DESC") },
+    dependent: :destroy
 end
