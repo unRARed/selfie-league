@@ -106,6 +106,10 @@ end
 group :test do
   gem 'simplecov', require: false
   gem "capybara"
+  gem 'database_cleaner-active_record'
+  # gem 'database_cleaner-redis'
+  gem 'webdrivers', '~> 5.0', require: false
+  gem 'rack_session_access'
 end
 
 group :development do

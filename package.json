@@ -1,5 +1,6 @@
 {
-  "name": "app",
+  "license": "proprietary",
+  "name": "selfie_league",
   "private": "true",
   "dependencies": {
     "@blaze/atoms": "^12.1.0",

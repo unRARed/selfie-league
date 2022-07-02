@@ -11,18 +11,11 @@
 # a separate helper file that requires the additional dependencies and performs
 # the additional setup, and require it from the spec files that actually need
 # it.
-# require 'rspec-rails'
-require 'devise'
 require 'simplecov'
 require 'factory_bot_rails'
-require 'active_storage_validations/matchers'
-# require 'helpers'
-# require 'webmock/rspec'
-# require 'shoulda/matchers'
-require 'pundit/rspec'
 
 SimpleCov.start do
-  enable_coverage :branch
+  enable_coverage :line
 
   # pro tip: don't cover that which provides cover
   add_filter "/spec/"
@@ -38,21 +31,15 @@ SimpleCov.start do
   add_group "Channels", "app/channels"
   add_group "Custom Libraries", "app/lib"
 end
-SimpleCov.minimum_coverage line: 90, branch: 80
+SimpleCov.minimum_coverage line: 90
 
 # See https://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 RSpec.configure do |config|
   config.include FactoryBot::Syntax::Methods
 
-  config.include Devise::Test::ControllerHelpers, type: :controller
-  config.include Devise::Test::ControllerHelpers, type: :view
-  config.include Devise::Test::IntegrationHelpers, type: :feature
-
   config.before :each do
     ActionMailer::Base.deliveries.clear
   end
-
-  config.include ActiveStorageValidations::Matchers
 
   # rspec-expectations config goes here. You can use an alternate
   # assertion/expectation library such as wrong or the stdlib/minitest

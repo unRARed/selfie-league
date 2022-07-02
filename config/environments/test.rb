@@ -7,6 +7,23 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
+  config.middleware.use RackSessionAccess::Middleware
+
+  config.middleware.insert_before Warden::Manager, ActionDispatch::Cookies
+  config.middleware.insert_before Warden::Manager, ActionDispatch::Session::CookieStore
+
+  Rails.application.config.action_controller.asset_host = "localhost:3001"
+
+  config.log_level = :fatal
+  config.x.url = "localhost:3001"
+  # ActionController::Base.asset_host = config.x.url
+  config.x.protocol = "https://"
+  config.x.base_url = "#{config.x.protocol}#{config.x.url}"
+  options = { host: config.x.url, protocol: config.x.protocol }
+  default_url_options.update(options)
+  config.action_mailer.default_url_options = options
+
+  config.assets.compile = true
 
   # Turn false under Spring and add config.action_view.cache_template_loading = true.
   config.cache_classes = true
@@ -17,11 +34,12 @@ Rails.application.configure do
   # config.eager_load = ENV["CI"].present?
   config.eager_load = true # simplecov needs this
 
-  # Configure public file server for tests with Cache-Control for performance.
-  config.public_file_server.enabled = true
-  config.public_file_server.headers = {
-    "Cache-Control" => "public, max-age=#{1.hour.to_i}"
-  }
+  # config.serve_static_assets = true
+  # # Configure public file server for tests with Cache-Control for performance.
+  # config.public_file_server.enabled = true
+  # config.public_file_server.headers = {
+  #   "Cache-Control" => "public, max-age=#{1.hour.to_i}"
+  # }
 
   # Show full error reports and disable caching.
   config.consider_all_requests_local       = true
@@ -52,6 +70,9 @@ Rails.application.configure do
 
   # Tell Active Support which deprecation messages to disallow.
   config.active_support.disallowed_deprecation_warnings = []
+
+  # Randomize the order test cases are executed.
+  config.active_support.test_order = :random
 
   # Raises error for missing translations.
   # config.i18n.raise_on_missing_translations = true

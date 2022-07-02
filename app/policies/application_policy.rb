@@ -54,7 +54,7 @@ class ApplicationPolicy
 private
 
   def user?
-    user.present? && user.is_admin?
+    user.present?
   end
 
   def admin?

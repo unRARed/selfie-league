@@ -4,8 +4,16 @@ ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
 # Prevent database truncation if the environment is production
 abort("The Rails environment is running in production mode!") if Rails.env.production?
-require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
+
+require 'devise'
+require 'rspec/rails'
+require 'webdrivers'
+require 'pundit/rspec'
+require 'active_storage_validations/matchers'
+# require 'helpers'
+# require 'webmock/rspec'
+# require 'shoulda/matchers'
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -29,14 +37,103 @@ begin
 rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
+
 RSpec.configure do |config|
+  config.before(:suite) do
+    %x[bin/rails db:test:prepare assets:precompile]
+  end
+
+  config.include Devise::Test::ControllerHelpers, type: :controller
+  config.include Devise::Test::ControllerHelpers, type: :view
+  config.include Devise::Test::IntegrationHelpers, type: :feature
+  config.include Devise::Test::IntegrationHelpers, type: :request
+
+  config.include ActiveStorageValidations::Matchers
+
+  # FIREFOX
+  Capybara.register_driver :headless_firefox do |app|
+    options = Selenium::WebDriver::Firefox::Options.new
+    options.headless! # added on https://github.com/SeleniumHQ/selenium/pull/4762
+
+    Capybara::Selenium::Driver.new app,
+      browser: :firefox,
+      options: options
+  end
+  # Capybara.javascript_driver = :headless_firefox
+
+  # CHROME
+  Capybara.register_driver :headless_chrome do |app|
+    options = ::Selenium::WebDriver::Chrome::Options.new
+
+    options.add_argument('--headless')
+    options.add_argument('--no-sandbox')
+    options.add_argument('--disable-gpu')
+    options.add_argument('--disable-dev-shm-usage')
+    options.add_argument('--window-size=1366,720')
+    options.add_argument('allow-insecure-localhost')
+    options.add_argument('ignore-certificate-errors')
+    options.add_argument('unsafely-treat-insecure-origin-as-secure')
+
+    Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+  end
+  Capybara.javascript_driver = :headless_chrome
+
+  Capybara.server = :puma, {
+    # NOTE: this "Silent" option might prevent save_and_open_page from working
+    Silent: true,
+    Host: "ssl://0.0.0.0?key=#{File.join(Rails.root, "/.ssl/localhost.key")}&cert=#{File.join(Rails.root, "/.ssl/localhost.crt")}"
+  }
+  Capybara.server_port = 3001
+  # Capybara converts the localhost to 127.0.0.1, so we get error:
+  #   unexpected alert open: {Alert text : getUserMedia() must be run from a
+  #   secure origin: HTTPS or localhost.
+  Capybara.app_host = "https://localhost:3001"
+  Capybara.server_host = "localhost"
+  Capybara.default_max_wait_time = 10
+
+  config.before(:suite) do
+    if config.use_transactional_fixtures?
+      raise(<<-MSG)
+        Delete line `config.use_transactional_fixtures = true` from rails_helper.rb
+        (or set it to false) to prevent uncommitted transactions being used in
+        JavaScript-dependent specs.
+
+        During testing, the app-under-test that the browser driver connects to
+        uses a different database connection to the database connection used by
+        the spec. The app's database connection would not be able to access
+        uncommitted transaction data setup over the spec's database connection.
+      MSG
+    end
+    DatabaseCleaner.clean_with(:truncation)
+  end
+
+  config.before(:each) do
+    DatabaseCleaner.strategy = :transaction
+  end
+
+  config.before(:each, type: :feature) do
+    # :rack_test driver's Rack app under test shares database connection
+    # with the specs, so continue to use transaction strategy for speed.
+    driver_shares_db_connection_with_specs = Capybara.current_driver == :rack_test
+
+    unless driver_shares_db_connection_with_specs
+      # Driver is probably for an external browser with an app
+      # under test that does *not* share a database connection with the
+      # specs, so use truncation strategy.
+      DatabaseCleaner.strategy = :truncation
+    end
+  end
+
+  config.before(:each) { DatabaseCleaner.start }
+  config.append_after(:each) { DatabaseCleaner.clean }
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   # config.fixture_path = "#{::Rails.root}/spec/fixtures"
 
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false
   # instead of true.
-  config.use_transactional_fixtures = true
+  # config.use_transactional_fixtures = true
 
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false
@@ -57,7 +154,7 @@ RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
 
   # Filter lines from Rails gems in backtraces.
-  config.filter_rails_from_backtrace!
+  # config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:
-  # config.filter_gems_from_backtrace("gem name")
+  config.filter_gems_from_backtrace("gem name")
 end
