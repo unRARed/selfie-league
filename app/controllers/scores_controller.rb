@@ -9,6 +9,10 @@ class ScoresController < ApplicationController
 
   after_action :verify_authorized, except: [:index, :venue_index, :submit]
 
+  rescue_from ActiveRecord::RecordInvalid do
+    render :edit
+  end
+
   META = {
     title: "Selfie League",
     description: "All the best scores set on Selfie League-enhanced
