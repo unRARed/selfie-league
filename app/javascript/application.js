@@ -4,6 +4,8 @@ import "./controllers"
 
 // Libraries
 // import "@blaze/atoms/dist"
+// import "blueimp-canvas-to-blob/js/canvas-to-blob"
+import "image-capture/src/imagecapture"
 
 // Custom
 import "./modules/_alerts.js"

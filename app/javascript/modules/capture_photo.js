@@ -7,12 +7,12 @@ window.document.addEventListener('turbo:load', () => {
 
   'use strict';
 
-  var cam = document.querySelector('.c-camera');
+  const cam = document.querySelector('.c-camera');
 
   if (!cam) { return; }
 
   // window.isSecureContext could be used for Chrome
-  var isSecureOrigin = location.protocol === 'https:' ||
+  let isSecureOrigin = location.protocol === 'https:' ||
   location.host === 'localhost';
   if (!isSecureOrigin) {
     alert('getUserMedia() must be run from a secure origin: HTTPS or localhost.' +
@@ -20,34 +20,39 @@ window.document.addEventListener('turbo:load', () => {
     location.protocol = 'HTTPS';
   }
 
-  var constraints;
-  var imageCapture;
-  var mediaStream;
-  var isSnapped = false;
+  let constraints;
+  let imageCapture;
+  let mediaStream;
+  let device;
+  let isSnapped = false;
 
-  var cam = document.querySelector('.c-camera');
+  const canvas = cam.querySelector('canvas');
+  const img = cam.querySelector('img');
+  const video = cam.querySelector('video');
+  const snapButton = cam.querySelector('#snapPhoto');
+  const retakeButton = cam.querySelector('#retakePhoto');
+  const fitButton = cam.querySelector('#fitCamera');
+  const submitButton = cam.querySelector('#submitSelfie');
+  const form = cam.querySelector('form');
 
-  var canvas = cam.querySelector('canvas');
-  var img = cam.querySelector('img');
-  var video = cam.querySelector('video');
-  var shutterButton = cam.querySelector('#grabFrame');
-  var retakeButton = cam.querySelector('#retakePhoto');
-  var fitButton = cam.querySelector('#fitCamera');
-  var submitButton = cam.querySelector('#submitSelfie');
-  var form = cam.querySelector('form');
-  var device;
-
-  shutterButton.onclick = grabFrame;
+  snapButton.onclick = grabFrame;
   getStream;
 
   // Get a list of available media input (and output) devices
   // then get a MediaStream for the currently selected input device
-  navigator.mediaDevices.enumerateDevices()
-    .then(gotDevices)
-    .catch(error => {
-      console.log('enumerateDevices() error: ', error);
-    })
-    .then(getStream);
+  navigator.mediaDevices.enumerateDevices().then(devices => {
+    if (devices.filter(device => device.kind === 'videoinput').length > 1) {
+        navigator.mediaDevices.getUserMedia(
+          {video: {facingMode: 'user' /*'environment'*/}}
+        ).then(gotDevices)
+    }
+  }).then(getStream);
+  // navigator.mediaDevices.enumerateDevices()
+  //   .then(gotDevices)
+  //   .catch(error => {
+  //     console.log('enumerateDevices() error: ', error);
+  //   })
+  //   .then(getStream);
 
   // From the list of media devices available, get a video
   // stream from the default camera source.
@@ -62,10 +67,8 @@ window.document.addEventListener('turbo:load', () => {
         track.stop();
       });
     }
-    var videoSource = device;
-    constraints = {
-      video: {deviceId: videoSource ? {exact: videoSource} : undefined}
-    };
+    let videoSource = device;
+    constraints = { video: true };
     navigator.mediaDevices.getUserMedia(constraints)
       .then(gotStream)
       .catch(error => {
@@ -77,11 +80,11 @@ window.document.addEventListener('turbo:load', () => {
   // source, and then create an ImageCapture object, using
   // the video from the stream.
   function gotStream(stream) {
-    console.log('getUserMedia() got stream: ', stream);
+    // console.log('getUserMedia() got stream: ', stream);
     mediaStream = stream;
     video.srcObject = stream;
     video.classList.remove('u-hidden');
-    shutterButton.classList.remove('u-hidden');
+    snapButton.classList.remove('u-hidden');
     imageCapture = new ImageCapture(stream.getVideoTracks()[0]);
   }
 
@@ -90,7 +93,7 @@ window.document.addEventListener('turbo:load', () => {
   // display this with a canvas element.
   function grabFrame() {
     imageCapture.grabFrame().then(function(imageBitmap) {
-      console.log('Grabbed frame:', imageBitmap);
+      // console.log('Grabbed frame:', imageBitmap);
       canvas.width = imageBitmap.width;
       canvas.height = imageBitmap.height;
       canvas.getContext('2d').drawImage(imageBitmap, 0, 0);
@@ -103,7 +106,7 @@ window.document.addEventListener('turbo:load', () => {
   }
 
   function postSelfie() {
-    let base64 = canvas.toDataURL("image/jpeg");
+    let base64 = canvas.toDataURL("image/jpeg", 0.8);
     form.querySelector('#selfie_photo').value = base64
     form.submit();
   }
@@ -130,14 +133,14 @@ window.document.addEventListener('turbo:load', () => {
 
       video.classList.add('u-hidden');
       fitButton.classList.add('u-hidden');
-      shutterButton.classList.add('u-hidden');
+      snapButton.classList.add('u-hidden');
 
       submitButton.addEventListener('click', postSelfie, false);
     }
     else {
       video.classList.remove('u-hidden');
       fitButton.classList.remove('u-hidden');
-      shutterButton.classList.remove('u-hidden');
+      snapButton.classList.remove('u-hidden');
 
       canvas.classList.add('u-hidden');
       submitButton.classList.add('u-hidden');
