@@ -48,9 +48,6 @@ class ScoresController < ApplicationController
       render(:index_display, :layout => "wide") :
       render(:index)
   end
-  ######################
-  # END Public actions #
-  ######################
 
   def submitted
     authorize Score
@@ -68,38 +65,6 @@ class ScoresController < ApplicationController
         content: Score.selected.page(params[:page])
     )
     @scores = Score.selected.page(params[:page])
-    render :evidence
-  end
-
-  def curated
-    authorize Score
-    unless current_user&.is_admin?
-      flash[:alert] =
-        "You need to be admin to do that."
-      return redirect_to root_path
-    end
-
-    @view_detail = ViewDetail.new(
-      META.merge heading: "Curated Scores",
-        content: Score.curated.page(params[:page])
-    )
-    @scores = Score.curated.page(params[:page])
-    render :evidence
-  end
-
-  def published
-    authorize Score
-    unless current_user&.is_admin?
-      flash[:alert] =
-        "You need to be admin to do that."
-      return redirect_to root_path
-    end
-
-    @view_detail = ViewDetail.new(
-      META.merge heading: "Published Scores",
-        content: Score.published.page(params[:page])
-    )
-    @scores = Score.published.page(params[:page])
     render :evidence
   end
 
@@ -142,7 +107,7 @@ class ScoresController < ApplicationController
     respond_to do |format|
       format.turbo_stream
       format.html {
-        redirect_to scores_submitted_path(page: params[:page])
+        redirect_to submitted_scores_path(page: params[:page])
       }
       format.json  { render :json => @score }
     end
@@ -162,7 +127,7 @@ class ScoresController < ApplicationController
     respond_to do |format|
       format.turbo_stream
       format.html {
-        redirect_to scores_submitted_path(page: params[:page])
+        redirect_to submitted_scores_path(page: params[:page])
       }
       format.json  { render :json => @score }
     end
@@ -180,6 +145,48 @@ class ScoresController < ApplicationController
       format.json  { render :json => @score }
     end
   end
+  ######################
+  # END Public actions #
+  ######################
+
+  def arrived
+    authorize Score
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Admin: Arrived Scores",
+        content: Score.submitted.page(params[:page])
+    )
+    @scores = Score.arrived.page(params[:page])
+  end
+
+  def ignored
+    authorize Score
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Admin: Ignored Scores",
+        content: Score.ignored.page(params[:page])
+    )
+    @scores = Score.ignored.page(params[:page])
+    render :arrived
+  end
+
+  def curated
+    authorize Score
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Admin: Curated Scores",
+        content: Score.curated.page(params[:page])
+    )
+    @scores = Score.curated.page(params[:page])
+    render :evidence
+  end
+
+  def published
+    authorize Score
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Admin: Published Scores",
+        content: Score.published.page(params[:page])
+    )
+    @scores = Score.published.page(params[:page])
+    render :evidence
+  end
 
   def destroy
     @score.destroy!
@@ -188,7 +195,7 @@ class ScoresController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_back fallback_location: scores_curated_path }
+      format.html { redirect_back fallback_location: curated_scores_path }
       format.json  { render :json => @score }
     end
   end

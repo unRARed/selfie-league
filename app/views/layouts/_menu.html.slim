@@ -26,18 +26,30 @@
         .c-menu__group
           - if policy(Score).submitted?
             .c-menu__item
-              = link_to "Select Evidence", scores_submitted_path
+              = link_to "Select Evidence", submitted_scores_path
           - if policy(Score).selected?
             .c-menu__item
-              = link_to "Curate Scores", scores_selected_path
-          .c-menu__item
-            - if policy(Score).curated?
-              = link_to "Admin: Publish",
-                scores_curated_path
-          .c-menu__item
-            - if policy(Score).published?
-              = link_to "Admin: Edit Published",
-                scores_published_path
+              = link_to "Curate Scores", selected_scores_path
+    - if policy(Score).curated?
+      .c-menu__sub-menu
+        span.c-menu__item.c-menu__item--parent Admin
+        .c-menu__group
+          - if policy(Score).arrived?
+            .c-menu__item
+              = link_to "View Arrived",
+                arrived_scores_path
+          - if policy(Score).curated?
+            .c-menu__item
+              = link_to "Publish Curated",
+                curated_scores_path
+          - if policy(Score).published?
+            .c-menu__item
+              = link_to "Published",
+                published_scores_path
+          - if policy(Score).ignored?
+            .c-menu__item
+              = link_to "View Ignored",
+                ignored_scores_path
   .c-menu__group.c-menu__group--right
     - if user_signed_in?
       .c-menu__sub-menu
@@ -79,20 +91,26 @@
       div Curate
     .c-menu__sub-menu
       - if user_signed_in?
+        - if policy(Score).arrived?
+          .c-menu__item
+            = link_to "Admin: View Arrived",
+              arrived_scores_path
+        - if policy(Score).curated?
+          .c-menu__item
+            = link_to "Admin: Publish Curated",
+              curated_scores_path
+        - if policy(Score).published?
+          .c-menu__item
+            = link_to "Admin: Published",
+              published_scores_path
+        - if policy(Score).ignored?
+          .c-menu__item
+            = link_to "Admin: View Ignored",
+              ignored_scores_path
         .c-menu__item
-          = link_to "1. Select Evidence", scores_submitted_path
+          = link_to "Select Evidence", submitted_scores_path
         .c-menu__item
-          = link_to "2. Curate Scores", scores_selected_path
-        .c-menu__item
-          - if current_user&.is_admin?
-            = link_to "3. Publish Scores",
-              scores_curated_path
-          - else
-            span 3. Admin Required
-        .c-menu__item
-          - if current_user&.is_admin?
-            = link_to "Published Scores",
-              scores_published_path
+          = link_to "Curate Scores", selected_scores_path
       - else
         .c-menu__item Please log in first.
   - if user_signed_in?

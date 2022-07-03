@@ -39,6 +39,18 @@ class ScorePolicy < ApplicationPolicy
     admin?
   end
 
+  def arrived?
+    admin?
+  end
+
+  def ignored?
+    admin?
+  end
+
+  def ignored?
+    admin?
+  end
+
   def destroy?
     admin?
   end

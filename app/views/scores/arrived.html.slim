@@ -1,0 +1,8 @@
+h2 = @view_detail.heading
+= paginate @scores, remote: true
+.o-flex-grid.o-flex-grid--space-evenly.u-centered
+  - @scores.each do |score|
+    .c-score style="max-width: 20%; min-height: unset;"
+      .c-score__item = image_tag url_for(score.evidence), width: "100%"
+.pt3
+  = paginate @scores, remote: true

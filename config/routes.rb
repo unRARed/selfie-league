@@ -12,21 +12,23 @@ Rails.application.routes.draw do
 
   get "at/:venue_slug", to: "scores#venue_index"
 
-  scope "/scores", as: :scores do
-    get "submitted", to: "scores#submitted"
-    get "selected", to: "scores#selected"
-    get "curated", to: "scores#curated"
-    get "published", to: "scores#published"
-  end
-  get "evidence", to: redirect("/scores/submitted")
-
   resources :scores, only: [:index, :edit, :show, :update, :destroy] do
+    collection do
+      get :arrived
+      get :submitted
+      get :selected
+      get :curated
+      get :published
+      get :ignored
+    end
+
     member do
       get :preview
       patch :select
       patch :ignore
     end
   end
+  get "evidence", to: redirect("/scores/submitted")
   post "current-high-scores", to: "scores#submit"
 
   # mount RailsAdmin::Engine => '/shadow-knows', as: 'rails_admin'
