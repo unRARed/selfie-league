@@ -40,6 +40,7 @@ Rails.application.routes.draw do
 
   namespace :landing_pages, path: '/' do
     get "how-it-works", to: "how_it_works"
+    get "suggest"
   end
 
   # Per https://edgeguides.rubyonrails.org/\
