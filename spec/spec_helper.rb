@@ -18,9 +18,10 @@ SimpleCov.start do
   enable_coverage :line
 
   # pro tip: don't cover that which provides cover
-  add_filter "/spec/"
-  add_filter "/initializers/"
-  add_filter "/config/"
+  add_filter "spec/"
+  add_filter "initializers/"
+  add_filter "config/"
+  add_filter "app/lib/evidence/"
 
   add_group "Models", "app/models"
   add_group "Controllers", "app/controllers"

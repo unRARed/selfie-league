@@ -43,17 +43,17 @@ RSpec.describe IgnoreScoresJob, type: :job do
         title: title, venue: venue
       prior_ignored_score.evidence.attach(
         io: File.open(Rails.root.
-          join('spec', 'support', 'stargate-bad.jpg')
+          join('spec', 'support', 'not-published.jpg')
         ),
-        filename: "stargate-bad.jpg"
+        filename: "not-published.jpg"
       )
       false_positive = create :arrived_score,
         title: title, venue: venue
       false_positive.evidence.attach(
         io: File.open(Rails.root.
-          join('spec', 'support', 'stargate-good.jpg')
+          join('spec', 'support', 'published-1.jpg')
         ),
-        filename: "stargate-good.jpg"
+        filename: "published-1.jpg"
       )
       expect(prior_ignored_score.is_ignored).to eq(true)
       expect(false_positive.is_ignored).to eq(false)
