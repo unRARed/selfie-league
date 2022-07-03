@@ -14,7 +14,7 @@ Rails.application.configure do
 
   Rails.application.config.action_controller.asset_host = "localhost:3001"
 
-  config.log_level = :fatal
+  config.log_level = :info
   config.x.url = "localhost:3001"
   # ActionController::Base.asset_host = config.x.url
   config.x.protocol = "https://"

@@ -59,6 +59,10 @@ FactoryBot.define do
       venue
     end
 
+    trait :ignored do
+      is_ignored { true }
+    end
+
     trait :with_velma do
       velma
     end

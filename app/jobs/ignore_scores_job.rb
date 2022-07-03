@@ -1,26 +1,34 @@
+require 'open3'
+
 class IgnoreScoresJob < ApplicationJob
   queue_as :default
 
-  SIMILAR_MIN_THRESHOLD = 2000
+  # NOTE: Nearly identical photos with slightly different
+  #       lighting capable of registering a diff of 3000-something,
+  #       so we probably need to restrict ignoring evidence to
+  #       VERY CLEARLY different/bad scores (game turned off, image
+  #       distorted or blurred due to shutter issue, etc.)
+  SIMILAR_MIN_THRESHOLD = 4000
 
   def perform(*args)
     Score.arrived.find_each do |score|
       begin
+        Rails.logger.info "#{self.class}: Running."
         return if score.is_processed
         return unless score.title.present? && score.venue.present?
-
         query = Score.ignored.
           where(title: score.title, venue: score.venue)
         return unless query.any?
 
-        others_sampling = query.sample(3)
 
+        Rails.logger.info "#{self.class}: " \
+          "Comparing against ignored scores."
+        others_sampling = query.sample(3)
         score.evidence.blob.open do |subject|
           others_sampling.each do |ignored_example|
             ignored_example.evidence.blob.open do |file|
               _, diff, _ = Open3.capture3(
-                "compare -metric RMSE \
-                  #{subject.path} #{file.path} /dev/null"
+                "compare -metric RMSE #{subject.path} #{file.path} /dev/null"
               )
               diff = diff.to_i
               Rails.logger.info "#{score.evidence.filename} to " \
@@ -30,7 +38,8 @@ class IgnoreScoresJob < ApplicationJob
 
               if is_similar
                 score.update! is_ignored: true
-                Rails.logger.info "Ignored similar evidence."
+                Rails.logger.info "#{self.class}: " \
+                  "Ignored similar evidence."
                 break
               end
             end

@@ -39,8 +39,12 @@ rescue ActiveRecord::PendingMigrationError => e
 end
 
 RSpec.configure do |config|
-  config.before(:suite) do
-    %x[bin/rails db:test:prepare assets:precompile]
+  ENV[ 'ASSET_PRECOMPILE_DONE' ] = nil
+  config.before(:each, :js) do
+    if ! ENV[ 'ASSET_PRECOMPILE_DONE' ]
+      %x[bin/rails db:test:prepare assets:precompile]
+      ENV[ 'ASSET_PRECOMPILE_DONE' ] = 'true'
+    end
   end
 
   config.include Devise::Test::ControllerHelpers, type: :controller
