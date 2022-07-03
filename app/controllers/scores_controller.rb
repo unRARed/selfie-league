@@ -7,7 +7,7 @@ class ScoresController < ApplicationController
   before_action :set_score,
     only: [:edit, :update, :show, :preview, :destroy]
 
-  after_action :verify_authorized, except: [:index, :venue_index, :submit]
+  after_action :verify_authorized, except: [:index, :submit]
 
   rescue_from ActiveRecord::RecordInvalid do
     render :edit
@@ -37,17 +37,17 @@ class ScoresController < ApplicationController
       render(:index)
   end
 
-  def venue_index
-    raise ActiveRecord::RecordNotFound unless (
-      venue = Venue.find_by(slug: params[:venue_slug])
-    )
-    @scores = Score.at_venue(venue.slug)
+  # def venue_index
+  #   raise ActiveRecord::RecordNotFound unless (
+  #     venue = Venue.find_by(slug: params[:venue_slug])
+  #   )
+  #   @scores = Score.at_venue(venue.slug)
 
-    @venue_name = venue.name
-    helpers.is_display? ?
-      render(:index_display, :layout => "wide") :
-      render(:index)
-  end
+  #   @venue_name = venue.name
+  #   helpers.is_display? ?
+  #     render(:index_display, :layout => "wide") :
+  #     render(:index)
+  # end
 
   def submitted
     authorize Score

@@ -10,6 +10,7 @@ h2 #{name} Leaderboard
       - title_slice.each do |title, title_scores|
         .o-grid__cell class="o-grid__cell--width-33@medium"
           h3 = title.name
-          = render partial: "table", locals: { scores: title_scores }
+          = render partial: "scores/table",
+            locals: { scores: title_scores }
 - else
   p.u-centered No scores have been recorded at #{name}, yet.

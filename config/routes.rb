@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get 'venues/index'
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root to: "scores#index"
 
@@ -9,8 +10,6 @@ Rails.application.routes.draw do
   devise_for :users, controllers: {
     sessions: 'users/sessions'
   }
-
-  get "at/:venue_slug", to: "scores#venue_index"
 
   resources :scores, only: [:index, :edit, :show, :update, :destroy] do
     collection do
