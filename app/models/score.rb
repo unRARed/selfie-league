@@ -1,6 +1,7 @@
 class Score < ApplicationRecord
   has_one_base64_attached :evidence
   include ActiveStorable
+  include Engageable
 
   # TODO: if we add selfies directly to scores...
   #       has_one_base64_attached :selfie

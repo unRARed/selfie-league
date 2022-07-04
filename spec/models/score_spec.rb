@@ -1,6 +1,9 @@
 require 'rails_helper'
+# require './spec/models/concerns/engageable_spec.rb'
 
 RSpec.describe Score, type: :model do
+  it_behaves_like "engageable"
+
   context :instance_methods do
     describe :is_duplicate? do
       it "returns true if VERY similar evidence exists" do

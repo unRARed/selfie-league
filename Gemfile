@@ -110,6 +110,7 @@ group :test do
   # gem 'database_cleaner-redis'
   gem 'webdrivers', '~> 5.0', require: false
   gem 'rack_session_access'
+  gem 'shoulda-matchers', '~> 5.0'
 end
 
 group :development do

@@ -16,13 +16,14 @@
 #  index_engagements_on_user_id     (user_id)
 #
 class Engagement < ApplicationRecord
-  belongs_to :engageable, polymorphic: true
-  belongs_to :user
-  belongs_to :score,
+  belongs_to :engageable, polymorphic: true,
     :foreign_key => :engageable_id,
     :inverse_of => :engagements
+  belongs_to :user
+  # belongs_to :score,
 
-  KINDS = %i[like vouch veto flag].freeze
+  # maybe add "like" later?
+  KINDS = %i[claim vouch dispute flag].freeze
 
   # only 1 of each KIND of engagement allowed for the record and user
   validates :kind, uniqueness: { scope: %i[engageable_id user_id] }
