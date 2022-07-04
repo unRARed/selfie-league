@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
-  get 'venues/index'
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # Define your application routes per the DSL in
+  # https://guides.rubyonrails.org/routing.html
+
   root to: "scores#index"
 
   if Rails.env.development?
@@ -19,16 +20,22 @@ Rails.application.routes.draw do
       get :curated
       get :published
       get :ignored
+      get :claimable
+      get :questionable
     end
 
     member do
       get :preview
+      get :question
+      get :claim
       patch :select
       patch :ignore
     end
   end
   get "evidence", to: redirect("/scores/submitted")
   post "current-high-scores", to: "scores#submit"
+
+  resources :score_engagements, only: [:create, :destroy]
 
   # mount RailsAdmin::Engine => '/shadow-knows', as: 'rails_admin'
   resources :selfies do

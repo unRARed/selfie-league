@@ -1,0 +1,26 @@
+.c-score
+  &.c-score--form
+    overflow-y: auto
+    padding-top: 36px
+    max-width: 300px
+    border: 2px solid green
+    .c-score__item
+      padding: 0 12px
+      text-align: left
+      font-family: $font-heading
+    &:before
+      content: "Inspecting..."
+      position: absolute
+      top: 0
+      left: 0
+      font-family: $font-heading
+      width: 100%
+      padding: 4px
+      background: $green
+    .c-score__item--control
+      position: static
+      .c-button
+        margin-right: 8px
+        &.c-button--green
+          font-size: 18px
+          padding: 4px 0

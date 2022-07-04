@@ -62,7 +62,7 @@ RSpec.describe "Scores", type: :request do
       it "returns recently submitted scores for selection" do
         get submitted_scores_url
 
-        expect(response.body).to include "New Evidence"
+        expect(response.body).to include "Recently Arrived Evidence"
         expect(response).to have_http_status(:success)
       end
     end

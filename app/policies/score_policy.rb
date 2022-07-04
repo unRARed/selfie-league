@@ -7,6 +7,14 @@ class ScorePolicy < ApplicationPolicy
     user?
   end
 
+  def question?
+    user?
+  end
+
+  def claim?
+    user?
+  end
+
   def select?
     user?
   end
@@ -16,15 +24,23 @@ class ScorePolicy < ApplicationPolicy
   end
 
   def update?
-    edit?
+    user?
   end
 
   def submitted?
-    edit?
+    user?
+  end
+
+  def claimable?
+    user?
+  end
+
+  def questionable?
+    user?
   end
 
   def selected?
-    edit?
+    user?
   end
 
   def ignore?

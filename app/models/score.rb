@@ -39,8 +39,21 @@ class Score < ApplicationRecord
   scope :arrived, -> {
     with_attached_evidence.
       where(is_processed: false).
+      # order of arrival - primarily used for the cron jobs
       order("scores.created_at ASC")
   }
+
+  scope :questionable, -> {
+    with_attached_evidence.
+      where(is_processed: true).
+      left_joins(:profile).
+      where("
+        scores.initials IS NULL OR
+          profiles.initials IS NULL
+      ").
+      order("scores.created_at DESC")
+  }
+
   # STATE 1
   # These scores have arrived via the automation and contain
   # only the evidence and what can be determined upfront

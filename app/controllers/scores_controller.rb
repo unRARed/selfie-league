@@ -5,7 +5,7 @@ class ScoresController < ApplicationController
 
   before_action :authenticate, only: [:create]
   before_action :set_score,
-    only: [:edit, :update, :show, :preview, :destroy]
+    only: [:edit, :update, :show, :preview, :question, :claim, :destroy]
 
   after_action :verify_authorized, except: [:index, :submit]
 
@@ -40,16 +40,36 @@ class ScoresController < ApplicationController
   def submitted
     authorize Score
     @view_detail = ViewDetail.new(
-      META.merge heading: "New Evidence",
+      META.merge heading: "Recently Arrived Evidence",
         content: Score.submitted.page(params[:page])
     )
     @scores = Score.submitted.page(params[:page])
   end
 
+  def claimable
+    authorize Score
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Evidence up for Grabs",
+        content: Score.submitted.page(params[:page])
+    )
+    @scores = Score.submitted.page(params[:page])
+  end
+
+  # More or less the public version of the admin->curated index
+  # where users can vouch for or dispute scores
+  def questionable
+    authorize Score
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Curate Scores",
+        content: Score.curated.page(params[:page])
+    )
+    @scores = Score.curated.page(params[:page])
+  end
+
   def selected
     authorize Score
     @view_detail = ViewDetail.new(
-      META.merge heading: "Evidence for Curation",
+      META.merge heading: "Inspect Selected Evidence",
         content: Score.selected.page(params[:page])
     )
     @scores = Score.selected.page(params[:page])
@@ -141,7 +161,7 @@ class ScoresController < ApplicationController
     authorize Score
     @view_detail = ViewDetail.new(
       META.merge heading: "Admin: Arrived Scores",
-        content: Score.submitted.page(params[:page])
+        content: Score.arrived.page(params[:page])
     )
     @scores = Score.arrived.page(params[:page])
   end

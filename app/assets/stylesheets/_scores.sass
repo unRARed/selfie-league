@@ -2,68 +2,12 @@
   @extend .u-high
   border: 2px solid transparent
   border-radius: 6px
-  padding: 8px
   min-width: 300px
   max-height: 300px
   min-height: 300px
   position: relative
   overflow: hidden
   margin-bottom: 10px
-  &.c-score--select
-    .c-score__item--background
-      &:before
-        display: none
-    .c-score__item--actions
-      background-color: darken($gray, 20%)
-      position: absolute
-      left: 0
-      bottom: 0
-      min-height: 30px
-      width: 100%
-      .c-button
-        padding-top: 0px
-        padding-bottom: 0px
-        font-size: 24px
-        position: absolute
-        bottom: 0
-        border-radius: 0
-        min-width: 24px
-        min-height: 24px
-        padding: 0
-        &.c-button--red
-          left: 0
-          font-size: 32px
-          font-weight: bold
-          padding-left: 8px
-          bottom: -2px
-          color: $red
-          &:hover
-            color: lighten($red, 20%)
-        &.c-button--green
-          right: 0
-          padding-right: 8px
-          bottom: 1px
-          color: $green
-          &:hover
-            color: lighten($green, 20%)
-  &.c-score--form
-    overflow-y: auto
-    padding: 12px
-    padding-top: 36px
-    max-width: 300px
-    border: 2px solid green
-    .c-score__item
-      text-align: left
-      font-family: $font-heading
-    &:before
-      content: "Curating score..."
-      position: absolute
-      top: 0
-      left: 0
-      font-family: $font-heading
-      width: 100%
-      padding: 4px
-      background: green
   .c-score__item
     font-size: 14px
     &.c-score__item--value

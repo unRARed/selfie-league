@@ -80,6 +80,10 @@ FactoryBot.define do
       velma
     end
 
+    factory :curated_score,
+      traits: [
+        :selected, :stamped, :recorded, :with_blob_evidence
+      ]
     factory :published_score,
       traits: [
         :selected, :stamped, :recorded, :public, :with_blob_evidence

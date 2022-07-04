@@ -1,0 +1,54 @@
+.c-score
+  &.c-score--select
+    .c-score__item--background
+      &:before
+        display: none
+  .c-score__item--control
+    text-align: center
+    background-color: darken($gray, 20%)
+    position: absolute
+    left: 0
+    bottom: 0
+    min-height: 30px
+    width: 100%
+    @include flex-default
+    .c-score__control-state
+      font-size: 14px
+      flex-grow: 1
+      width: 60%
+      span
+        display: block
+        line-height: 30px
+    .c-score__control-actions
+      font-family: $font-heading
+      position: relative
+      font-size: 12px
+      flex-grow: 1
+      @include flex-default
+      width: 40%
+      form,
+      div
+        flex-grow: 1
+      .c-button
+        margin-right: 0
+        padding-top: 0px
+        padding-bottom: 0px
+        border-radius: 0
+        line-height: 30px
+        padding: 0
+        width: 100%
+        background-color: darken($gray, 10%)
+        border: 0
+        &:hover
+          background-color: $gray
+        *
+          display: inline-block
+          vertical-align: middle
+        &.c-button--red
+          background-color: darken($red, 10%)
+          &:hover
+            background-color: $red
+        &.c-button--green
+          background-color: darken($green, 10%)
+          &:hover
+            background-color: $green

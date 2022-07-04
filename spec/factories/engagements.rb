@@ -6,7 +6,7 @@
 #  engageable_type :string           not null
 #  engageable_id   :bigint           not null
 #  user_id         :bigint           not null
-#  kind            :string           default("like"), not null
+#  kind            :string           default("claim"), not null
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
 #
@@ -20,20 +20,28 @@ FactoryBot.define do
     kind { Engagement::KINDS.sample }
     user
 
-    factory :score_like, traits: [:like] do
+    factory :score_claim, traits: [:claim] do
       association :engageable, :factory => :score
     end
 
-    factory :score_flag, traits: [:flag] do
+    factory :score_dispute, traits: [:dispute] do
+      association :engageable, :factory => :score
+    end
+
+    factory :score_vouch, traits: [:vouch] do
       association :engageable, :factory => :score
     end
   end
 
-  trait :like do
-    kind { 'like' }
+  trait :claim do
+    kind { 'claim' }
   end
 
-  trait :flag do
-    kind { 'flag' }
+  trait :dispute do
+    kind { 'dispute' }
+  end
+
+  trait :vouch do
+    kind { 'vouch' }
   end
 end

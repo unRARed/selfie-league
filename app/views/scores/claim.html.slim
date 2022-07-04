@@ -1,0 +1,38 @@
+= turbo_frame_tag dom_id(@score, :for_curation),
+  class: "animate__animated animate__fadeOut",
+  data: { animate_out: "animate__fadeIn" }
+  .c-score.c-score--select
+    - if @score.evidence.attached?
+      .c-score__item.c-score__item--background
+        = render partial: "scores/evidence_fit",
+          locals: { score: @score, fit: 300 }
+    .c-score__item.c-score__item--control
+      .c-score__item.c-score__control-state
+        - if @score.claim_for(current_user).present?
+          span.u-bg-color-green Claim made
+        - else
+          span This score yours?
+      .c-score__control-actions
+        - if @score.claim_for(current_user).present?
+          = form_for(@score.claim_for(current_user),
+            url: score_engagement_path,
+            method: :delete,
+            data: { turbo_frame: '_top' } \
+          ) do |form|
+            = hidden_field_tag :page, params[:page]
+            = form.hidden_field :engageable_id, value: @score.id
+            = form.hidden_field :kind, value: 'claim'
+            = form.button nil, class: "c-button c-button--red"
+              = inline_svg_tag("trash-x.svg", width: 20)
+              span< Revert
+        - else
+          = form_for(@score.claims.build,
+            url: score_engagements_path,
+            data: { turbo_frame: '_top' } \
+          ) do |form|
+            = hidden_field_tag :page, params[:page]
+            = form.hidden_field :engageable_id, value: @score.id
+            = form.hidden_field :kind, value: 'claim'
+            = form.button nil, class: "c-button c-button--green"
+              span> Yep
+              = inline_svg_tag("check.svg", width: 20)

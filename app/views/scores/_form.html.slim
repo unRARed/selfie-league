@@ -57,15 +57,26 @@
                 id: "score_#{form.object_id}_is_approved"
               div class="c-toggle__track"
                 div class="c-toggle__handle"
-      .pt2
-        = form.submit class: "c-button c-button--success"
-        = link_to "Cancel", @score,
-          class: "c-button c-button--info c-button--ghost ml2"
-        = link_to "×", score_path(@score),
-          :method => :delete,
-          :data => {\
-            turbo_method: :delete,
-            turbo_frame: dom_id(@score, :for_curation),
-            turbo_confirm: "You really want to destroy the evidence?"\
-          },
-          :class => "c-button c-button--error c-button--ghost ml2"
+      .c-score__item--control
+        .c-score__control-actions
+          = form.button nil, class: "c-button c-button--green"
+            = inline_svg_tag("edit-circle.svg", width: 20)
+            span< Update
+          div
+            = link_to(@score,
+              class: "c-button c-button--gray" \
+            ) do
+              = inline_svg_tag("arrow-back-up.svg", width: 20)
+              span< Cancel
+          div
+            = link_to(score_path(@score),
+              :method => :delete,
+              :data => {\
+                turbo_method: :delete,
+                turbo_frame: dom_id(@score, :for_curation),
+                turbo_confirm: "You really want to destroy the evidence?"\
+              },
+              :class => "c-button c-button--red" \
+            ) do
+              = inline_svg_tag("trash-x.svg", width: 20)
+              span< Remove
