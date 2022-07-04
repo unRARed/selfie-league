@@ -43,13 +43,12 @@ class Score < ApplicationRecord
       order("scores.created_at ASC")
   }
 
-  scope :questionable, -> {
+  scope :claimable, -> {
     with_attached_evidence.
       where(is_processed: true).
       left_joins(:profile).
       where("
-        scores.initials IS NULL OR
-          profiles.initials IS NULL
+        profiles.initials IS NULL
       ").
       order("scores.created_at DESC")
   }

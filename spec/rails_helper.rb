@@ -77,15 +77,24 @@ RSpec.configure do |config|
     options = ::Selenium::WebDriver::Chrome::Options.new
 
     options.add_argument('--headless')
-    options.add_argument('--no-sandbox')
+    options.add_argument("--disable-web-security")
+    options.add_argument("--allow-running-insecure-content")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-popup-blocking")
+    options.add_argument("--disable-translate")
+    options.add_argument("--window-size=1400,1920")
+    options.add_argument("--disable-extensions-file-access-check")
+    options.add_argument("--disable-extensions")
+    options.add_argument("--disable-impl-side-painting")
     options.add_argument('--disable-gpu')
     options.add_argument('--disable-dev-shm-usage')
     options.add_argument('--window-size=1366,720')
-    options.add_argument('allow-insecure-localhost')
-    options.add_argument('ignore-certificate-errors')
-    options.add_argument('unsafely-treat-insecure-origin-as-secure')
+    options.add_argument('--allow-insecure-localhost')
+    options.add_argument('--ignore-certificate-errors')
+    options.add_argument('--unsafely-treat-insecure-origin-as-secure')
 
-    Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+    Capybara::Selenium::Driver.
+      new(app, browser: :chrome, options: options)
   end
   Capybara.javascript_driver = :headless_chrome
 

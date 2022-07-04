@@ -50,9 +50,9 @@ class ScoresController < ApplicationController
     authorize Score
     @view_detail = ViewDetail.new(
       META.merge heading: "Evidence up for Grabs",
-        content: Score.submitted.page(params[:page])
+        content: Score.claimable.page(params[:page])
     )
-    @scores = Score.submitted.page(params[:page])
+    @scores = Score.claimable.page(params[:page])
   end
 
   # More or less the public version of the admin->curated index

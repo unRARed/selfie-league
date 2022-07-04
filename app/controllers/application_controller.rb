@@ -1,4 +1,7 @@
 class ApplicationController < ActionController::Base
+  helper Turbo::FramesHelper if Rails.env.test?
+  helper Turbo::StreamsHelper if Rails.env.test?
+
   # for ActiveStorage->variant handling
   include ActiveStorage::SetCurrent
   include ApplicationHelper

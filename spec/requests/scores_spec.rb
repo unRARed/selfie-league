@@ -71,16 +71,16 @@ RSpec.describe "Scores", type: :request do
       it "returns selected scores for curation" do
         get selected_scores_url
 
-        expect(response.body).to include "Evidence for Curation"
+        expect(response.body).to include "Inspect Selected Evidence"
         expect(response).to have_http_status(:success)
       end
     end
 
-    describe :curated do
-      it "returns selected scores for curation" do
+    describe :questionable do
+      it "returns selected scores for inspection" do
         get selected_scores_url
 
-        expect(response.body).to include "Evidence for Curation"
+        expect(response.body).to include "Curate Scores"
         expect(response).to have_http_status(:success)
       end
     end

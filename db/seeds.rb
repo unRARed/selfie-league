@@ -21,11 +21,21 @@ FactoryBot.create :user, :admin
   users << user
 end
 
-# curated scores
+# regular non-velma scores
+12.times do
+  FactoryBot.create(:score, :with_base64_evidence)
+end
+
 velmas = []
 4.times{ velmas << FactoryBot.create(:velma) }
+
 velmas.each do |velma|
-  # submitted scores
+  # velma-submitted scores
+  12.times do
+    FactoryBot.create(:score, :with_base64_evidence, velma: velma)
+  end
+
+  # velma-submitted scores associated with users
   users.sample(5).each do |user|
     3.times do
       user.profile.scores.create FactoryBot.
