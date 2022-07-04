@@ -1,84 +1,150 @@
 require 'rails_helper'
 
 RSpec.describe "Scores", type: :request do
-  let(:score) { create :published_score, venue: venue }
+  let(:score) { create :published_score }
 
-  describe :index do
-    it "returns global leaderboard" do
-      get scores_url
+  context :visitor_actions do
+    describe :index do
+      it "returns global leaderboard" do
+        get scores_url
 
-      expect(response.body).to include "Selfie League Leaderboard"
-      expect(response).to have_http_status(:success)
+        expect(response.body).to include "Selfie League Leaderboard"
+        expect(response).to have_http_status(:success)
+      end
+    end
+
+    describe :submit do
+      it "creates a score with the given evidence" do
+        expect{
+          post(current_high_scores_url(
+            {
+              params: {
+                score: attributes_for(
+                  :score, :with_base64_evidence_from_velma
+                )
+              }
+            })
+          )
+        }.to change(Score, :count).by(1)
+
+        expect(response).to have_http_status(302)
+      end
+
+      it "sets the title and venue per the associated velma" do
+        velma = create :velma,
+          title: create(:title), venue: create(:venue)
+
+        expect{
+          post(current_high_scores_url(
+            {
+              params: {
+                score: attributes_for(
+                  :score, :with_base64_evidence_from_velma,
+                  velma_attributes: { mac: velma.mac }
+                )
+              }
+            })
+          )
+        }.to change(Score, :count).by(1)
+        arrived_score = Score.last
+
+        expect(response).to have_http_status(302)
+        expect(arrived_score.title).to eq velma.title
+        expect(arrived_score.venue).to eq velma.venue
+      end
     end
   end
 
-  describe :submitted do
-    it "returns recently submitted scores for selection" do
-      sign_in create(:user)
-      get submitted_scores_url
+  context :user_actions do
+    before(:each) { sign_in create(:user) }
 
-      expect(response.body).to include "New Evidence"
-      expect(response).to have_http_status(:success)
+    describe :submitted do
+      it "returns recently submitted scores for selection" do
+        get submitted_scores_url
+
+        expect(response.body).to include "New Evidence"
+        expect(response).to have_http_status(:success)
+      end
+    end
+
+    describe :selected do
+      it "returns selected scores for curation" do
+        get selected_scores_url
+
+        expect(response.body).to include "Evidence for Curation"
+        expect(response).to have_http_status(:success)
+      end
+    end
+
+    describe :curated do
+      it "returns selected scores for curation" do
+        get selected_scores_url
+
+        expect(response.body).to include "Evidence for Curation"
+        expect(response).to have_http_status(:success)
+      end
     end
   end
 
-  describe :selected do
-    it "returns selected scores for curation" do
-      sign_in create(:user)
-      get selected_scores_url
+  context :admin_actions do
+    before(:each) { sign_in create(:user, :admin) }
 
-      expect(response.body).to include "Evidence for Curation"
-      expect(response).to have_http_status(:success)
+    describe :destroy do
+      it "deletes the given score" do
+        delete score_url(score)
+
+        expect(flash.now[:success]).
+          to match(/That score has been removed./)
+
+        expect(response).to have_http_status(302)
+      end
     end
-  end
 
-  describe :selected do
-    it "returns selected scores for curation" do
-      sign_in create(:user)
-      get selected_scores_url
+    describe :arrived do
+      it "returns arrived scores for admin eyes only" do
+        get arrived_scores_url
 
-      expect(response.body).to include "Evidence for Curation"
-      expect(response).to have_http_status(:success)
+        expect(response.body).to include "Arrived Scores"
+        expect(response).to have_http_status(:success)
+      end
     end
-  end
 
-  describe :arrived do
-    it "returns arrived scores for admin eyes only" do
-      sign_in create(:user, :admin)
-      get arrived_scores_url
+    describe :ignored do
+      it "returns ignored scores for admin eyes only" do
+        get ignored_scores_url
 
-      expect(response.body).to include "Arrived Scores"
-      expect(response).to have_http_status(:success)
+        expect(response.body).to include "Ignored Scores"
+        expect(response).to have_http_status(:success)
+      end
     end
-  end
 
-  describe :ignored do
-    it "returns ignored scores for admin eyes only" do
-      sign_in create(:user, :admin)
-      get ignored_scores_url
+    describe :curated do
+      it "returns curated scores for admin approval" do
+        get curated_scores_url
 
-      expect(response.body).to include "Ignored Scores"
-      expect(response).to have_http_status(:success)
+        expect(response.body).to include "Curated Scores"
+        expect(response).to have_http_status(:success)
+      end
     end
-  end
 
-  describe :curated do
-    it "returns curated scores for admin approval" do
-      sign_in create(:user, :admin)
-      get curated_scores_url
+    describe :published do
+      it "returns published scores for admin eyes only" do
+        get published_scores_url
 
-      expect(response.body).to include "Curated Scores"
-      expect(response).to have_http_status(:success)
+        expect(response.body).to include "Published Scores"
+        expect(response).to have_http_status(:success)
+      end
     end
-  end
 
-  describe :published do
-    it "returns published scores for admin eyes only" do
-      sign_in create(:user, :admin)
-      get published_scores_url
+    describe :update do
+      it "updates the given score" do
+        patch score_url(score, params: {score: {value: 12345 }})
 
-      expect(response.body).to include "Published Scores"
-      expect(response).to have_http_status(:success)
+        expect(flash.now[:success]).
+          to match(/That score has been updated/)
+
+        expect(response).to have_http_status(302)
+      end
     end
   end
 end

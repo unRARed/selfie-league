@@ -47,14 +47,6 @@ class ScorePolicy < ApplicationPolicy
     admin?
   end
 
-  def ignored?
-    admin?
-  end
-
-  def destroy?
-    admin?
-  end
-
   def destroy?
     admin?
   end

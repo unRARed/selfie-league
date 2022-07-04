@@ -5,7 +5,7 @@ FactoryBot.define do
     is_processed { true }
     is_approved { false }
 
-    # NOTE: For use with rspec testing
+    # NOTE: For use with testing existing records
     trait :with_blob_evidence do
       # the after(:build) seems to assume some
       # base value and blows up in isolation
@@ -29,6 +29,19 @@ FactoryBot.define do
             join('spec', 'support', filename)
           ).read
         )}" }
+      }
+    end
+
+    # NOTE: For use with testing incoming data from velma
+    trait :with_base64_evidence_from_velma do
+      evidence {
+        {
+          data: Base64.strict_encode64(
+            File.open(Rails.root.
+              join('spec', 'support', filename)
+            ).read
+          )
+        }
       }
     end
 
