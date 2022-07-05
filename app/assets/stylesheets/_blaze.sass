@@ -35,7 +35,7 @@
   --color-brand: #2c3e50
   --color-info: #4267ff
   --color-warning: #ffa500
-  --color-success: #088a05
+  --color-success: $green
   --color-error: #ee0202
   --color-highlight: #ffef14
   --color-disabled: var(--color-default)
@@ -146,6 +146,7 @@
 /*************/
 @import "blaze-overrides/alerts"
 @import "blaze-overrides/toggle"
+@import "blaze-overrides/buttons"
 
 .c-label
   padding-bottom: 4px
@@ -227,7 +228,6 @@ button:not(.c-button)
         min-height: 200px
         background-position: center
         background-image: var(--bg)
-
 
 @media screen and (max-width: 768px)
   .c-table.c-table--striped

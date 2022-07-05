@@ -4,11 +4,11 @@ class SelfiePolicy < ApplicationPolicy
   end
 
   def create?
-    user?
+    profile_complete?
   end
 
   def mine?
-    user?
+    profile_complete?
   end
 
   class Scope < Scope

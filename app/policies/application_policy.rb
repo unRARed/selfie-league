@@ -43,7 +43,8 @@ class ApplicationPolicy
     end
 
     def resolve
-      raise NotImplementedError, "You must define #resolve in #{self.class}"
+      raise NotImplementedError,
+        "You must define #resolve in #{self.class}"
     end
 
     private
@@ -57,7 +58,11 @@ private
     user.present?
   end
 
+  def profile_complete?
+    user? && user.profile.present?
+  end
+
   def admin?
-    user.present? && user.is_admin?
+    profile_complete? && user.is_admin?
   end
 end

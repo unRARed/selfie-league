@@ -4,43 +4,43 @@ class ScorePolicy < ApplicationPolicy
   end
 
   def preview?
-    user?
+    profile_complete?
   end
 
   def question?
-    user?
+    profile_complete?
   end
 
   def claim?
-    user?
+    profile_complete?
   end
 
   def select?
-    user?
+    profile_complete?
   end
 
   def edit?
-    user?
+    profile_complete?
   end
 
   def update?
-    user?
+    profile_complete?
   end
 
   def submitted?
-    user?
+    profile_complete?
   end
 
   def claimable?
-    user?
+    profile_complete?
   end
 
   def questionable?
-    user?
+    profile_complete?
   end
 
   def selected?
-    user?
+    profile_complete?
   end
 
   def ignore?

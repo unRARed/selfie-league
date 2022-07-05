@@ -55,6 +55,9 @@
       .c-menu__sub-menu
         span.c-menu__item.c-menu__item--parent My Account
         .c-menu__group
+          - if current_user.profile.present?
+            .c-menu__item
+              = link_to "Profile", profile_path
           .c-menu__item
             = link_to "Claim Scores", claimable_scores_path
           .c-menu__item
@@ -124,6 +127,9 @@
         div My Account
       .c-menu__sub-menu
         - if user_signed_in?
+          - if current_user.profile.present?
+            .c-menu__item
+              = link_to "Profile", profile_path
           .c-menu__item
             = link_to "Claim Scores", claimable_scores_path
           .c-menu__item

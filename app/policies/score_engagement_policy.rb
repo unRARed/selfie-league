@@ -1,10 +1,10 @@
 class ScoreEngagementPolicy < ApplicationPolicy
   def create?
-    user?
+    profile_complete?
   end
 
   def destroy?
-    user?
+    profile_complete?
   end
 
   class Scope < Scope

@@ -3,6 +3,8 @@ FactoryBot.define do
     sequence(:email) { |n| "user#{n}@example.com" }
     password { "password" }
     confirmed_at { 1.second.ago }
+
+    profile
   end
 
   trait :admin do

@@ -1,0 +1,46 @@
+h2 My Profile
+.o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
+  .o-grid__cell class="o-grid__cell--offset-20@medium o-grid__cell--width-60@medium"
+    = form_for(@profile, \
+      url: profile_path, method: :patch, data: { turbo: false } \
+    ) do |form|
+      = render partial: "shared/model_errors",
+        locals: { record: @profile }
+      .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
+        .o-grid__cell class="o-grid__cell--width-70"
+          .o-field
+            .c-label Username
+            .u-text--quiet.mb2 All uppercase, max 10 characters
+          = form.text_field :username, class: "c-field u-xlarge",
+            placeholder: "...PINBALLWIZ?"
+        .o-grid__cell class="o-grid__cell--offset-5"
+          .o-field
+            .c-label Initials
+            .u-text--quiet.mb2 Max 3 chars
+          = form.text_field :initials, class: "c-field u-xlarge",
+            placeholder: "i.e. SFL"
+      hr.mt5
+        .u-centered.u-text--quiet The following is optional.
+      .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
+        .o-grid__cell class="o-grid__cell--width-25"
+          .o-field
+            .c-label First Name
+          = form.text_field :first_name, class: "c-field u-xlarge"
+        .o-grid__cell class="o-grid__cell--offset-5 o-grid__cell--width-50"
+          .o-field
+            .c-label Last Name
+          = form.text_field :last_name, class: "c-field u-xlarge"
+        .o-grid__cell class="o-grid__cell--offset-5"
+          .o-field
+            .c-label Zipcode
+          = form.text_field :zipcode, class: "c-field u-xlarge",
+            placeholder: "98226"
+      .o-field
+        .c-label Photo
+      = form.file_field :photo, class: "c-field u-xlarge"
+      - if @profile.photo.attached?
+        .mt3 = image_tag cdn_image_url(@profile.photo), width: "100%"
+      .u-centered.mt3
+        = form.button nil, class: "c-button c-button--green u-xlarge"
+          = inline_svg_tag("edit-circle.svg", width: 40)
+          span< Save profile

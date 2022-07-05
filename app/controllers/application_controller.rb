@@ -17,6 +17,11 @@ class ApplicationController < ActionController::Base
   private
 
   def user_not_authorized
+    if current_user.present? && !current_user.profile.present?
+      flash[:notice] = "Thanks for registering! " \
+        "Complete your profile to begin claiming your scores."
+      return redirect_to profile_path
+    end
     flash[:alert] = "You are not authorized to perform this action."
     redirect_back(fallback_location: root_path)
   end

@@ -12,6 +12,8 @@ Rails.application.routes.draw do
     sessions: 'users/sessions'
   }
 
+  get 'profile', to: "profiles#edit"
+  patch 'profile', to: "profiles#update"
   resources :scores, only: [:index, :edit, :show, :update, :destroy] do
     collection do
       get :arrived
