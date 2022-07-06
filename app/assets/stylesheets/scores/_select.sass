@@ -5,7 +5,6 @@
         display: none
   .c-score__item--control
     text-align: center
-    background-color: darken($gray, 20%)
     position: absolute
     left: 0
     bottom: 0
@@ -13,6 +12,7 @@
     width: 100%
     @include flex-default
     .c-score__control-state
+      background-color: darken($gray, 20%)
       font-size: 14px
       flex-grow: 1
       width: 60%
@@ -37,10 +37,7 @@
         line-height: 30px
         padding: 0
         width: 100%
-        background-color: darken($gray, 10%)
         border: 0
-        &:hover
-          background-color: $gray
         *
           display: inline-block
           vertical-align: middle
