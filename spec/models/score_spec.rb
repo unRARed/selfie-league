@@ -1,10 +1,24 @@
 require 'rails_helper'
-# require './spec/models/concerns/engageable_spec.rb'
+require './spec/models/concerns/engageable_spec.rb'
 
 RSpec.describe Score, type: :model do
   it_behaves_like "engageable"
 
   context :instance_methods do
+    context :via_convern do
+      let(:score) { create :score }
+      let(:user) { create :user }
+      let(:other_user) { create :user }
+
+      describe "ENGAGEMENT_VALUE_for" do
+        it "returns the engagement record for the :kind and :user" do
+          score.engagements.create kind: "vouch", user: user
+
+          expect(score.vouch_for(user)).to eq Engagement.last
+        end
+      end
+    end
+
     describe :is_duplicate? do
       it "returns true if VERY similar evidence exists" do
         images = Dir.glob(
