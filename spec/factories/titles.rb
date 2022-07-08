@@ -1,5 +1,6 @@
 FactoryBot.define do
   factory :title do
+    is_long_name { [true, false].sample }
 		sequence(:name) { |n|
       ["Demolition Man", "Family Guy", "Game of Thrones"].sample + n.to_s
     }

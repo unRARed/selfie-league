@@ -229,6 +229,7 @@ private
       :venue_id,
       :value,
       :initials,
+      :long_name,
       :is_approved,
       velma_attributes: [:mac]
     )

@@ -2,15 +2,8 @@
 - name = @venue_name || "Selfie League"
 h2 #{name} Leaderboard
 - if @scores.any?
-  - @scores.group_by(&:title).each_slice(3) do |title_slice|
-    div(\
-      class="o-grid o-grid--wrap o-grid--small-full o-grid--medium-full \
-        o-grid--large-fit"
-    )
-      - title_slice.each do |title, title_scores|
-        .o-grid__cell class="o-grid__cell--width-33@medium"
-          h3 = title.name
-          = render partial: "scores/table",
-            locals: { scores: title_scores }
+  = render partial: "scores/marquee",
+    locals: { boards: @scores.group_by(&:title), pixels: true }
 - else
-  p.u-centered No scores have been recorded at #{name}, yet.
+  .c-marquee
+    h3.u-centered No scores have been recorded at #{name}, yet.

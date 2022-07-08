@@ -1,16 +1,78 @@
-- boards.each do |title, scores|
-  .b-scroll-to.c-marquee.c-marquee--board style="--bg: url(#{url_for(scores.first.evidence)});"
-    .c-marquee__title = title.name
-    .c-marquee__gc
-      span Grand Champion
-      .c-marquee__gc-initials #{scores.first.initials || ""}
-      .c-marquee__gc-value #{scores.first.formatted_value || ""}
-    .c-marquee__board
-      - scores.each_with_index do |score, i|
-        - next if i == 0
-        - break if i > 4
-        .c-marquee__score
-          .c-marquee__item #{i}.
-          .c-marquee__item.c-marquee__item--initials #{scores[i]&.initials || ""}
-          .c-marquee__item.c-marquee__item--value
-            = scores[i]&.formatted_value
+- boards.each_slice(2) do |slice|
+  .o-grid.o-grid--small-full.o-grid--medium-full.o-grid--large-full.o-grid--xlarge-fit
+    - slice.each do |title, scores|
+      .o-grid__cell.b-scroll-to(
+        style="#{'min-width: 100%;' if is_display?}"
+        class="#{'o-grid__cell--width-50@medium' unless is_display?}"
+      )
+        .c-marquee(
+            style="--bg: url(#{url_for(scores.first.evidence)});"
+            class="#{'c-marquee--display' if is_display?}"
+          )
+          .c-marquee__title = title.name
+          .c-marquee__gc
+            span Grand Champion
+            .c-marquee__gc--initials #{scores.first.initials || ""}
+            .c-marquee__gc--value #{scores.first.formatted_value || ""}
+          .c-marquee__board
+            - scores.each_with_index do |score, i|
+              - break if i > 4
+              .c-marquee__score
+                .c-marquee__item.c-marquee__item--rank
+                  = (i == 0) ? 'GC' : i.to_s + '.'
+                .c-marquee__item.c-marquee__item--initials
+                  = scores[i]&.initials || ""
+                .c-marquee__item.c-marquee__item--value
+                  = scores[i]&.formatted_value
+javascript:
+  window.addEventListener('turbo:load', (loadEvent) => {
+    let marquees = document.querySelectorAll(".c-marquee");
+
+    function move(elem, isFluid) {
+      let enter = [
+        { left: "-100%" },
+        { left: "0" },
+      ];
+      let exit = [
+        { left: "0" },
+        { left: "100%" },
+      ];
+      let stay = [
+        { left: "0" },
+      ];
+
+      if (isFluid) {
+        elem.animate(enter.concat(exit), { duration: 4000 });
+      }
+      else {
+        elem.animate(enter.concat(stay), { duration: 4000 });
+
+        // happens while the above animation is happening, so
+        // we really move for 4 seconds then persist for 4
+        elem.style.left = "0";
+        setTimeout(function () {
+          elem.animate(exit, { duration: 2000 });
+          elem.style.left = "-100%";
+        }, 6000)
+      }
+    }
+
+    function go(a, b) {
+      move(a, true);
+      setTimeout(function () { move(b, false); }, 4000)
+    }
+
+    marquees.forEach((m) => {
+      let randDelay = Math.floor(Math.random() * 10) * 200;
+      let gc = m.querySelector(".c-marquee__gc");
+      let board = m.querySelector(".c-marquee__board");
+
+      setTimeout(function () {
+        go(gc, board);
+
+        setInterval(function () {
+          go(gc, board);
+        }, 12000)
+      }, randDelay);
+    });
+  });

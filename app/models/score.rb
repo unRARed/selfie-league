@@ -12,6 +12,7 @@ class Score < ApplicationRecord
   belongs_to :velma, optional: true
 
   validates :initials, :length => { :maximum => 3 }
+  validates :long_name, :length => { :maximum => 10 }
 
   validates :value, :title, :venue,
     presence: true, if: -> { is_approved? }
@@ -21,6 +22,8 @@ class Score < ApplicationRecord
       message: 'has already been recorded for them on this Title'
     },
     if: -> { value.present? }
+
+  validate :single_recognition_value
 
   before_validation :init_from_velma
 
@@ -168,9 +171,22 @@ class Score < ApplicationRecord
     evidence
   end
 
-  def initials
-    return profile.initials if profile.present?
-    self[:initials]
+  def recognition
+   if field = self[recognition_field]
+     return field
+   end
+   return profile.username if profile.present? && is_title_long?
+   return profile.initials if profile.present?
+   "???"
+  end
+
+  def recognition_field
+    return :initials unless is_title_long?
+    :long_name
+  end
+
+  def is_title_long?
+    title&.is_long_name?
   end
 
   def formatted_value
@@ -191,6 +207,11 @@ class Score < ApplicationRecord
   end
 
 private
+
+  def single_recognition_value
+    return unless initials.present? && long_name.present?
+    errors.add(:base, "Can only set one of initials or long name.")
+  end
 
   def init_from_velma
     return unless new_record?

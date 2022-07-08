@@ -5,7 +5,7 @@ class Profile < ApplicationRecord
   belongs_to :user, optional: true
   has_many :scores
 
-  before_validation :upcase_identity
+  before_validation :upcase_initials
 
   validates :initials,
     :username,
@@ -16,8 +16,8 @@ class Profile < ApplicationRecord
 
 private
 
-  def upcase_identity
+  def upcase_initials
+    return unless initials.present?
     self.initials = self.initials.upcase if self.initials
-    self.username = self.username.upcase if self.username
   end
 end

@@ -1,95 +1,86 @@
 .c-marquee
+  position: relative
+  text-align: center
+  overflow: hidden
   aspect-ratio: 16 / 9
   max-width: 100%
   background-size: cover
-  background-position: center 110%
+  background-position: center 170%
   background-image: var(--bg)
-  background-repeat: norepeat
-  position: relative
-  margin-bottom: 100px
+  background-repeat: no-repeat
+  margin-bottom: 2vw
+  font-size: 1.6vw
+  font-family: $font-heading
+  &:after
+    content: ''
+    position: absolute
+    right: 0
+    left: 0
+    background-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.9) 90%)
+    width: 100%
+    height: 100%
   .c-marquee__heading
     text-align: center
-    font-size: 5vw
+    font-size: 2vw
     padding-top: 3.5vw
     font-family: $font-heading
-  &.c-marquee--board
+  .c-marquee__title
+    text-align: center
+    position: absolute
+    bottom: 2%
+    font-size: 2vw
+    font-family: $font-heading
+    z-index: 1
+    margin: 0 auto
+    width: 100%
+  .c-marquee__board
+    position: absolute
+    bottom: 14.5%
+    left: 100%
+    margin: 0 auto
+    width: 100%
+    text-align: left
     &:before
-      content: ''
-      position: absolute
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0.9) 90%)
-      width: 100%
-      height: 100%
-      right: 0
-    &:after
-      content: ''
-      position: absolute
-      background-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.9) 80%)
-      width: 100%
-      height: 100%
-      right: 0
-    .c-marquee__title
-      text-align: center
-      position: absolute
-      top: 2%
-      font-size: 6vw
-      font-family: $font-heading
-      z-index: 1
-      padding: 0 20vw
-      margin: 0 auto
-      width: 100%
-      &:before
-        z-index: -1
-        content: ''
-        position: absolute
-        background-image: linear-gradient(to left, darken($black, 20%), rgba(255,0,0,0) 80%)
-        width: 50%
-        height: 100%
-        left: 0
-      &:after
-        z-index: -1
-        content: ''
-        position: absolute
-        background-image: linear-gradient(to right, darken($black, 20%), rgba(255,0,0,0) 80%)
-        width: 50%
-        height: 100%
-        right: 0
-    .c-marquee__gc
-      text-align: center
-      position: absolute
-      bottom: 3.5vw
-      left: 4%
-      font-size: 5vw
-      background: $dark-pixel
-      box-shadow: -44px -48px 69px #000
-    .c-marquee__gc-initials
-      font-size: 6vw
-      font-family: $font-pinball
-      font-weight: bold
-      margin-top: 0.5vw
-    .c-marquee__gc-value
-      font-size: 5vw
-      font-family: $font-heading
-      margin-top: 1vw
-    .c-marquee__board
-      z-index: 1
-      position: absolute
-      bottom: 3.5vw
-      right: 4%
-      // width: 50%
-      padding: 20px 20px 0
-      box-shadow: -44px -48px 69px #000
-      font-size: 3.2vw
-      border-radius: 20px
-      .c-marquee__score
-        padding-top: 20px
-        &:first-child
-          padding-top: unset
+      @include dark-overlay
+    .c-marquee__score
+      @include flex-default
       .c-marquee__item
-        display: inline-block
-        vertical-align: middle
-        margin-right: 40px
+        border-bottom: 1px solid #666
+        &.c-marquee__item--rank
+          padding: 0 4%
+          min-width: 15%
         &.c-marquee__item--initials
-          font-family: $font-pinball
-          width: 7vw
+          min-width: 30%
+          font-family: $font-pinball !important
         &.c-marquee__item--value
-          font-family: $font-heading
+          padding: 0 4%
+          flex-grow: 1
+  .c-marquee__gc
+    z-index: 1
+    position: absolute
+    bottom: 16%
+    left: 100%
+    margin: 0 auto
+    font-size: 2.5vw
+    width: 100%
+    .c-marquee__gc--initials
+      font-family: $font-pinball
+      margin-bottom: 1vw
+  .c-marquee__board
+    z-index: 1
+  &.c-marquee--display
+    .c-marquee__title
+      font-size: 4vw
+    .c-marquee__gc
+      font-size: 4.5vw
+    .c-marquee__board
+      font-size: 4vw
+
+@media screen and (max-width: 1023px)
+  .c-marquee
+    .c-marquee__title
+      font-size: 4.5vw
+    .c-marquee__board
+      font-size: 3vw
+    .c-marquee__gc
+      font-size: 4.5vw

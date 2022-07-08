@@ -17,20 +17,19 @@
             locals: { score: @score, fit: 300 }
       .c-score__item
         .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
-          .o-grid__cell class="o-grid__cell--width-65"
+          .o-grid__cell class="#{@score.is_title_long? ? 'o-grid__cell--width-100' : 'o-grid__cell--width-65'}"
             .o-field
               .c-label Value
               = form.text_field :value, class: "c-field u-xlarge",
                 placeholder: "Enter score..."
-          .o-grid__cell class="o-grid__cell--offset-5"
+          .o-grid__cell class="#{@score.is_title_long? ? 'o-grid__cell--width-100' : 'o-grid__cell--offset-5'}"
             .o-field
-              .c-label Initials
-              - if @score.profile&.initials&.present?
-                .c-field.u-xlarge = @score.profile&.initials
-              - else
-                = form.text_field :initials, maxlength: 3,
-                  class: "c-field u-xlarge",
-                  placeholder: "YOU"
+              .c-label
+                = @score.is_title_long? ? "Recognition" : "Initials"
+              = form.text_field @score.recognition_field,
+                maxlength: @score.is_title_long? ? 10 : 3,
+                class: "c-field u-xlarge",
+                placeholder: @score.is_title_long? ? "YOURNAME" : "YOU"
       .c-score__item.c-score__item--title
         .c-label Title
         = form.select :title_id,

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_07_04_222603) do
+ActiveRecord::Schema[7.0].define(version: 2022_07_07_045655) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -79,6 +79,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_07_04_222603) do
     t.boolean "is_processed", default: false, null: false
     t.boolean "is_elevated", default: false, null: false
     t.boolean "is_ignored", default: false, null: false
+    t.string "long_name"
     t.index ["profile_id"], name: "index_scores_on_profile_id"
     t.index ["title_id"], name: "index_scores_on_title_id"
     t.index ["velma_id"], name: "index_scores_on_velma_id"
@@ -98,6 +99,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_07_04_222603) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "manufacturer_name"
+    t.boolean "is_long_name", default: false, null: false
   end
 
   create_table "users", force: :cascade do |t|

@@ -97,19 +97,19 @@ RSpec.describe Score, type: :model do
       end
     end
 
-    describe :initials do
+    describe :recognition do
       context "with associated profile" do
-        it "returns the initials saved on the profile record" do
+        it "returns the recognition saved on the profile record" do
           score = create :score, :claimed, :with_blob_evidence
 
-          expect(score.initials).to eq score.profile.initials
+          expect(score.recognition).to eq score.profile.initials
         end
       end
 
-      it "returns the initials saved to the record" do
+      it "returns the recognition saved to the record" do
         score = build :score, :recorded
 
-        expect(score.initials).to eq score.initials
+        expect(score.recognition).to eq score.recognition
       end
     end
 

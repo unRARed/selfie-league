@@ -4,10 +4,7 @@
   .c-score.c-score--show
     - if @score.initials
       .c-score__item.c-score__item--initials
-        - if @score.profile&.initials&.present?
-          = @score.profile&.initials
-        - else
-          = @score.initials
+        = @score.recognition
     - if @score.value
       .c-score__item.c-score__item--value
         = @score.formatted_value
@@ -19,5 +16,6 @@
       .c-score__item.c-score__item--background
         = render partial: "scores/evidence_fit",
           locals: { score: @score, fit: 300 }
-    = link_to " ", edit_score_path(@score),
-      class: "u-absolute-layer"
+    - unless params[:static]
+      = link_to " ", edit_score_path(@score),
+        class: "u-absolute-layer"
