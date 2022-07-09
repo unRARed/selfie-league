@@ -1,3 +1,5 @@
+require 'open3'
+
 class ElevateScoresJob < ApplicationJob
   queue_as :default
 
