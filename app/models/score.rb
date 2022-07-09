@@ -11,8 +11,11 @@ class Score < ApplicationRecord
   belongs_to :title, optional: true
   belongs_to :velma, optional: true
 
-  validates :initials, :length => { :maximum => 3 }
-  validates :long_name, :length => { :maximum => 10 }
+  validates :initials, :length => { :maximum => 3 },
+    unless: -> { title&.is_long_name? }
+  validates :long_name,
+    :length => { :maximum => 10 },
+    if: -> { title&.is_long_name? }
 
   validates :value, :title, :venue,
     presence: true, if: -> { is_approved? }
@@ -175,8 +178,8 @@ class Score < ApplicationRecord
    if field = self[recognition_field]
      return field
    end
-   return profile.username if profile.present? && is_title_long?
-   return profile.initials if profile.present?
+   # return profile.username if profile.present? && is_title_long?
+   # return profile.initials if profile.present?
    "???"
   end
 

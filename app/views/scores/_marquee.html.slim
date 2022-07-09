@@ -12,7 +12,7 @@
           .c-marquee__title = title.name
           .c-marquee__gc
             span Grand Champion
-            .c-marquee__gc--initials #{scores.first.initials || ""}
+            .c-marquee__gc--initials #{scores.first.recognition || ""}
             .c-marquee__gc--value #{scores.first.formatted_value || ""}
           .c-marquee__board
             - scores.each_with_index do |score, i|
@@ -21,7 +21,7 @@
                 .c-marquee__item.c-marquee__item--rank
                   = (i == 0) ? 'GC' : i.to_s + '.'
                 .c-marquee__item.c-marquee__item--initials
-                  = scores[i]&.initials || ""
+                  = scores[i]&.recognition || ""
                 .c-marquee__item.c-marquee__item--value
                   = scores[i]&.formatted_value
 javascript:

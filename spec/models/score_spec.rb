@@ -99,10 +99,10 @@ RSpec.describe Score, type: :model do
 
     describe :recognition do
       context "with associated profile" do
-        it "returns the recognition saved on the profile record" do
+        it "returns ??? since profile recognition should be separate" do
           score = create :score, :claimed, :with_blob_evidence
 
-          expect(score.recognition).to eq score.profile.initials
+          expect(score.recognition).to eq "???"
         end
       end
 
