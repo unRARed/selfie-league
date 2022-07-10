@@ -40,6 +40,8 @@ class ElevateScoresJob < ApplicationJob
         end
       rescue IO::EINPROGRESSWaitWritable, Errno::ECONNREFUSED
         next
+      rescue ActiveStorage::FileNotFoundError
+        score.destroy!
       end
     end
   end
