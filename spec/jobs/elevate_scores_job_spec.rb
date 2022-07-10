@@ -3,17 +3,20 @@ require 'rails_helper'
 RSpec.describe ElevateScoresJob, type: :job do
   let(:title) { create :title }
   let(:venue) { create :venue }
+  let!(:prior_published) do
+    prior_score = create :published_score,
+      title: title, venue: venue
+    prior_score.evidence.attach(
+      io: File.open(Rails.root.
+        join('spec', 'support', 'published-1.jpg')
+      ),
+      filename: "published-1.jpg"
+    )
+    prior_score
+  end
 
   describe :perform do
     it "sets arrived scores elevated when similar to published scores" do
-      prior_published1 = create :published_score,
-        title: title, venue: venue
-      prior_published1.evidence.attach(
-        io: File.open(Rails.root.
-          join('spec', 'support', 'published-1.jpg')
-        ),
-        filename: "published-1.jpg"
-      )
       prior_published2 = create :published_score,
         title: title, venue: venue
       prior_published2.evidence.attach(
@@ -45,6 +48,19 @@ RSpec.describe ElevateScoresJob, type: :job do
 
       expect(elevation_candidate.reload.is_elevated).to eq(true)
       expect(skip_candidate.reload.is_elevated).to eq(false)
+    end
+
+    it "destroys scores that didn't upload properly" do
+      score = create :score, :with_blob_evidence,
+        is_processed: false, title: title, venue: venue
+      File.delete ActiveStorage::Blob.service.
+        send(:path_for, score.evidence.blob.key)
+
+      # missing blob throws ActiveStorage::FileNotFoundError
+      expect{ElevateScoresJob.perform_now}.
+        not_to raise_error
+      expect{score.reload}.
+        to raise_error(ActiveRecord::RecordNotFound)
     end
 
     it "bypasses arrived scores nearly identical to published scores"
