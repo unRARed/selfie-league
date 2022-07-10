@@ -8,7 +8,7 @@ class ElevateScoresJob < ApplicationJob
   SAME_MAX_THRESHOLD = 2000
 
   def perform(*args)
-    Score.arrived.find_each do |score|
+    records_from(args).find_each do |score|
       begin
         return if score.is_processed
         return unless score.title.present? && score.venue.present?

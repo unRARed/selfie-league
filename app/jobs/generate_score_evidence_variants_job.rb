@@ -2,7 +2,7 @@ class GenerateScoreEvidenceVariantsJob < ApplicationJob
   queue_as :default
 
   def perform(*args)
-    Score.arrived.find_each do |score|
+    records_from(args).find_each do |score|
       begin
         return if score.is_processed
         next unless score.evidence.attached?

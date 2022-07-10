@@ -44,7 +44,7 @@ RSpec.describe ElevateScoresJob, type: :job do
       expect(elevation_candidate.is_elevated).to eq(false)
       expect(elevation_candidate.is_elevated).to eq(false)
 
-      ElevateScoresJob.perform_now
+      ElevateScoresJob.perform_now records: Score.arrived
 
       expect(elevation_candidate.reload.is_elevated).to eq(true)
       expect(skip_candidate.reload.is_elevated).to eq(false)
@@ -56,9 +56,10 @@ RSpec.describe ElevateScoresJob, type: :job do
       File.delete ActiveStorage::Blob.service.
         send(:path_for, score.evidence.blob.key)
 
-      # missing blob throws ActiveStorage::FileNotFoundError
-      expect{ElevateScoresJob.perform_now}.
+      # ActiveStorage::FileNotFoundError is handled
+      expect{ElevateScoresJob.perform_now(records: Score.arrived)}.
         not_to raise_error
+      # score record was deleted
       expect{score.reload}.
         to raise_error(ActiveRecord::RecordNotFound)
     end

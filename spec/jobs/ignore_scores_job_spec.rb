@@ -33,7 +33,7 @@ RSpec.describe IgnoreScoresJob, type: :job do
       expect(prior_ignored_score.is_ignored).to eq(true)
       expect(similar_score.is_ignored).to eq(false)
 
-      IgnoreScoresJob.perform_now
+      IgnoreScoresJob.perform_now(records: Score.arrived)
 
       expect(similar_score.reload.is_ignored).to eq(true)
     end
@@ -58,7 +58,7 @@ RSpec.describe IgnoreScoresJob, type: :job do
       expect(prior_ignored_score.is_ignored).to eq(true)
       expect(false_positive.is_ignored).to eq(false)
 
-      IgnoreScoresJob.perform_now
+      IgnoreScoresJob.perform_now(records: Score.arrived)
 
       expect(false_positive.reload.is_ignored).to eq(true)
     end
