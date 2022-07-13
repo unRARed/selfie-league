@@ -5,7 +5,17 @@ class ScoresController < ApplicationController
 
   before_action :authenticate, only: [:create]
   before_action :set_score,
-    only: [:edit, :update, :show, :preview, :question, :claim, :destroy]
+    only: [
+      :edit,
+      :update,
+      :show,
+      :preview,
+      :question,
+      :claim,
+      :verify_claims,
+      :resolve_claim,
+      :destroy
+    ]
 
   after_action :verify_authorized, except: [:index, :submit]
 
@@ -23,6 +33,12 @@ class ScoresController < ApplicationController
   ########################
   # BEGIN Public actions #
   ########################
+
+  # Singular GET actions
+  def show; end
+  def edit; end
+  def claim; end
+
   def index
     @view_detail = ViewDetail.new(
       META.merge(
@@ -53,6 +69,16 @@ class ScoresController < ApplicationController
         content: Score.claimable.page(params[:page])
     )
     @scores = Score.claimable.page(params[:page])
+  end
+
+  # Admin: index of all currently pending claims
+  def claims
+    authorize Score
+    @view_detail = ViewDetail.new(
+      META.merge heading: "Pending Claims",
+        content: Score.pending_claims.page(params[:page])
+    )
+    @scores = Score.pending_claims.page(params[:page])
   end
 
   # More or less the public version of the admin->curated index
@@ -99,7 +125,30 @@ class ScoresController < ApplicationController
     end
   end
 
-  def edit
+  def resolve_claim
+    @score = Score.find(params[:id])
+    authorize @score
+    claim = @score.claims.find(params[:claim_id].to_i)
+    user = claim.user
+
+    # TODO: consider notifying failed claims via email notification
+    # other_claims = @score.claims - [claim]
+
+    @score.transaction do
+      @score.update! profile: claim.user.profile
+      @score.claims.each{|c| c.destroy! }
+    end
+
+    flash[:success] =
+      "Claim from #{user.profile.identifier} has been accepted."
+
+    respond_to do |format|
+      # format.turbo_stream
+      format.html {
+        redirect_to claim_scores_path(page: params[:page])
+      }
+      format.json  { render :json => @score }
+    end
   end
 
   def select
@@ -156,6 +205,9 @@ class ScoresController < ApplicationController
   ######################
   # END Public actions #
   ######################
+
+  # Singular Admin GET actions
+  def verify_claims; end # single score / one or many claims
 
   def arrived
     authorize Score

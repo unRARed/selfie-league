@@ -43,6 +43,18 @@ class ScorePolicy < ApplicationPolicy
     profile_complete?
   end
 
+  def claims?
+    admin?
+  end
+
+  def verify_claims?
+    admin?
+  end
+
+  def resolve_claim?
+    admin?
+  end
+
   def ignore?
     admin?
   end

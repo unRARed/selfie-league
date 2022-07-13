@@ -16,14 +16,18 @@ Rails.application.routes.draw do
   patch 'profile', to: "profiles#update"
   resources :scores, only: [:index, :edit, :show, :update, :destroy] do
     collection do
-      get :arrived
       get :submitted
       get :selected
-      get :curated
-      get :published
-      get :ignored
       get :claimable
       get :questionable
+
+      scope :admin do
+        get :arrived
+        get :curated
+        get :published
+        get :ignored
+        get :claims, as: 'claim'
+      end
     end
 
     member do
@@ -31,7 +35,12 @@ Rails.application.routes.draw do
       get :question
       get :claim
       patch :select
-      patch :ignore
+
+      scope :admin do
+        get :verify_claims
+        patch :resolve_claim
+        patch :ignore
+      end
     end
   end
   get "evidence", to: redirect("/scores/submitted")

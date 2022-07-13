@@ -59,6 +59,14 @@ class Score < ApplicationRecord
       order("scores.created_at DESC")
   }
 
+  scope :pending_claims, -> {
+    with_attached_evidence.
+      where(is_processed: true).
+      eager_load(:claims).
+      where("engagements.kind = ?", "claim").
+      order("engagements.created_at DESC")
+  }
+
   # STATE 1
   # These scores have arrived via the automation and contain
   # only the evidence and what can be determined upfront

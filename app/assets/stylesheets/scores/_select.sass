@@ -11,12 +11,14 @@
     min-height: 30px
     width: 100%
     @include flex-default
+    align-items: stretch
     .c-score__control-state
       background-color: darken($gray, 20%)
       font-size: 14px
       flex-grow: 1
       width: 60%
-      span
+      > span
+        padding: 7px 0
         display: block
         line-height: 30px
     .c-score__control-actions
@@ -29,13 +31,12 @@
       form,
       div
         flex-grow: 1
-      .c-button
+      .c-button,
+      .c-score__action-placeholder
+        padding: 7px 0
         margin-right: 0
-        padding-top: 0px
-        padding-bottom: 0px
         border-radius: 0
         line-height: 30px
-        padding: 0
         width: 100%
         border: 0
         *

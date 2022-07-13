@@ -2,6 +2,9 @@ module Engageable
   extend ActiveSupport::Concern
 
   included do
+    # maybe add "like" later?
+    KINDS = %i[claim vouch dispute flag].freeze
+
     has_many(:engagements,
       :as => :engageable,
       :dependent => :destroy
@@ -12,7 +15,7 @@ module Engageable
         end
       end
 
-    Engagement::KINDS.each do |kind|
+    KINDS.each do |kind|
       has_many(kind.to_s.pluralize.to_sym,
         -> { where(kind: kind.to_s) },
         :as => :engageable,

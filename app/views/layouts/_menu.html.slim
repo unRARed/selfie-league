@@ -50,6 +50,10 @@
             .c-menu__item
               = link_to "View Ignored",
                 ignored_scores_path
+          - if policy(Score).claims?
+            .c-menu__item
+              = link_to "View Pending Claims",
+                claim_scores_path
   .c-menu__group.c-menu__group--right
     - if user_signed_in?
       .c-menu__sub-menu
@@ -112,6 +116,10 @@
           .c-menu__item
             = link_to "Admin: View Ignored",
               ignored_scores_path
+        - if policy(Score).claims?
+          .c-menu__item
+            = link_to "Admin: View Pending Claims",
+              claim_scores_path
         .c-menu__item
           = link_to "Select Evidence", submitted_scores_path
         .c-menu__item

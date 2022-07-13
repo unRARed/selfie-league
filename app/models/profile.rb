@@ -14,6 +14,15 @@ class Profile < ApplicationRecord
   validates :username,
     uniqueness: true
 
+  def identifier
+    if username.present? && initials.present?
+      return "#{username} (#{initials})"
+    end
+    return username if username.present?
+    return initials if initials.present?
+    "Unknown"
+  end
+
 private
 
   def upcase_initials

@@ -20,6 +20,9 @@
       font-size: 36px
       font-weight: bold
       font-family: "LCD"
+    &.c-score__item--title
+      font-size: 18px
+
   .c-score__item--value
     font-family: $font-heading
   .c-score__item--evidence
@@ -28,7 +31,7 @@
     height: 170px
     width: 100%
     overflow: hidden
-    border-radius: 6px
+    // border-radius: 6px
     .c-label
       display: none
     img
@@ -51,6 +54,15 @@
     &:before
       @include dark-overlay
       background-image: $dark-pixel, linear-gradient(darken($black, 5%) 35%, transparent)
+  &.c-score--pending-claim
+    background-color: darken($gray, 20%)
+    // allow room for the claims to stack
+    min-height: unset
+    max-height: unset
+    .c-score__item
+      padding: 8px 0
+    .c-score__item--control
+      position: relative
 
 @media screen and (max-width: 768px)
   .c-score

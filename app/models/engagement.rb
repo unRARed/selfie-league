@@ -16,6 +16,7 @@
 #  index_engagements_on_user_id     (user_id)
 #
 class Engagement < ApplicationRecord
+  # include Engageable # TODO: vouch for claims
   belongs_to :engageable, polymorphic: true,
     :foreign_key => :engageable_id,
     :inverse_of => :engagements
