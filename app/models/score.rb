@@ -23,8 +23,12 @@ class Score < ApplicationRecord
   validates :value, uniqueness: {
       scope: [ :title_id, :venue_id, :initials ],
       message: 'has already been recorded for them on this Title'
-    },
-    if: -> { value.present? }
+    }, if: -> { value.present? }
+
+  validates :value, uniqueness: {
+      scope: [ :title_id, :venue_id, :long_name ],
+      message: 'has already been recorded for them on this Title'
+    }, if: -> { value.present? }
 
   validate :single_recognition_value
 
@@ -53,9 +57,7 @@ class Score < ApplicationRecord
     with_attached_evidence.
       where(is_processed: true).
       left_joins(:profile).
-      where("
-        profiles.initials IS NULL
-      ").
+      where("profiles.id IS NULL").
       order("scores.created_at DESC")
   }
 
@@ -87,8 +89,10 @@ class Score < ApplicationRecord
       where(is_processed: true).
       where(is_selected: true).
       where("value IS NULL or title_id IS NULL or venue_id IS NULL").
+      # is this right?
       left_joins(:profile).
       where("
+        scores.initials IS NULL OR
         scores.initials IS NULL OR
           profiles.initials IS NULL
       ").
@@ -110,6 +114,7 @@ class Score < ApplicationRecord
       where.not(value: nil).
       where("
         scores.initials IS NOT NULL OR
+          scores.long_name IS NOT NULL OR
           profiles.initials IS NOT NULL
       ").
       order("scores.created_at DESC")
@@ -128,6 +133,7 @@ class Score < ApplicationRecord
       where.not(value: nil).
       where("
         scores.initials IS NOT NULL OR
+          scores.long_name IS NOT NULL OR
           profiles.initials IS NOT NULL
       ").
       order("scores.value DESC")
