@@ -72,6 +72,12 @@ FactoryBot.define do
       venue
     end
 
+    # candidate to match future scores with and ignore
+    trait :ignorable do
+      is_ignorable { true }
+    end
+
+    # score closely matched to ignorable score
     trait :ignored do
       is_ignored { true }
     end

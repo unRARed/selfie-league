@@ -14,9 +14,9 @@ RSpec.describe IgnoreScoresJob, type: :job do
         ),
         filename: "not-junk.jpg"
       )
-      prior_ignored_score = create :arrived_score, :ignored,
+      prior_ignorable_score = create :arrived_score, :ignorable,
         title: title, venue: venue
-      prior_ignored_score.evidence.attach(
+      prior_ignorable_score.evidence.attach(
         io: File.open(Rails.root.
           join('spec', 'support', 'junk-1.jpg')
         ),
@@ -30,7 +30,6 @@ RSpec.describe IgnoreScoresJob, type: :job do
         ),
         filename: "junk-2.jpg"
       )
-      expect(prior_ignored_score.is_ignored).to eq(true)
       expect(similar_score.is_ignored).to eq(false)
 
       IgnoreScoresJob.perform_now(records: Score.arrived)
@@ -39,9 +38,9 @@ RSpec.describe IgnoreScoresJob, type: :job do
     end
 
     it "can incorrectly set arrived score ignored" do
-      prior_ignored_score = create :arrived_score, :ignored,
+      prior_ignorable_score = create :arrived_score, :ignorable,
         title: title, venue: venue
-      prior_ignored_score.evidence.attach(
+      prior_ignorable_score.evidence.attach(
         io: File.open(Rails.root.
           join('spec', 'support', 'not-published.jpg')
         ),
@@ -55,7 +54,6 @@ RSpec.describe IgnoreScoresJob, type: :job do
         ),
         filename: "published-1.jpg"
       )
-      expect(prior_ignored_score.is_ignored).to eq(true)
       expect(false_positive.is_ignored).to eq(false)
 
       IgnoreScoresJob.perform_now(records: Score.arrived)

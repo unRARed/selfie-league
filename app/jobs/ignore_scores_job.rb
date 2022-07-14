@@ -16,30 +16,30 @@ class IgnoreScoresJob < ApplicationJob
         Rails.logger.info "#{self.class}: Running."
         return if score.is_processed
         return unless score.title.present? && score.venue.present?
-        query = Score.ignored.
+        query = Score.ignorable.
           where(title: score.title, venue: score.venue)
         return unless query.any?
 
 
         Rails.logger.info "#{self.class}: " \
-          "Comparing against ignored scores."
+          "Comparing against indicated 'ignorable' scores."
         others_sampling = query.sample(3)
         score.evidence.blob.open do |subject|
-          others_sampling.each do |ignored_example|
-            ignored_example.evidence.blob.open do |file|
+          others_sampling.each do |ignorable_example|
+            ignorable_example.evidence.blob.open do |file|
               _, diff, _ = Open3.capture3(
                 "compare -metric RMSE #{subject.path} #{file.path} /dev/null"
               )
               diff = diff.to_i
               Rails.logger.info "#{score.evidence.filename} to " \
-                "#{ignored_example.evidence.filename}: #{diff}"
+                "#{ignorable_example.evidence.filename}: #{diff}"
 
               is_similar = diff < SIMILAR_MIN_THRESHOLD && diff > 0
 
               if is_similar
                 score.update! is_ignored: true
                 Rails.logger.info "#{self.class}: " \
-                  "Ignored similar evidence."
+                  "Ignored similar evidence to indicated ignorable score."
                 break
               end
             end

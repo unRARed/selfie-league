@@ -176,7 +176,7 @@ class ScoresController < ApplicationController
     unless @score.is_submitted?
       raise ArgumentError, 'Cannot ignore that score.'
     end
-    @score.update is_ignored: true
+    @score.update is_ignorable: true
 
     flash.now[:info] =
       "Score ignored. We'll try to ignore similar ones when submitted."
