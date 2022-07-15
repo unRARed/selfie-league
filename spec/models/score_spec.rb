@@ -5,7 +5,7 @@ RSpec.describe Score, type: :model do
   it_behaves_like "engageable"
 
   context :instance_methods do
-    context :via_convern do
+    context :via_concern do
       let(:score) { create :score }
       let(:user) { create :user }
       let(:other_user) { create :user }
@@ -139,8 +139,97 @@ RSpec.describe Score, type: :model do
   end
 
   context :scopes do
+    describe :arrived do
+      it "has unprocessed scores" do
+        score = create :score
+        expect(Score.arrived).not_to include score
+
+        score.update is_processed: false
+        expect(Score.arrived).to include score
+      end
+
+      it "is ordered for processing in the order of arrival" do
+        older_score = create :score,
+          created_at: 1.minute.ago,
+          is_processed: false
+        score = create :score, is_processed: false
+
+        expect(Score.arrived.first).to eq older_score
+        expect(Score.arrived.last).to eq score
+      end
+    end
+
+    describe :claimable do
+      it "has processed scores without a profile associated" do
+        score = create :score
+        expect(Score.claimable).to include score
+
+        score.update profile: create(:profile)
+        expect(Score.claimable).not_to include score
+      end
+    end
+
+    describe :pending_claims do
+      it "has processed scores one or more folks submitted claim for" do
+        score = create :score
+        expect(Score.pending_claims).not_to include score
+
+        score.engagements.create kind: 'claim', user: create(:user)
+        expect(Score.pending_claims).to include score
+      end
+    end
+
+    describe :submitted do
+      it "has processed scores not yet selected for further curation" do
+        score = create :score
+        expect(Score.submitted).to include score
+
+        score.update is_selected: true
+        expect(Score.submitted).not_to include score
+      end
+
+      it "is ordered with elevated scores first" do
+        old_score = create :score, created_at: 1.year.ago
+        elevated_score = create :score,
+          created_at: 2.years.ago,
+          is_elevated: true
+        score = create :score
+
+        # elevated score first even though it's much older
+        expect(Score.submitted[0]).to eq elevated_score
+        # then displays newest first
+        expect(Score.submitted[1]).to eq score
+        expect(Score.submitted[2]).to eq old_score
+      end
+    end
+
+    describe :selected do
+      it "has selected scores with incomplete metadata" do
+        score = create :score, :selected
+        expect(Score.selected).to include score
+
+        score.update title: create(:title)
+        expect(Score.selected).to include score
+        score.update venue: create(:venue)
+        expect(Score.selected).to include score
+        score.update value: 123
+        expect(Score.selected).to include score
+
+        # complete with title, venue, value and initials
+        score.update initials: "RAR"
+        expect(Score.selected).not_to include score
+
+        # also complete with long_name rather than initials
+        # TODO: consider having this be dependent on left
+        #       joining the title -> is_long_name: true
+        score.update initials: nil, long_name: "SOMETHING"
+        expect(Score.selected).not_to include score
+      end
+    end
+
+
     describe :published do
-      it "contains fully curated, approved scores" do
+      it "has fully curated, approved scores" do
         score = create :score
         expect(Score.published).not_to include score
         score.update is_selected: true
@@ -162,7 +251,7 @@ RSpec.describe Score, type: :model do
     end
 
     describe :curated do
-      it "contains pending, curated scores" do
+      it "has pending, curated scores" do
         score = create :score
         expect(Score.curated).not_to include score
         score.update is_selected: true
@@ -182,7 +271,7 @@ RSpec.describe Score, type: :model do
     end
 
     describe :assigned do
-      it "contains pending, curated, assigned scores" do
+      it "has pending, curated, assigned scores" do
         score = create :score
         expect(Score.assigned).not_to include score
         score.update is_selected: true

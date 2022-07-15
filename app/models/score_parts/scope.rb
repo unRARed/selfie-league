@@ -45,13 +45,9 @@ module ScoreParts
         with_attached_evidence.
           where(is_processed: true).
           where(is_selected: true).
-          where("value IS NULL or title_id IS NULL or venue_id IS NULL").
-          # is this right?
-          left_joins(:profile).
           where("
-            scores.initials IS NULL OR
-            scores.initials IS NULL OR
-              profiles.initials IS NULL
+            (value IS NULL OR title_id IS NULL OR venue_id IS NULL) OR
+            (initials IS NULL AND long_name IS NULL)
           ").
           order("scores.created_at DESC")
       }
