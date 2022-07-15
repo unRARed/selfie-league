@@ -3,6 +3,7 @@ class Admin::ScoresController < AdminController
     only: [
       :verify_claims,
       :resolve_claim,
+      :destroy,
     ]
 
   def resolve_claim
@@ -46,6 +47,20 @@ class Admin::ScoresController < AdminController
       format.turbo_stream
       format.html {
         redirect_to submitted_scores_path(page: params[:page])
+      }
+      format.json  { render :json => @score }
+    end
+  end
+
+  def destroy
+    @score.destroy!
+
+    flash.now[:success] = "That score has been removed."
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html {
+        redirect_back fallback_location: curated_admin_scores_path
       }
       format.json  { render :json => @score }
     end

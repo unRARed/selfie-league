@@ -14,7 +14,7 @@ Rails.application.routes.draw do
 
   get 'profile', to: "profiles#edit"
   patch 'profile', to: "profiles#update"
-  resources :scores, only: [:index, :edit, :show, :update, :destroy] do
+  resources :scores, only: [:index, :edit, :show, :update] do
     collection do
       get :submitted
       get :selected
@@ -32,7 +32,7 @@ Rails.application.routes.draw do
   end
 
   namespace :admin do
-    resources :scores, only: [] do
+    resources :scores, only: [:destroy] do
       collection do
         get :arrived
         get :curated

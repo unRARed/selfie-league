@@ -2,8 +2,9 @@ class ScoresController < ApplicationController
   # So Velmas can post JSON from anywhere
   protect_from_forgery :with => :null_session,
     only: [:create]
-
+  # use http basic auth to extract the API key
   before_action :authenticate, only: [:create]
+
   before_action :set_score,
     only: [
       :edit,
@@ -142,18 +143,6 @@ class ScoresController < ApplicationController
   ######################
   # END Public actions #
   ######################
-
-  def destroy
-    @score.destroy!
-
-    flash.now[:success] = "That score has been removed."
-
-    respond_to do |format|
-      format.turbo_stream
-      format.html { redirect_back fallback_location: curated_scores_path }
-      format.json  { render :json => @score }
-    end
-  end
 
 private
 
