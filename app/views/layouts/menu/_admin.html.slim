@@ -1,0 +1,20 @@
+- if policy(Score).arrived?
+  .c-menu__item
+    = link_to "View Arrived",
+      arrived_admin_scores_path
+- if policy(Score).curated?
+  .c-menu__item
+    = link_to "Publish Curated",
+      curated_admin_scores_path
+- if policy(Score).published?
+  .c-menu__item
+    = link_to "Published",
+      published_admin_scores_path
+- if policy(Score).ignored?
+  .c-menu__item
+    = link_to "View Ignored",
+      ignored_admin_scores_path
+- if policy(Score).claims?
+  .c-menu__item
+    = link_to "View Pending Claims",
+      claim_admin_scores_path

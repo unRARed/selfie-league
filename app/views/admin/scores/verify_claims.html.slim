@@ -23,7 +23,7 @@
       )
         script type="modal-content"
           = h(image_tag cdn_image_url(@score.evidence))
-        = render partial: "evidence_fit",
+        = render partial: "scores/evidence_fit",
           locals: { score: @score, fit: 300 }
     - @score.claims.each do |claim|
       .c-score__item.c-score__item--control
@@ -39,7 +39,7 @@
             #   = inline_svg_tag("user-check.svg", width: 20)
             #   span< = @score.vouches.count
             #   span< Vouches
-          = form_for(@score, url: resolve_claim_score_path,
+          = form_for(@score, url: resolve_claim_admin_score_path,
             data: { turbo_frame: '_top' } \
           ) do |form|
             = hidden_field_tag :page, params[:page]

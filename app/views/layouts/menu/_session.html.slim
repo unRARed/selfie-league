@@ -1,0 +1,17 @@
+- if user_signed_in?
+  - if current_user.profile.present?
+    .c-menu__item
+      = link_to "Profile", profile_path
+  .c-menu__item
+    = link_to "Claim Scores", claimable_scores_path
+  .c-menu__item
+    = link_to "Snap a Selfie", new_selfie_path
+  - if current_user.selfies.any?
+    .c-menu__item
+      = link_to "My Selfies", my_selfies_path
+  .c-menu__item
+    = button_to "Log out", destroy_user_session_path,
+      :method => :delete, data: { "turbo-method": :delete }
+- else
+  .c-menu__item
+    = link_to "Log in", new_session_path(:user)

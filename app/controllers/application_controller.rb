@@ -14,7 +14,18 @@ class ApplicationController < ActionController::Base
 
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
-  private
+  META = {
+    title: "Selfie League",
+    description: "All the best scores set on Selfie League-enhanced
+      games. Backed by photo evidence carefully curated by the Selfie
+      League community."
+  }
+
+  def is_display?
+    params.has_key?(:display)
+  end
+
+private
 
   def user_not_authorized
     if current_user.present? && !current_user.profile.present?
@@ -38,12 +49,6 @@ class ApplicationController < ActionController::Base
     render turbo_stream: turbo_stream.
       update(:flash, partial: "layouts/flash")
   end
-
-  def is_display?
-    params.has_key?(:display)
-  end
-
-private
 
   def render_error_page(status:, text:, template: 'errors/routing')
     respond_to do |format|

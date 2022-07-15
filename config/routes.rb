@@ -21,13 +21,6 @@ Rails.application.routes.draw do
       get :claimable
       get :questionable
 
-      scope :admin do
-        get :arrived
-        get :curated
-        get :published
-        get :ignored
-        get :claims, as: 'claim'
-      end
     end
 
     member do
@@ -35,14 +28,27 @@ Rails.application.routes.draw do
       get :question
       get :claim
       patch :select
+    end
+  end
 
-      scope :admin do
+  namespace :admin do
+    resources :scores, only: [] do
+      collection do
+        get :arrived
+        get :curated
+        get :published
+        get :ignored
+        get :claims, as: 'claim'
+      end
+
+      member do
         get :verify_claims
         patch :resolve_claim
         patch :ignore
       end
     end
   end
+
   get "evidence", to: redirect("/scores/submitted")
   post "current-high-scores", to: "scores#submit"
 

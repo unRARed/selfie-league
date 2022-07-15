@@ -2,7 +2,7 @@
   class: "animate__animated animate__fadeOut",
   data: { animate_out: "animate__fadeIn" }
   .c-score.c-score--show
-    - if @score.initials
+    - if @score.recognition
       .c-score__item.c-score__item--initials
         = @score.recognition
     - if @score.value

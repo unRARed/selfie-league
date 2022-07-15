@@ -1,10 +1,10 @@
 class Score < ApplicationRecord
-  has_one_base64_attached :evidence
   include ScoreParts::Association
   include ScoreParts::Validation
   include ScoreParts::Scope
   include ActiveStorable
   include Engageable
+  include Stampable
 
   before_validation :init_from_velma
 
@@ -28,7 +28,7 @@ class Score < ApplicationRecord
   end
 
   def recognition
-   if field = self[recognition_field]
+   if field = self.send(recognition_field)
      return field
    end
    # return profile.username if profile.present? && is_title_long?
