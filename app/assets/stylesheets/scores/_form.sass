@@ -8,6 +8,20 @@
       padding: 0 12px
       text-align: left
       font-family: $font-heading
+      font-size: 14px 
+      &.c-score__item--publish
+        padding: 12px
+        .c-toggle
+          font-size: 18px
+      &.c-score__item--title,
+      &.c-score__item--venue
+        font-size: inherit
+    .c-score__item--control
+      position: static
+      .c-button
+        margin-right: 8px
+        &.c-button--green
+          font-size: 22px
     &:before
       content: "Inspecting..."
       position: absolute
@@ -17,10 +31,3 @@
       width: 100%
       padding: 4px
       background: $green
-    .c-score__item--control
-      position: static
-      .c-button
-        margin-right: 8px
-        &.c-button--green
-          font-size: 18px
-          padding: 4px 0
