@@ -8,7 +8,7 @@
           locals: { score: @score, fit: 300 }
     .c-score__item.c-score__item--control
       .c-score__control-actions
-        - if policy(@score).ignore?
+        - if policy([:admin, @score]).ignore?
           = form_with(\
             model: @score, url: ignore_admin_score_path(@score),
             data: { turbo_confirm: "Only ignore scores that are VERY \

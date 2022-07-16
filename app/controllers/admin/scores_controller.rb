@@ -4,11 +4,10 @@ class Admin::ScoresController < AdminController
       :verify_claims,
       :resolve_claim,
       :destroy,
+      :ignore,
     ]
 
   def resolve_claim
-    @score = Score.find(params[:id])
-    authorize @score
     claim = @score.claims.find(params[:claim_id].to_i)
     user = claim.user
 
@@ -33,8 +32,6 @@ class Admin::ScoresController < AdminController
   end
 
   def ignore
-    @score = Score.find(params[:id])
-    authorize @score
     unless @score.is_submitted?
       raise ArgumentError, 'Cannot ignore that score.'
     end
@@ -70,7 +67,7 @@ class Admin::ScoresController < AdminController
   def verify_claims; end # single score / one or many claims
 
   def arrived
-    authorize Score
+    authorize [:admin, Score]
     @view_detail = ViewDetail.new(
       META.merge heading: "Admin: Arrived Scores",
         content: Score.arrived.page(params[:page])
@@ -79,7 +76,7 @@ class Admin::ScoresController < AdminController
   end
 
   def ignored
-    authorize Score
+    authorize [:admin, Score]
     @view_detail = ViewDetail.new(
       META.merge heading: "Admin: Ignored Scores",
         content: Score.ignored.page(params[:page])
@@ -89,7 +86,7 @@ class Admin::ScoresController < AdminController
   end
 
   def curated
-    authorize Score
+    authorize [:admin, Score]
     @view_detail = ViewDetail.new(
       META.merge heading: "Admin: Curated Scores",
         content: Score.curated.page(params[:page])
@@ -99,7 +96,7 @@ class Admin::ScoresController < AdminController
   end
 
   def published
-    authorize Score
+    authorize [:admin, Score]
     @view_detail = ViewDetail.new(
       META.merge heading: "Admin: Published Scores",
         content: Score.published.page(params[:page])
@@ -110,7 +107,7 @@ class Admin::ScoresController < AdminController
 
   # Admin: index of all currently pending claims
   def claims
-    authorize Score
+    authorize [:admin, Score]
     @view_detail = ViewDetail.new(
       META.merge heading: "Pending Claims",
         content: Score.pending_claims.page(params[:page])
@@ -124,6 +121,6 @@ private
     raise ActiveRecord::RecordNotFound unless (
       @score = Score.find(params[:id])
     )
-    authorize @score
+    authorize [:admin, @score]
   end
 end

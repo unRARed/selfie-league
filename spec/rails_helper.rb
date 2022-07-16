@@ -8,8 +8,9 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 
 require 'devise'
 require 'rspec/rails'
-require 'webdrivers'
 require 'pundit/rspec'
+require 'pundit/matchers'
+require 'webdrivers'
 require 'active_storage_validations/matchers'
 # require 'helpers'
 # require 'webmock/rspec'

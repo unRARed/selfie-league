@@ -1,6 +1,6 @@
 class SelfiePolicy < ApplicationPolicy
   def new?
-    create?
+    profile_complete?
   end
 
   def create?

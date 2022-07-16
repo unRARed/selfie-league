@@ -111,6 +111,7 @@ group :test do
   gem 'webdrivers', '~> 5.0', require: false
   gem 'rack_session_access'
   gem 'shoulda-matchers', '~> 5.0'
+  gem 'pundit-matchers'
 end
 
 group :development do

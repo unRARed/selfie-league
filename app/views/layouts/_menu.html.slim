@@ -18,7 +18,7 @@
         span.c-menu__item.c-menu__item--parent Curate
         .c-menu__group
           = render partial: "layouts/menu/curation"
-    - if policy(Score).curated?
+    - if policy([:admin, Score]).curated?
       .c-menu__sub-menu
         span.c-menu__item.c-menu__item--parent Admin
         .c-menu__group

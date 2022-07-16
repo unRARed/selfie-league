@@ -1,27 +1,51 @@
 require 'rails_helper'
 
 RSpec.describe ScorePolicy, type: :policy do
-  let(:user) { User.new }
+  subject { described_class.new(user, score) }
 
-  subject { described_class }
-
-  permissions ".scope" do
-    pending "add some examples to (or delete) #{__FILE__}"
+  let(:score) { create :score }
+  let(:common_actions) do
+    [
+      :preview,
+      :question,
+      :claim,
+      :select,
+      :edit,
+      :update,
+      :submitted,
+      :claimable,
+      :questionable,
+      :selected,
+    ]
   end
 
-  permissions :show? do
-    pending "add some examples to (or delete) #{__FILE__}"
+  context "visitor" do
+    let(:user) { nil }
+
+    it { is_expected.to(permit_action(:show)) }
   end
 
-  permissions :create? do
-    pending "add some examples to (or delete) #{__FILE__}"
+  context "user" do
+    let(:user) { create :user, profile: nil }
+
+    it { is_expected.to(forbid_actions(common_actions)) }
   end
 
-  permissions :update? do
-    pending "add some examples to (or delete) #{__FILE__}"
+  context "user with profile" do
+    let(:user) { create :user }
+
+    it { is_expected.to(permit_actions(common_actions)) }
   end
 
-  permissions :destroy? do
-    pending "add some examples to (or delete) #{__FILE__}"
+  context "admin user missing profile" do
+    let(:user) { create :user, :admin, profile: nil }
+
+    it { is_expected.to(forbid_actions(common_actions)) }
+  end
+
+  context "admin user" do
+    let(:user) { create :user, :admin }
+
+    it { is_expected.to(permit_actions(common_actions)) }
   end
 end
