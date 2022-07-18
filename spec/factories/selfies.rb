@@ -13,5 +13,15 @@ FactoryBot.define do
         )
       end
     end
+
+    # NOTE: For use with testing incoming data from velma
+    trait :with_base64_photo do
+      photo {
+        "data:image/jpeg;base64,#{Base64.strict_encode64(
+          File.open(Rails.root.join(
+            'spec', 'support', 'evidence-example-1.jpg')
+          ).read)}"
+      }
+    end
   end
 end

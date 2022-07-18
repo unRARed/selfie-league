@@ -14,7 +14,7 @@ class SelfiesController < ApplicationController
     authorize @selfie
     @selfie.user = current_user
     @selfie.save!
-    @selfie.photo.attach data: params.dig(:selfie, :photo)
+    @selfie.photo.attach data: selfie_photo_params[:photo]
 
     respond_to do |format|
       # format.turbo_stream
@@ -31,6 +31,6 @@ class SelfiesController < ApplicationController
 private
 
   def selfie_photo_params
-    params.require(:selfie).permit(photo: :data)
+    params.require(:selfie).permit(:photo)
   end
 end
