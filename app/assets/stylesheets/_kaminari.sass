@@ -12,12 +12,24 @@
   .first,
   .last
     padding: 0 4px
-    display: none
   .next,
   .prev
     padding: 0 4px
     display: none
   .page
+    min-width: 36px
+    height: 36px
+    display: inline-block
+    line-height: 36px
+    border: 1px solid $pink
+    border-radius: 4px
     padding: 0 4px
+    position: relative
+    vertical-align: middle
+    + .page
+      margin-left: 8px
+    a
+      @include absolute-center
     &.current
-      text-shadow: 3px 3px 6px #000
+      color: black
+      background-color: lighten($pink, 10%)
