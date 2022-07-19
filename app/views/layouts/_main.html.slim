@@ -1,12 +1,13 @@
-main.c-layout-main
-  - if is_wide
-    /* = render partial: "layouts/flash" */
-    = turbo_frame_tag :toast_flash
-      = render partial: "layouts/toast_flash"
-    = yield
-  - else
-    .o-container.o-container--xlarge
+main.c-layout-main class="#{content_for :main_modifier}"
+  .c-layout-main__content
+    - if is_wide
       /* = render partial: "layouts/flash" */
       = turbo_frame_tag :toast_flash
         = render partial: "layouts/toast_flash"
       = yield
+    - else
+      .o-container.o-container--xlarge
+        /* = render partial: "layouts/flash" */
+        = turbo_frame_tag :toast_flash
+          = render partial: "layouts/toast_flash"
+        = yield

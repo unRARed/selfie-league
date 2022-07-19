@@ -80,6 +80,10 @@
     display: none
 
 @media screen and (max-width: 48em)
+  // footer hidden on mobile, pad main to
+  // make room for the mobile menu
+  .c-layout-main
+    padding-bottom: 60px
   .c-menu
     background-color: #444
     &.c-menu--desktop
@@ -114,6 +118,7 @@
       bottom: 0
       left: 0
       z-index: 1
+      margin-top: -24px
       > .c-menu__group
         font-size: 10px
         padding-top: 12px

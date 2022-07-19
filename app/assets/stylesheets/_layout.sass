@@ -30,3 +30,20 @@ body
     display: none
   .c-layout-main
     margin-bottom: 76px
+
+@media only screen and (orientation:landscape) and (max-width: 48em)
+  .c-layout-main
+    &.c-layout-main--only-portrait
+      text-align: center
+      font-size: 24px
+      margin-top: 24px
+      &:before
+        content: 'Please rotate your device!'
+        position: relative
+      .c-layout-main__content
+        display: none
+
+@media only screen and (orientation:portrait)
+  .c-layout-main
+    &.c-layout-main--only-portrait
+      display: block

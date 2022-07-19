@@ -3,4 +3,5 @@ class Selfie < ApplicationRecord
   include ActiveStorable
 
   belongs_to :user
+  has_one :score
 end

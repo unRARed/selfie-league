@@ -1,22 +1,22 @@
 .c-camera
   position: relative
   margin: 24px auto auto
-  max-width: 600px
+  max-width: 800px
   .c-camera__canvas,
   .c-camera__video
     width: 100%
-    max-width: 600px
+    max-width: 800px
     position: relative
     display: block
     margin: 0 auto
 
   .c-camera__ctrl
-    background-color: #333
+    // background-color: #333
     width: 100%
     padding: 12px 0
     text-align: center
     .c-camera__ctrl__button
-      border: 1px solid transparent
+      border: 4px solid transparent
       opacity: 0.7
       font-size: 12px
       position: relative
@@ -41,13 +41,13 @@
         width: 48px
         height: 48px
         line-height: 48px
-        border: 1px solid white
+        border: 4px solid white
         border-radius: 50%
         margin-top: -4px
         margin-left: -4px
       &.c-camera__ctrl__button--secondary
         background-color: transparent !important
-        border: 1px solid white
+        border: 4px solid white
         color: white !important
         &:hover
           border-color: darken($pink, 30%) !important
@@ -63,13 +63,14 @@
 
 @media screen and (max-width: 48em)
   .c-camera
+    min-height: 100%
     .c-camera__ctrl
       position: fixed
       bottom: 75px
       left: 0
     .c-camera__video
-      width: 100vw
-      height: 100vh
+      // width: 100%
+      height: 90vh
       object-fit: cover
       position: fixed
       left: 0

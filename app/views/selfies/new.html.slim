@@ -1,44 +1,12 @@
-/* css: */
-/*   canvas { */
-/*     /1* display: none; *1/ */
-/*     display: block; */
-/*   } */
-/*   img { */
-/*     display: block; */
-/*   } */
-/*   .c-selfie-capture { */
-/*     position: relative; */
-/*     margin: 24px auto auto; */
-/*     max-width: 600px; */
-/*   } */
-/*   .c-selfie-capture video, */
-/*   .c-selfie-capture img, */
-/*   .c-selfie-capture canvas { */
-/*     width: 100%; */
-/*     max-width: 600px; */
-/*     position: relative; */
-/*   } */
-/*   .c-selfie-capture video, */
-/*   .c-selfie-capture img { */
-/*     display: block; */
-/*   } */
-/*   .c-selfie-capture .c-selfie__video { */
-/*     width: 100vw; */
-/*     height: 100vh; */
-/*     object-fit: cover; */
-/*     position: fixed; */
-/*     left: 0; */
-/*     right: 0; */
-/*     top: 0; */
-/*     bottom: 0; */
-/*     z-index: -1; */
-/*   } */
-
+- content_for :main_modifier do
+  | c-layout-main--only-portrait
 h2 Snap a Selfie
 .c-camera
   canvas.u-hidden.c-camera__canvas
   /* img.c-camera__preview */
-  <video autoplay playsinline class="hidden c-camera__video"></video>
+  <video autoplay playsinline class="u-hidden c-camera__video">
+    Loading
+  </video>
   .c-camera__ctrl
     button#snapPhoto(
       class="c-camera__ctrl__button c-camera__ctrl__button--snap u-hidden"
@@ -50,7 +18,7 @@ h2 Snap a Selfie
         = inline_svg_tag("zoom-in.svg")
       .c-camera__icon.c-camera__icon--zoom-out
         = inline_svg_tag("zoom-out.svg")
-    button#submitSelfie class="c-camera__ctrl__button u-hidden" Send it
+    button#submitSelfie class="c-camera__ctrl__button u-hidden" Submit
     button#retakePhoto(
       class="c-camera__ctrl__button c-camera__ctrl__button--secondary \
       u-hidden"
