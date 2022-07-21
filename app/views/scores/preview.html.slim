@@ -1,29 +1,30 @@
 = turbo_frame_tag dom_id(@score, :for_curation),
   class: "animate__animated animate__fadeOut",
   data: { animate_out: "animate__fadeIn" }
-  .c-score.c-score--select
-    - if @score.evidence.attached?
-      .c-score__item.c-score__item--background
-        = render partial: "scores/evidence_fit",
-          locals: { score: @score, fit: 300 }
-    .c-score__item.c-score__item--control
-      .c-score__control-actions
-        - if policy([:admin, @score]).ignore?
-          = form_with(\
-            model: @score, url: ignore_admin_score_path(@score),
-            data: { turbo_confirm: "Only ignore scores that are VERY \
-              CLEARLY different from valid ones. Proceed?"\
-            },
-          ) do |form|
-            = hidden_field_tag :page, params[:page]
-            = form.button nil, class: "c-button c-button--red"
-              = inline_svg_tag("x.svg", width: 20)
-              span< Ignore
-        - if policy(@score).select?
-          = form_with(\
-            model: @score, url: select_score_path(@score)\
-          ) do |form|
-            = hidden_field_tag :page, params[:page]
-            = form.button nil, class: "c-button c-button--green"
-              span> Select for Inspection
-              = inline_svg_tag("check.svg", width: 20)
+  - cache(@score) do
+    .c-score.c-score--select
+      - if @score.evidence.attached?
+        .c-score__item.c-score__item--background
+          = render partial: "scores/evidence_fit",
+            locals: { score: @score, fit: 300 }
+      .c-score__item.c-score__item--control
+        .c-score__control-actions
+          - if policy([:admin, @score]).ignore?
+            = form_with(\
+              model: @score, url: ignore_admin_score_path(@score),
+              data: { turbo_confirm: "Only ignore scores that are VERY \
+                CLEARLY different from valid ones. Proceed?"\
+              },
+            ) do |form|
+              = hidden_field_tag :page, params[:page]
+              = form.button nil, class: "c-button c-button--red"
+                = inline_svg_tag("x.svg", width: 20)
+                span< Ignore
+          - if policy(@score).select?
+            = form_with(\
+              model: @score, url: select_score_path(@score)\
+            ) do |form|
+              = hidden_field_tag :page, params[:page]
+              = form.button nil, class: "c-button c-button--green"
+                span> Select for Inspection
+                = inline_svg_tag("check.svg", width: 20)
