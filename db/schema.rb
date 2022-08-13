@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_07_13_235449) do
+ActiveRecord::Schema[7.0].define(version: 2022_08_13_174949) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -81,6 +81,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_07_13_235449) do
     t.boolean "is_ignored", default: false, null: false
     t.string "long_name"
     t.boolean "is_ignorable", default: false, null: false
+    t.boolean "is_claim_attempted", default: false, null: false
     t.index ["profile_id"], name: "index_scores_on_profile_id"
     t.index ["title_id"], name: "index_scores_on_title_id"
     t.index ["velma_id"], name: "index_scores_on_velma_id"

@@ -9,18 +9,19 @@ class Admin::ScoresController < AdminController
 
   def resolve_claim
     claim = @score.claims.find(params[:claim_id].to_i)
-    user = claim.user
+    claimee = claim.user
 
     # TODO: consider notifying failed claims via email notification
-    # other_claims = @score.claims - [claim]
-
-    @score.transaction do
-      @score.update! profile: claim.user.profile
-      @score.claims.each{|c| c.destroy! }
+    if params[:deny]
+      result = "denied"
+    else
+      result = "accepted"
+      @score.update! profile: claimee.profile
     end
+    @score.claims.destroy_all
 
     flash[:success] =
-      "Claim from #{user.profile.identifier} has been accepted."
+      "Claim from #{claimee.profile.identifier} has been #{result}."
 
     respond_to do |format|
       # format.turbo_stream

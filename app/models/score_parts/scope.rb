@@ -13,7 +13,17 @@ module ScoreParts
       scope :claimable, -> {
         with_attached_evidence.
           where(is_processed: true).
+          where(is_processed: true).
           left_joins(:profile).
+          # BEGIN Existing claim for this score?
+          joins("
+            LEFT OUTER JOIN engagements as claims ON
+              claims.engageable_type = 'Score' AND
+              claims.engageable_id = scores.id AND
+              claims.kind = 'claim'
+          ").
+          where("claims.id IS NULL").
+          # END Existing claim for this score?
           where("profiles.id IS NULL").
           order("scores.created_at DESC")
       }
