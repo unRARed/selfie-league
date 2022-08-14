@@ -22,6 +22,23 @@
       font-family: "LCD"
     &.c-score__item--title
       font-size: 18px
+    &.c-score__item--control
+      font-size: 18px
+      background-color: darken($gray, 20%)
+      z-index: 2
+      position: absolute
+      left: 0
+      bottom: 0
+      // .c-button
+      //   position: absolute
+      //   top: 0
+      //   bottom: 0
+      //   left: 0
+      //   right: 0
+      .c-score__control-actions
+        *
+          display: inline-block
+          vertical-align: middle
 
   .c-score__item--value
     font-family: $font-heading
@@ -31,6 +48,7 @@
     height: 170px
     width: 100%
     overflow: hidden
+    padding: unset !important
     // border-radius: 6px
     .c-label
       display: none
@@ -54,15 +72,6 @@
     &:before
       @include dark-overlay
       background-image: $dark-pixel, linear-gradient(darken($black, 5%) 35%, transparent)
-  &.c-score--pending-claim
-    background-color: darken($gray, 20%)
-    // allow room for the claims to stack
-    min-height: unset
-    max-height: unset
-    .c-score__item
-      padding: 8px 0
-    .c-score__item--control
-      position: relative
 
 @media screen and (max-width: 768px)
   .c-score

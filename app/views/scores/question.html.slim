@@ -2,19 +2,25 @@
   class: "animate__animated animate__fadeOut",
   data: { animate_out: "animate__fadeIn" }
   - cache(@score) do
-    .c-score.c-score--select
+    .c-score.c-score--curation
       - if @score.evidence.attached?
         .c-score__item.c-score__item--background
           = render partial: "scores/evidence_fit",
             locals: { score: @score, fit: 300 }
+      .c-score__item.c-score__item--meta
+        - if @score.recognition
+          .c-score__item.c-score__item--initials
+            = @score.recognition
+        - if @score.value
+          .c-score__item.c-score__item--value
+            = @score.formatted_value
+        .c-score__item.c-score__item--title
+          = @score.title&.name
+        .c-score__item.c-score__item--venue
+          = @score.venue&.name
       .c-score__item.c-score__item--control
         .c-score__item.c-score__control-state
-          - if @score.vouch_for(current_user)
-            span.u-bg-color-green You vouched for
-          - elsif @score.dispute_for(current_user)
-            span.u-bg-color-red You disputed
-          - else
-            span Good to publish?
+          span Appears legit?
         .c-score__control-actions
           - if @score.vouch_for(current_user).present?
             = form_for(@score.vouch_for(current_user),

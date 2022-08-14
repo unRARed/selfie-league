@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :profile do
     initials { Faker::Name.initials }
-    username { Faker::Internet.username }
+    username { Faker::Internet.username[0..9] }
 
     trait :with_name do
       first_name { Faker::Name.first_name }

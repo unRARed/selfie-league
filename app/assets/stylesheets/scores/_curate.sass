@@ -1,0 +1,23 @@
+.c-score
+  &.c-score--curation
+    .c-score__item--background
+      z-index: 1
+    // .c-score__item
+    //   padding: 8px 0
+    .c-score__item--meta
+      z-index: 2
+      position: absolute
+      left: 0
+      top: 0
+      width: 100%
+      height: 100%
+    .c-score__item--background:before,
+    .c-score__item--meta
+      display: none
+    &:hover
+      .c-score__item--background:before,
+      .c-score__item--meta
+        display: block
+      .c-score__item--background
+        &:before
+          @include darkest-overlay

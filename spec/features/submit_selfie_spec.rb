@@ -33,6 +33,7 @@ RSpec.feature "Submit Selfie", :type => :feature do
       click_button "Submit Score"
     end
     expect(page).to have_content "Submitted for Publication"
+    expect(Score.last.recognition).not_to be_empty
     expect(Score.arrived).not_to include selfie.score
     expect(Score.selected).not_to include selfie.score
     expect(Score.curated).to include selfie.score

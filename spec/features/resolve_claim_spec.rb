@@ -14,7 +14,7 @@ RSpec.feature "Resolve score claim", :type => :feature do
 
     # see all pending claims
     visit claim_admin_scores_path
-    find(".c-score--pending-claim")
+    find(".c-score--curation")
     click_button "Yay"
     expect(page).to have_content(
       "Claim from #{claimee.profile.identifier} has been accepted."
@@ -34,7 +34,7 @@ RSpec.feature "Resolve score claim", :type => :feature do
 
     # see all pending claims
     visit claim_admin_scores_path
-    find(".c-score--pending-claim")
+    find(".c-score--curation")
     click_button "Nay"
     expect(page).to have_content(
       "Claim from #{claimee.profile.identifier} has been denied."

@@ -6,12 +6,14 @@ class Profile < ApplicationRecord
   belongs_to :user, optional: true
   has_many :scores
 
-  validates :initials,
-    :username,
+  validates :initials, :username,
     presence: true
 
   validates :initials,
     length: { maximum: 3 }
+
+  validates :username,
+    length: { maximum: 10 }
 
   validates :username,
     uniqueness: true

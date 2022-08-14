@@ -8,8 +8,7 @@ RSpec.feature "Curate score", :type => :feature do
 
     # select the score
     visit submitted_scores_path
-    click_button "Select for Inspection"
-
+    click_button "Select"
 
     # can inspect/update it
     pending

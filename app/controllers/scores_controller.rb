@@ -118,6 +118,13 @@ class ScoresController < ApplicationController
     @score.profile = @selfie.user.profile
     @score.selfie = @selfie
     @score.evidence.attach @selfie.photo.blob
+    if @score.is_title_long?
+      @score.long_name = @selfie.user.profile.username.present? ?
+        @selfie.user.profile.username :
+        @selfie.user.profile.initials
+    else
+      @score.initials = @selfie.user.profile.initials
+    end
     @score.transaction do
       @score.save!
       @selfie.update! is_submitted: true

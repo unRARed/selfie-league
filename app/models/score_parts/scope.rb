@@ -76,6 +76,7 @@ module ScoreParts
       # need to have an admin (or pragmatically via "vouches")
       # approve the scores for publishing.
       scope :curated, -> {
+        select("scores.*, COALESCE(vouches.count, 0) as vouch_count").
         with_attached_evidence.
           where(is_approved: false).
           # selfie-based scores don't need to be "processed"
@@ -84,6 +85,15 @@ module ScoreParts
           # where(is_processed: true).
           # where(is_selected: true).
           left_joins(:profile).
+          joins("
+            LEFT OUTER JOIN (
+              SELECT COUNT(*) as count, engageable_id FROM engagements
+              WHERE engagements.kind = 'vouch' AND
+                engagements.engageable_type = 'Score'
+              GROUP BY engageable_id
+            ) as vouches ON
+              vouches.engageable_id = scores.id
+          ").
           joins(:title).
           joins(:venue).
           where.not(value: nil).
@@ -92,6 +102,7 @@ module ScoreParts
               scores.long_name IS NOT NULL OR
               profiles.initials IS NOT NULL
           ").
+          order("vouch_count DESC").
           order(Arel.sql("scores.selfie_id IS NOT NULL DESC")).
           order("scores.created_at DESC")
       }

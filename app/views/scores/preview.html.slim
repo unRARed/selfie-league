@@ -9,6 +9,14 @@
             locals: { score: @score, fit: 300 }
       .c-score__item.c-score__item--control
         .c-score__control-actions
+          - if policy(@score).select?
+            = form_with(\
+              model: @score, url: select_score_path(@score)\
+            ) do |form|
+              = hidden_field_tag :page, params[:page]
+              = form.button nil, class: "c-button c-button--green"
+                span> Select
+                = inline_svg_tag("check.svg", width: 20)
           - if policy([:admin, @score]).ignore?
             = form_with(\
               model: @score, url: ignore_admin_score_path(@score),
@@ -20,11 +28,3 @@
               = form.button nil, class: "c-button c-button--red"
                 = inline_svg_tag("x.svg", width: 20)
                 span< Ignore
-          - if policy(@score).select?
-            = form_with(\
-              model: @score, url: select_score_path(@score)\
-            ) do |form|
-              = hidden_field_tag :page, params[:page]
-              = form.button nil, class: "c-button c-button--green"
-                span> Select for Inspection
-                = inline_svg_tag("check.svg", width: 20)
