@@ -41,6 +41,10 @@ class ScorePolicy < ApplicationPolicy
     profile_complete?
   end
 
+  def create_from_selfie?
+    profile_complete?
+  end
+
   def selected?
     profile_complete?
   end

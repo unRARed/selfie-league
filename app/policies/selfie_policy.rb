@@ -1,4 +1,18 @@
 class SelfiePolicy < ApplicationPolicy
+  def show?
+    profile_complete? && record.user == user
+  end
+
+  def edit?
+    profile_complete? &&
+      record.user == user &&
+      !record.is_submitted
+  end
+
+  def destroy?
+    profile_complete? && record.user == user
+  end
+
   def new?
     profile_complete?
   end

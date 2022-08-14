@@ -1,0 +1,11 @@
+= turbo_frame_tag dom_id(selfie),
+  class: "animate__animated animate__fadeIn",
+  data: { animate_out: "animate__fadeOut" },
+  src: selfie_path(selfie), loading: :lazy
+  .c-score.c-score--skeleton
+    .c-score__item.c-score__item--initials ___
+    .c-score__item.c-score__item--value _________
+    .c-score__item.c-score__item--title _________
+    .c-score__item.c-score__item--venue _________
+    .c-score__item.c-score__item--background
+      = inline_svg_tag("selfie-league-logo.svg", width: 300)

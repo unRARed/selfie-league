@@ -20,9 +20,7 @@ class ScoresController < ApplicationController
 
   after_action :verify_authorized, except: [:index, :submit]
 
-  rescue_from ActiveRecord::RecordInvalid do
-    render :edit
-  end
+  rescue_from ActiveRecord::RecordInvalid, with: :render_edit
 
   ########################
   # BEGIN Public actions #
@@ -109,6 +107,32 @@ class ScoresController < ApplicationController
     end
   end
 
+  def create_from_selfie
+    raise ActiveRecord::RecordNotFound unless (
+      @selfie = Selfie.find(score_params[:selfie_id])
+    )
+    authorize @selfie, :edit?
+
+    @score = Score.new
+    @score.assign_attributes score_params
+    @score.profile = @selfie.user.profile
+    @score.selfie = @selfie
+    @score.evidence.attach @selfie.photo.blob
+    @score.transaction do
+      @score.save!
+      @selfie.update! is_submitted: true
+    end
+
+    flash.now[:success] =
+      "Selfie submitted for publication consideration"
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to @score }
+      format.json  { render :json => @score }
+    end
+  end
+
   def select
     @score = Score.find(params[:id])
     authorize @score
@@ -152,6 +176,10 @@ private
     end
   end
 
+  def render_edit
+    render @selfie.present? ? "selfies/edit" : :edit
+  end
+
   def set_score
     raise ActiveRecord::RecordNotFound unless (
       @score = Score.find(params[:id])
@@ -163,6 +191,7 @@ private
     params.require(:score).permit(
       :title_id,
       :venue_id,
+      :selfie_id,
       :value,
       :initials,
       :long_name,

@@ -1,10 +1,8 @@
-h2 My Selfies
+h2 = @view_detail.heading
 p.u-text--quiet.u-centered This feature is a work in progress.
 = paginate @selfies, remote: true
-- @selfies.each do |selfie|
-  .c-selfie
-    - if selfie.photo.attached?
-      .c-selfie__item.c-selfie__item--photo
-        = image_tag cdn_image_url(selfie.photo)
-.pt4
+.o-flex-grid.o-flex-grid--space-evenly.u-centered
+  - # = render partial: "score", collection: @view_detail.content
+  = render @selfies
+.pt3
   = paginate @selfies, remote: true

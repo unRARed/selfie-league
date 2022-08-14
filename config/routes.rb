@@ -28,6 +28,7 @@ Rails.application.routes.draw do
       get :question
       get :claim
       patch :select
+      post :create_from_selfie
     end
   end
 

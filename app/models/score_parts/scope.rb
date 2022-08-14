@@ -5,13 +5,18 @@ module ScoreParts
     included do
       scope :arrived, -> {
         with_attached_evidence.
+          # just arrived on the system
           where(is_processed: false).
+          # selfie snaps are self-curated at submission time
+          where(selfie_id: nil).
           # order of arrival - primarily used for the cron jobs
           order("scores.created_at ASC")
       }
 
       scope :claimable, -> {
         with_attached_evidence.
+          # selfie snaps are pre-claimed during submission
+          where(selfie_id: nil).
           where(is_processed: true).
           where(is_processed: true).
           left_joins(:profile).
@@ -30,6 +35,8 @@ module ScoreParts
 
       scope :pending_claims, -> {
         with_attached_evidence.
+          # selfie snaps are pre-claimed during submission
+          where(selfie_id: nil).
           where(is_processed: true).
           eager_load(:claims).
           where("engagements.kind = ?", "claim").
@@ -42,6 +49,8 @@ module ScoreParts
       # per the associated velma.
       scope :submitted, -> {
         with_attached_evidence.
+          # selfie snaps are pre-claimed during submission
+          where(selfie_id: nil).
           where(is_processed: true).
           where(is_selected: false).
           where(is_ignored: false).
@@ -69,8 +78,11 @@ module ScoreParts
       scope :curated, -> {
         with_attached_evidence.
           where(is_approved: false).
-          where(is_processed: true).
-          where(is_selected: true).
+          # selfie-based scores don't need to be "processed"
+          # and are not "selected". might still want to do
+          # something more here if the performance isn't reasonable
+          # where(is_processed: true).
+          # where(is_selected: true).
           left_joins(:profile).
           joins(:title).
           joins(:venue).
@@ -80,6 +92,7 @@ module ScoreParts
               scores.long_name IS NOT NULL OR
               profiles.initials IS NOT NULL
           ").
+          order(Arel.sql("scores.selfie_id IS NOT NULL DESC")).
           order("scores.created_at DESC")
       }
 

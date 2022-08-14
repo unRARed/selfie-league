@@ -10,7 +10,7 @@ module ScoreParts
         if: -> { title&.is_long_name? }
 
       validates :value, :title, :venue,
-        presence: true, if: -> { is_approved? }
+        presence: true, if: -> { is_approved? || selfie_id.present? }
 
       validates :value, uniqueness: {
           scope: [ :title_id, :venue_id, :initials ],

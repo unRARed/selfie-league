@@ -13,7 +13,9 @@ window.document.addEventListener('turbo:load', () => {
 
   // window.isSecureContext could be used for Chrome
   let isSecureOrigin = location.protocol === 'https:' ||
-  location.host === 'localhost';
+    location.host === 'localhost';
+
+  console.log(location.host);
   if (!isSecureOrigin) {
     alert('getUserMedia() must be run from a secure origin: HTTPS or localhost.' +
       '\n\nChanging protocol to HTTPS');

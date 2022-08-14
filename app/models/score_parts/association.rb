@@ -10,6 +10,7 @@ module ScoreParts
       belongs_to :venue, optional: true
       belongs_to :title, optional: true
       belongs_to :velma, optional: true
+      belongs_to :selfie, optional: true
     end
   end
 end
