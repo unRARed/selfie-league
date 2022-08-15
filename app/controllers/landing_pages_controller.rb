@@ -3,6 +3,14 @@ class LandingPagesController < PublicController
 
   def suggest; end
 
+  def not_found
+    respond_to do |format|
+      format.html { render status: 404 }
+    end
+  rescue ActionController::UnknownFormat
+    render status: 404, text: "Not found"
+  end
+
   def leaderboard
     unless params[:venue_id].present? || params[:title_id].present?
       return @scores = []
