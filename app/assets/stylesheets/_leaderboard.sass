@@ -60,3 +60,19 @@
     .c-leaderboard__data-point
       &:last-child
         font-family: $font-pinball
+
+@media screen and (max-width: 48em)
+  .c-leaderboard
+    .c-leaderboard__item
+      padding: 12px 0
+      width: 100%
+      display: block
+      text-align: center
+      max-width: 100% !important
+      width: unset
+      .c-leaderboard__data-point
+        margin-top: 8px
+        &:first-child
+          margin-top: 0
+        &:last-child
+          font-size: 32px !important

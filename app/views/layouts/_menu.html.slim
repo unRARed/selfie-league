@@ -52,8 +52,9 @@
       .c-menu__icon = inline_svg_tag("map.svg")
       div Locations
     .c-menu__sub-menu
-      - Venue.all.each do |venue|
-        .c-menu__item = link_to venue.name, venue_path(venue)
+      - Venue.joins(:scores).distinct.order(name: :asc).each do |venue|
+        .c-menu__item = link_to venue.name,
+          landing_pages_leaderboard_path(params: {venue_id: venue.id})
   .c-menu__group
     .c-menu__item.c-menu__item--parent
       .c-menu__icon = inline_svg_tag("antenna-bars-4.svg")
