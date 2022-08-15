@@ -49,4 +49,13 @@ velmas.each do |velma|
         merge(velma: velma)
     end
   end
+
+  # add some more scores with random venues
+  users.sample(5).each do |user|
+    3.times do
+      user.profile.scores.create FactoryBot.
+        attributes_for(:published_score, :with_base64_evidence).
+        merge(title: Title.all.sample)
+    end
+  end
 end

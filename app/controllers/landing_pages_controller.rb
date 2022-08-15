@@ -2,4 +2,19 @@ class LandingPagesController < PublicController
   def how_it_works; end
 
   def suggest; end
+
+  def leaderboard
+    unless params[:venue_id].present? || params[:title_id].present?
+      return @scores = []
+    end
+    @scores = Score.published
+
+    if params[:venue_id].present?
+      @scores = @scores.where(venue_id: params[:venue_id])
+    end
+    if params[:title_id].present?
+      @scores = @scores.where(title_id: params[:title_id])
+    end
+    @scores = @scores.order("value DESC")
+  end
 end

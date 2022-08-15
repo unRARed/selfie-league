@@ -20,7 +20,6 @@ Rails.application.routes.draw do
       get :selected
       get :claimable
       get :questionable
-
     end
 
     member do
@@ -67,6 +66,7 @@ Rails.application.routes.draw do
   namespace :landing_pages, path: '/' do
     get "how-it-works", to: "how_it_works"
     get "suggest"
+    get "leaderboard"
   end
 
   # Per https://edgeguides.rubyonrails.org/\

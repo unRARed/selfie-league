@@ -1,0 +1,82 @@
+- if @scores.any?
+  css:
+    .u-dynamic-bg-color {
+      background-color: #{@scores.first.title.color} !important;
+    }
+h2
+  - if @scores.any? && !params[:venue_id].blank?
+    = @scores.first.venue.name
+  - else
+    ' Global
+  span< Leaderboard
+= form_tag landing_pages_leaderboard_path, :method => :get do
+  .c-card.mb3.u-dynamic-bg-color
+    .o-grid.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
+      .o-grid__cell.o-grid__cell--width-15
+        .c-card__item
+          - if @scores.any?
+            .o-circle
+              = image_tag cdn_image_url( \
+                @scores.first.evidence_thumb(300)), width: "100%"
+          - else
+            = inline_svg_tag("selfie-league-logo.svg")
+      .o-grid__cell
+        .c-card__item
+          .c-label Title
+          = select_tag :title_id,
+            options_for_select(Title.joins(:scores). \
+              distinct.order(name: :asc). \
+              collect{|t| [t.name, t.id]}, selected: params[:title_id]),
+            prompt: " - Select Title - ",
+            class: "c-field u-xlarge",
+            :onchange => "this.form.submit();"
+      .o-grid__cell
+        .c-card__item
+          .c-label Venue
+          - if params[:title_id].blank?
+            = select_tag :venue_id,
+              options_for_select(Venue.joins(:scores). \
+                distinct.order(name: :asc). \
+                collect{|v| [v.name, v.id]},
+                selected: params[:venue_id] \
+              ),
+              prompt: " - Select Venue - ",
+              class: "c-field u-xlarge",
+              :onchange => "this.form.submit();"
+          - else
+            = select_tag :venue_id, options_for_select( \
+                Venue.joins(:scores).distinct. \
+                where("scores.title_id": params[:title_id]). \
+                collect{|v| [v.name, v.id]},
+                selected: params[:venue_id] \
+              ),
+              prompt: " - Select Venue - ",
+              class: "c-field u-xlarge",
+              :onchange => "this.form.submit();"
+- if @scores.any?
+  - @scores.group_by(&:title).each do |title, scores|
+    h3.u-centered #{title.name if scores.any?} Leaderboard
+    .c-leaderboard.u-dynamic-bg-color
+      .c-leaderboard__inner
+        .c-leaderboard__evidence
+          = image_tag cdn_image_url(scores.first.fit("evidence", width: 924))
+        - max = scores.max{|s| s.value }
+        - scores.each_with_index do |score, i|
+          - if i < 5
+            .c-leaderboard__item.u-dynamic-bg-color(
+              style="max-width: #{(score.value.to_f / max.value.to_f) * 100}%;"
+              class="#{i == 0 ? "c-leaderboard__item--gc" : "c-leaderboard__item--top"}"
+            )
+              .c-leaderboard__data-point #{i == 0 ? "Grand Champion" : "High Score ##{i}"}
+              .c-leaderboard__data-point
+                span Recorded on #{score.created_at.strftime("%m/%d/%Y")}
+                br By #{score.recognition} at #{score.venue.name}
+              .c-leaderboard__data-point = score.formatted_value
+          - else
+            .c-leaderboard__item
+              .c-leaderboard__data-point
+                span Recorded on #{score.created_at.strftime("%m/%d/%Y")}
+                br By #{score.recognition} at #{score.venue.name}
+              .c-leaderboard__data-point = score.formatted_value
+- else
+  p.u-centered No matching scores found.

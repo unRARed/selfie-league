@@ -1,0 +1,62 @@
+.c-leaderboard
+  padding: 8px
+  position: relative
+  overflow: hidden
+  font-size: 18px
+  border-radius: 6px
+  background-color: darken($pink, 40%)
+  &:after
+    top: 0
+    bottom: 0
+    left: 0
+    right: 0
+    @include dark-overlay
+    background-image: $dark-pixel
+  .c-leaderboard__inner
+    overflow: hidden
+    position: relative
+    border-radius: 8px
+    &:after
+      top: 0
+      bottom: 0
+      left: 0
+      right: 0
+      @include dark-overlay
+      background-image: $darkest-pixel
+      border-radius: 8px
+    .c-leaderboard__evidence
+      position: absolute
+      top: 0
+      bottom: 0
+      left: 0
+      right: 0
+      img
+        width: 100%
+  .c-leaderboard__item
+    opacity: 0.7
+    position: relative
+    z-index: 1
+    font-family: $font-heading
+    @include flex-default
+    justify-content: space-evenly
+    border-radius: 6px
+    padding: 4px
+    margin: 8px
+    &.c-leaderboard__item--top
+      justify-content: space-between
+      background-color: darken($pink, 40%)
+      border-top: 1px solid transparent
+      .c-leaderboard__data-point
+        &:last-child
+          font-size: 24px
+    &.c-leaderboard__item--gc
+      justify-content: space-between
+      opacity: 1.0
+      background-color: darken($pink, 40%)
+      .c-leaderboard__data-point
+        font-size: 26px
+    + .c-leaderboard__item
+      border-top: 1px solid black
+    .c-leaderboard__data-point
+      &:last-child
+        font-family: $font-pinball
