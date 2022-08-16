@@ -13,13 +13,7 @@ h2
   .c-card.mb3
     .o-grid.o-grid--small-full.o-grid--medium-full.o-grid--large-fit
       .o-grid__cell.o-grid__cell--width-15
-        .c-card__item
-          - if @scores.any?
-            .o-circle
-              = image_tag cdn_image_url( \
-                @scores.first.evidence_thumb(300)), width: "100%"
-          - else
-            = inline_svg_tag("selfie-league-logo.svg")
+        = inline_svg_tag("selfie-league-logo.svg")
       .o-grid__cell
         .c-card__item
           .c-label Title
@@ -60,16 +54,21 @@ h2
       .u-bg-color-#{title_id} {
         background-color: #{scores.first.title.color} !important;
       }
-    h3.u-centered #{title.name if scores.any?} Leaderboard
     .c-leaderboard class="u-bg-color-#{title_id}"
       .c-leaderboard__inner
         .c-leaderboard__evidence
           = image_tag cdn_image_url(scores.first.fit("evidence", width: 924))
-        - max = scores.max{|s| s.value }
+        .c-leaderboard__item
+          .o-circle
+            = image_tag cdn_image_url( \
+              scores.first.evidence_thumb(160)), width: "100%"
+          h2 #{title.name if scores.any?} Leaderboard
+        - max = scores.max{|a, b| a.value<=>b.value}
         - scores.each_with_index do |score, i|
+          - break if i > 99
           - if i < 5
             .c-leaderboard__item(
-              style="max-width: #{(score.value.to_f / max.value.to_f) * 100}%;"
+              style="max-width: #{(score.value / max.value.to_f) * 100}%;"
               class="#{i == 0 ? "c-leaderboard__item--gc" : "c-leaderboard__item--top"} u-bg-color-#{title_id}"
             )
               .c-leaderboard__data-point #{i == 0 ? "Grand Champion" : "High Score ##{i}"}

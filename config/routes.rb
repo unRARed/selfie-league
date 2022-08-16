@@ -96,5 +96,8 @@ Rails.application.routes.draw do
     end
   end
 
-  get "*any", via: :all, to: "landing_pages#not_found"
+  get "*any", via: :all, to: "landing_pages#not_found",
+    constraints: lambda { |request|
+      !request.path.include?("rails/active_storage")
+    }
 end
