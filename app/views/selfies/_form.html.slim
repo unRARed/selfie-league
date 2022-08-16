@@ -1,66 +1,64 @@
-= turbo_frame_tag dom_id(@selfie),
-  class: "animate__animated animate__fadeIn",
-  data: { animate_out: "animate__fadeOut" }
-  = form_for(@score || @selfie.build_score, url: create_from_selfie_score_path \
-  ) do |form|
-    - thumb = cdn_image_url(@selfie.photo_thumb(300))
-    .c-score.c-score--form
-      - if @score.present?
-        = turbo_frame_tag "#{dom_id(@score)}_errors"
-        = render partial: "shared/model_errors", locals: { record: @score }
-      = form.hidden_field :selfie_id, value: @selfie.id
-      - if @selfie.photo.attached?
-        .c-score__item.c-score__item--evidence.b-modal-item(
-          style="background-image: url(#{thumb});"
-        )
-          script type="modal-content"
-            = h(image_tag cdn_image_url(@selfie.photo))
-          = image_tag cdn_image_url(@selfie.photo_thumb(300)),
-            alt: "Selfie Photo"
-      .c-score__item
-        .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
-          .o-grid__cell.o-grid__cell--width-100
-            .o-field
-              = form.label :value, "Value",
-                class: "c-label"
-              = form.text_field :value, class: "c-field u-xlarge",
-                placeholder: "Enter score..."
-      .c-score__item.c-score__item--title
-        = form.label :title_id, "Title",
-          class: "c-label"
-        = form.select :title_id,
-          options_for_select(Title.all.\
-            collect{|t| [t.name, t.id]}),
-          { prompt: " - Select Title - "  },
-          class: "c-field u-xlarge"
-      .c-score__item.c-score__item--venue
-        = form.label :venue_id, "Venue",
-          class: "c-venue"
-        = form.select :venue_id,
-          options_for_select(Venue.all.\
-            collect{|v| [v.name, v.id]}),
-          { prompt: " - Select Venue - "  },
-          class: "c-field u-xlarge"
-      .c-score__item--control.mt4
-        .c-score__control-actions
-          = form.button nil, class: "c-button c-button--green"
-            = inline_svg_tag("edit-circle.svg", width: 20)
-            span< Submit Score
-          div
-            = link_to(@selfie,
-              class: "c-button c-button--gray" \
-            ) do
-              = inline_svg_tag("arrow-back-up.svg", width: 20)
-              span< Cancel
-          div
-            = link_to(selfie_path(@selfie),
-              :method => :delete,
-              :data => {\
-                turbo_method: :delete,
-                turbo_frame: dom_id(@selfie),
-                turbo_confirm: "You really want to remove this selfie?"\
-              },
-              :class => "c-button c-button--red" \
-            ) do
-              = inline_svg_tag("trash-x.svg", width: 20)
-              span< Remove
+= form_for(@score || @selfie.build_score,
+  url: create_from_selfie_score_path \
+) do |form|
+  - thumb = cdn_image_url(@selfie.photo_thumb(300))
+  .c-score.c-score--form
+    - if @score.present?
+      = turbo_frame_tag "#{dom_id(@score)}_errors"
+      = render partial: "shared/model_errors", locals: { record: @score }
+    = form.hidden_field :selfie_id, value: @selfie.id
+    - if @selfie.photo.attached?
+      .c-score__item.c-score__item--evidence.b-modal-item(
+        style="background-image: url(#{thumb});"
+      )
+        script type="modal-content"
+          = h(image_tag cdn_image_url(@selfie.photo))
+        = image_tag cdn_image_url(@selfie.photo_thumb(300)),
+          alt: "Selfie Photo"
+    .c-score__item
+      .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
+        .o-grid__cell.o-grid__cell--width-100
+          .o-field
+            = form.label :value, "Value",
+              class: "c-label"
+            = form.text_field :value, class: "c-field u-xlarge",
+              placeholder: "Enter score..."
+    .c-score__item.c-score__item--title
+      = form.label :title_id, "Title",
+        class: "c-label"
+      = form.select :title_id,
+        options_for_select(Title.all.\
+          collect{|t| [t.name, t.id]}),
+        { prompt: " - Select Title - "  },
+        class: "c-field u-xlarge"
+    .c-score__item.c-score__item--venue
+      = form.label :venue_id, "Venue",
+        class: "c-venue"
+      = form.select :venue_id,
+        options_for_select(Venue.all.\
+          collect{|v| [v.name, v.id]}),
+        { prompt: " - Select Venue - "  },
+        class: "c-field u-xlarge"
+    .c-score__item--control.mt4
+      .c-score__control-actions
+        = form.button nil, class: "c-button c-button--green"
+          = inline_svg_tag("edit-circle.svg", width: 20)
+          span< Submit Score
+        div
+          = link_to(@selfie,
+            class: "c-button c-button--gray" \
+          ) do
+            = inline_svg_tag("arrow-back-up.svg", width: 20)
+            span< Cancel
+        div
+          = link_to(selfie_path(@selfie),
+            :method => :delete,
+            :data => {\
+              turbo_method: :delete,
+              turbo_frame: dom_id(@selfie),
+              turbo_confirm: "You really want to remove this selfie?"\
+            },
+            :class => "c-button c-button--red" \
+          ) do
+            = inline_svg_tag("trash-x.svg", width: 20)
+            span< Remove
