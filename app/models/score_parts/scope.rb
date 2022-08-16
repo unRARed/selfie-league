@@ -112,8 +112,6 @@ module ScoreParts
       scope :published, -> {
         with_attached_evidence.
           where(is_approved: true).
-          where(is_processed: true).
-          where(is_selected: true).
           left_joins(:profile).
           joins(:title).
           joins(:venue).
