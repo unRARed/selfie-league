@@ -1,0 +1,15 @@
+.c-score__item.c-score__item--meta
+  - if score.recognition
+    .c-score__item.c-score__item--initials
+      = score.recognition
+  - if score.value
+    .c-score__item.c-score__item--value
+      = score.formatted_value
+  .c-score__item.c-score__item--title
+    = score.title&.name || "Some Title"
+  .c-score__item.c-score__item--venue
+    = score.venue&.name || "Some Place"
+- if score.evidence.attached?
+  .c-score__item.c-score__item--background
+    = render partial: "scores/evidence_fit",
+      locals: { score: score, fit: 400 }

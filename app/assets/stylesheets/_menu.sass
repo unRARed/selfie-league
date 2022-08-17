@@ -22,7 +22,7 @@
             left: unset
       .c-menu__sub-menu
         .c-menu__group
-          min-width: 300px
+          min-width: 400px
         &:hover
           .c-menu__group
             background: lighten($blue, 10%)
@@ -55,6 +55,21 @@
             padding-top: 8px
             padding-bottom: 8px
             height: auto
+        &.c-menu__sub-menu--admin
+          .c-menu__item
+            &.c-menu__item--parent
+              color: $yellow
+          &:hover
+            .c-menu__group
+              background: $yellow
+            .c-menu__item
+              &.c-menu__item--parent
+                color: black
+                background: $yellow
+              a
+                color: darken($gray, 30%)
+                &:hover
+                  color: darken($gray, 15%)
     .c-menu__item
       @include flex-default
       height: 60px

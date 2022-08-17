@@ -265,6 +265,8 @@ GEM
     nokogiri (1.13.7-arm64-darwin)
       racc (~> 1.4)
     orm_adapter (0.5.0)
+    pagy (5.10.1)
+      activesupport
     pg (1.4.1)
     premailer (1.16.0)
       addressable
@@ -416,6 +418,7 @@ DEPENDENCIES
   kaminari
   letter_opener
   listen
+  pagy
   pg (~> 1.1)
   premailer-rails
   propshaft

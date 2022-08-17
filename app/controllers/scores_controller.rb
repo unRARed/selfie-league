@@ -31,36 +31,68 @@ class ScoresController < ApplicationController
   def edit; end
   def claim; end
 
+  # TODO: should be each game's highest score
   def index
+    authorize Score
     @view_detail = ViewDetail.new(
-      META.merge(
-        title: "Global Leaderboard | Selfie League",
-        heading: "Global Leaderboard",
-        content: Score.leaderboard
-      )
+      META.merge title: 'Highest Scores',
+        heading: "Highest Scores",
+        path_helper: :score_path
     )
-    @scores = Score.leaderboard
-    helpers.is_display? ?
-      render(:index_display, :layout => "wide") :
-      render(:index)
+    @pagy, @scores = pagy_countless(Score.submitted, items: 9)
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
 
   def submitted
     authorize Score
     @view_detail = ViewDetail.new(
-      META.merge heading: "Recently Arrived Evidence",
-        content: Score.submitted.page(params[:page])
+      META.merge title: 'New Evidence',
+        heading: "New Evidence",
+        introduction: "Select any good evidence here for further curation.",
+        path_helper: :preview_score_path
     )
-    @scores = Score.submitted.page(params[:page])
+    @pagy, @scores = pagy_countless(Score.submitted, items: 9)
+
+    respond_to do |format|
+      format.turbo_stream { render :index } # POST
+      format.html { render :index }
+    end
   end
 
   def claimable
     authorize Score
     @view_detail = ViewDetail.new(
-      META.merge heading: "Evidence up for Grabs",
-        content: Score.claimable.page(params[:page])
+      META.merge title: 'Claimable Scores',
+        heading: "Claimable Scores",
+        introduction: "Set a score on a qualified machine? Find it here and claim it!",
+        path_helper: :claim_score_path
     )
-    @scores = Score.claimable.page(params[:page])
+    @pagy, @scores = pagy_countless(Score.claimable, items: 9)
+
+    respond_to do |format|
+      format.turbo_stream { render :index } # POST
+      format.html { render :index }
+    end
+  end
+
+  def selected
+    authorize Score
+    @view_detail = ViewDetail.new(
+      META.merge title: 'Inspect Evidence',
+        heading: "Inspect Evidence",
+        introduction: "Inspect the attached evidence and update the score details to reflect.",
+        path_helper: :score_path
+    )
+    @pagy, @scores = pagy_countless(Score.selected, items: 9)
+
+    respond_to do |format|
+      format.turbo_stream { render :index } # POST
+      format.html { render :index }
+    end
   end
 
   # More or less the public version of the admin->curated index
@@ -68,20 +100,17 @@ class ScoresController < ApplicationController
   def questionable
     authorize Score
     @view_detail = ViewDetail.new(
-      META.merge heading: "Curate Scores",
-        content: Score.curated.page(params[:page])
+      META.merge title: 'Curate Scores',
+        heading: "Curate Scores",
+        introduction: "Should these scores be published?",
+        path_helper: :question_score_path
     )
-    @scores = Score.curated.page(params[:page])
-  end
+    @pagy, @scores = pagy_countless(Score.curated, items: 9)
 
-  def selected
-    authorize Score
-    @view_detail = ViewDetail.new(
-      META.merge heading: "Inspect Selected Evidence",
-        content: Score.selected.page(params[:page])
-    )
-    @scores = Score.selected.page(params[:page])
-    render :evidence
+    respond_to do |format|
+      format.turbo_stream { render :index } # POST
+      format.html { render :index }
+    end
   end
 
   def submit
@@ -161,9 +190,11 @@ class ScoresController < ApplicationController
 
   def update
     @score.update! score_params
-    flash.now[:success] = @score.is_curated? ?
-      "That score is now being considered for publication." :
-      "That score has been updated."
+    @view_detail = ViewDetail.new(
+      META.merge path_helper: :score_path
+    )
+
+    flash.now[:success] = "That score has been updated."
 
     respond_to do |format|
       format.turbo_stream

@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   # Define your application routes per the DSL in
   # https://guides.rubyonrails.org/routing.html
 
-  root to: "scores#index"
+  root to: "landing_pages#index"
 
   if Rails.env.development?
     get 'typography', to: "landing_pages#typography"
@@ -16,10 +16,19 @@ Rails.application.routes.draw do
   patch 'profile', to: "profiles#update"
   resources :scores, only: [:index, :edit, :show, :update] do
     collection do
+      post :index
+
       get :submitted
+      post :submitted
+
       get :selected
+      post :selected
+
       get :claimable
+      post :claimable
+
       get :questionable
+      post :questionable
     end
 
     member do
@@ -35,10 +44,15 @@ Rails.application.routes.draw do
     resources :scores, only: [:destroy] do
       collection do
         get :arrived
+        post :arrived
         get :curated
+        post :curated
         get :published
+        post :published
         get :ignored
+        post :ignored
         get :claims, as: 'claim'
+        post :claims
       end
 
       member do
@@ -58,6 +72,7 @@ Rails.application.routes.draw do
   resources :selfies do
     collection do
       get :mine, as: 'my'
+      post :mine
     end
   end
 
@@ -67,6 +82,9 @@ Rails.application.routes.draw do
     get "how-it-works", to: "how_it_works"
     get "suggest"
     get "leaderboard"
+
+    # dev-only
+    get "ui"
   end
 
   # Per https://edgeguides.rubyonrails.org/\

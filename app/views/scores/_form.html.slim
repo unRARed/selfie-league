@@ -1,47 +1,47 @@
-= form_with model: @score do |form|
-  = turbo_frame_tag dom_id(@score, :for_curation),
+= form_with model: score do |form|
+  = turbo_frame_tag dom_id(score, :for_curation),
     class: "animate__animated animate__fadeIn",
     data: { animate_out: "animate__fadeOut" }
-    - thumb = cdn_image_url(@score.evidence_thumb(300))
+    - thumb = cdn_image_url(score.evidence_thumb(400))
     .c-score.c-score--form
-      = turbo_frame_tag "#{dom_id(@score, :for_curation)}_errors"
-      = render partial: "shared/model_errors", locals: { record: @score }
-      - if @score.evidence.attached?
+      = turbo_frame_tag "#{dom_id(score, :for_curation)}_errors"
+      = render partial: "shared/model_errors", locals: { record: score }
+      - if score.evidence.attached?
         /* .c-label.pt0 Photo Evidence */
         .c-score__item.c-score__item--evidence.b-modal-item(
           style="background-image: url(#{thumb});"
         )
           script type="modal-content"
-            = h(image_tag cdn_image_url(@score.evidence))
+            = h(image_tag cdn_image_url(score.evidence))
           = render partial: "evidence_fit",
-            locals: { score: @score, fit: 300 }
+            locals: { score: score, fit: 400 }
       .c-score__item
         .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
-          .o-grid__cell class="#{@score.is_title_long? ? 'o-grid__cell--width-100' : 'o-grid__cell--width-65'}"
+          .o-grid__cell class="#{score.is_title_long? ? 'o-grid__cell--width-100' : 'o-grid__cell--width-65'}"
             .o-field
               .c-label Value
               = form.text_field :value, class: "c-field u-xlarge",
                 placeholder: "Enter score..."
-          .o-grid__cell class="#{@score.is_title_long? ? 'o-grid__cell--width-100' : 'o-grid__cell--offset-5'}"
+          .o-grid__cell class="#{score.is_title_long? ? 'o-grid__cell--width-100' : 'o-grid__cell--offset-5'}"
             .o-field
               .c-label
-                = @score.is_title_long? ? "Recognition" : "Initials"
-              = form.text_field @score.recognition_field,
-                maxlength: @score.is_title_long? ? 10 : 3,
+                = score.is_title_long? ? "Recognition" : "Initials"
+              = form.text_field score.recognition_field,
+                maxlength: score.is_title_long? ? 10 : 3,
                 class: "c-field u-xlarge",
-                placeholder: @score.is_title_long? ? "YOURNAME" : "YOU"
+                placeholder: score.is_title_long? ? "YOURNAME" : "YOU"
       .c-score__item.c-score__item--title
         .c-label Title
         = form.select :title_id,
           options_for_select(Title.all.\
-            collect{|t| [t.name, t.id]}, selected: @score.title_id),
+            collect{|t| [t.name, t.id]}, selected: score.title_id),
           { prompt: " - Select Title - "  },
           class: "c-field u-xlarge"
       .c-score__item.c-score__item--venue
         .c-label Venue
         = form.select :venue_id,
           options_for_select(Venue.all.\
-            collect{|v| [v.name, v.id]}, selected: @score.venue_id),
+            collect{|v| [v.name, v.id]}, selected: score.venue_id),
           { prompt: " - Select Venue - "  },
           class: "c-field u-xlarge"
       - if current_user&.is_admin?
@@ -52,7 +52,7 @@
               class="c-toggle"
             )
               | Publish?
-              = form.check_box :is_approved, value: @score.is_approved?,
+              = form.check_box :is_approved, value: score.is_approved?,
                 id: "score_#{form.object_id}_is_approved"
               div class="c-toggle__track"
                 div class="c-toggle__handle"
@@ -62,17 +62,18 @@
             = inline_svg_tag("edit-circle.svg", width: 20)
             span< Update
           div
-            = link_to(@score,
+            - path = params[:path] ? params[:path] : score
+            = link_to(path,
               class: "c-button c-button--gray" \
             ) do
               = inline_svg_tag("arrow-back-up.svg", width: 20)
               span< Cancel
           div
-            = link_to(score_path(@score),
+            = link_to(admin_score_path(score),
               :method => :delete,
               :data => {\
                 turbo_method: :delete,
-                turbo_frame: dom_id(@score, :for_curation),
+                turbo_frame: dom_id(score, :for_curation),
                 turbo_confirm: "You really want to destroy the evidence?"\
               },
               :class => "c-button c-button--red" \

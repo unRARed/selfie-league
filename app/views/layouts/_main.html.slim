@@ -1,5 +1,11 @@
 main.c-layout-main class="#{content_for :main_modifier}"
   .c-layout-main__content
+    - if @view_detail.present? && @view_detail[:is_admin]
+      .o-container.o-container--xlarge
+        .c-alert.c-alert--warning role="alert"
+          strong Warning:
+          span< This view is for Selfie League Admin eyes only.
+            Proceed with caution.
     - if is_wide
       /* = render partial: "layouts/flash" */
       = turbo_frame_tag :toast_flash

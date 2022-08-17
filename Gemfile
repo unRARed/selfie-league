@@ -65,6 +65,9 @@ gem 'premailer-rails'
 # pagination
 gem 'kaminari'
 
+# modern pagination
+gem "pagy"
+
 # authorization
 gem "pundit"
 

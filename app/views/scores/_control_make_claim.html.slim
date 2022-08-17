@@ -1,0 +1,33 @@
+- is_claimed = @score.claim_for(current_user).present?
+.c-score__item.c-score__item--control
+  .c-score__item.c-score__control-state(
+    class="#{'u-bg-color-green' if is_claimed}"
+  )
+    - if @score.claim_for(current_user).present?
+      span.u-bg-color-green Claim made
+    - else
+      span This score yours?
+  .c-score__control-actions
+    - if @score.claim_for(current_user).present?
+      = form_for(@score.claim_for(current_user),
+        url: score_engagement_path,
+        method: :delete,
+        data: { turbo_frame: dom_id(@score, :for_curation) } \
+      ) do |form|
+        = hidden_field_tag :page, params[:page]
+        = form.hidden_field :engageable_id, value: @score.id
+        = form.hidden_field :kind, value: 'claim'
+        = form.button nil, class: "c-button c-button--red"
+          = inline_svg_tag("trash-x.svg", width: 20)
+          span< Revert
+    - else
+      = form_for(@score.claims.build,
+        url: score_engagements_path,
+        data: { turbo_frame: dom_id(@score, :for_curation) } \
+      ) do |form|
+        = hidden_field_tag :page, params[:page]
+        = form.hidden_field :engageable_id, value: @score.id
+        = form.hidden_field :kind, value: 'claim'
+        = form.button nil, class: "c-button c-button--green"
+          span> Yep
+          = inline_svg_tag("check.svg", width: 20)

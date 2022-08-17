@@ -1,0 +1,59 @@
+- is_vouched = @score.vouch_for(current_user).present?
+- is_disputed = @score.dispute_for(current_user).present?
+.c-score__item.c-score__item--control
+  .c-score__item.c-score__control-state(
+    class="#{'u-bg-color-green' if is_vouched}"
+    class="#{'u-bg-color-red' if is_disputed}"
+  )
+    - if is_vouched
+      span Vouched for
+    - elsif is_disputed
+      span Disputed
+    - else
+      span Appears legit?
+  .c-score__control-actions
+    - if score.vouch_for(current_user).present?
+      = form_for(score.vouch_for(current_user),
+        url: score_engagement_path,
+        method: :delete,
+        data: { turbo_frame: dom_id(@score, :for_curation) } \
+      ) do |form|
+        = hidden_field_tag :page, params[:page]
+        = form.hidden_field :engageable_id, value: score.id
+        = form.hidden_field :kind, value: 'vouch'
+        = form.button nil, class: "c-button c-button--red"
+          = inline_svg_tag("trash-x.svg", width: 20)
+          span< Revert
+    - elsif score.dispute_for(current_user).present?
+      = form_for(score.dispute_for(current_user),
+        url: score_engagement_path,
+        method: :delete,
+        data: { turbo_frame: dom_id(@score, :for_curation) } \
+      ) do |form|
+        = hidden_field_tag :page, params[:page]
+        = form.hidden_field :engageable_id, value: score.id
+        = form.hidden_field :kind, value: 'dispute'
+        = form.button nil, class: "c-button c-button--red"
+          = inline_svg_tag("trash-x.svg", width: 20)
+          span< Revert
+    - else
+      = form_for(score.vouches.build,
+        url: score_engagements_path,
+        data: { turbo_frame: dom_id(@score, :for_curation) } \
+      ) do |form|
+        = hidden_field_tag :page, params[:page]
+        = form.hidden_field :engageable_id, value: score.id
+        = form.hidden_field :kind, value: 'vouch'
+        = form.button nil, class: "c-button c-button--green"
+          span> Aye
+          = inline_svg_tag("check.svg", width: 20)
+      = form_for(score.vouches.build,
+        url: score_engagements_path,
+        data: { turbo_frame: dom_id(@score, :for_curation) } \
+      ) do |form|
+        = hidden_field_tag :page, params[:page]
+        = form.hidden_field :engageable_id, value: score.id
+        = form.hidden_field :kind, value: 'dispute'
+        = form.button nil, class: "c-button c-button--red"
+          span> Nay
+          = inline_svg_tag("x.svg", width: 20)

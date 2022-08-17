@@ -3,7 +3,8 @@
   .c-menu__group
     .c-menu__item.c-menu__item--acronym SL
     .c-menu__item.c-menu__item--logo
-      = image_tag asset_path("e.png"), height: 40
+      = link_to root_path
+        = image_tag asset_path("e.png"), height: 40
     .c-menu__sub-menu
       span.c-menu__item.c-menu__item--parent Selfie League
       .c-menu__group
@@ -26,7 +27,7 @@
         .c-menu__group
           = render partial: "layouts/menu/curation"
     - if policy([:admin, Score]).curated?
-      .c-menu__sub-menu
+      .c-menu__sub-menu.c-menu__sub-menu--admin
         span.c-menu__item.c-menu__item--parent Admin
         .c-menu__group
           = render partial: "layouts/menu/admin"

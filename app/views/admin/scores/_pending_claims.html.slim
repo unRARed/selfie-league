@@ -1,0 +1,29 @@
+- score.claims.each do |claim|
+  .c-score__item.c-score__item--control
+    .c-score__item.c-score__control-state
+      span> = claim.user&.profile&.identifier || "MISSING"
+      span Claim
+    .c-score__control-actions
+      ruby:
+        # TODO: vouches should be at engagement/claim NOT score level
+        # .c-score__action-placeholder
+        #   = inline_svg_tag("user-check.svg", width: 20)
+        #   span< = score.vouches.count
+        #   span< Vouches
+      = form_for(score, url: resolve_claim_admin_score_path,
+        data: { turbo_frame: dom_id(@score, :for_curation) } \
+      ) do |form|
+        = hidden_field_tag :page, params[:page]
+        = hidden_field_tag :claim_id, claim.id
+        button class="c-button c-button--green"
+          span> Yay
+          = inline_svg_tag("check.svg", width: 20)
+      = form_for(score, url: resolve_claim_admin_score_path,
+        data: { turbo_frame: dom_id(@score, :for_curation) } \
+      ) do |form|
+        = hidden_field_tag :page, params[:page]
+        = hidden_field_tag :claim_id, claim.id
+        = hidden_field_tag :deny, true
+        button class="c-button c-button--red"
+          span> Nay
+          = inline_svg_tag("check.svg", width: 20)

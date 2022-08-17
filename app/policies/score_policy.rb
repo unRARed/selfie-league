@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class ScorePolicy < ApplicationPolicy
+  def index?
+    true
+  end
+
   def show?
     true
   end

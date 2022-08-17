@@ -1,4 +1,8 @@
 class LandingPagesController < PublicController
+  def index
+    redirect_to scores_path
+  end
+
   def how_it_works; end
 
   def suggest; end
@@ -24,5 +28,9 @@ class LandingPagesController < PublicController
       @scores = @scores.where(title_id: params[:title_id])
     end
     @scores = @scores.order("value DESC")
+  end
+
+  def ui
+    redirect_to root_path unless Rails.env.development?
   end
 end

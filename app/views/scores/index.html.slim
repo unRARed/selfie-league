@@ -1,9 +1,16 @@
-= turbo_stream_from :curation_index
-- name = @venue_name || "Selfie League"
-h2 #{name} Leaderboard
-- if @scores.any?
-  = render partial: "scores/marquee",
-    locals: { boards: @scores.group_by(&:title), pixels: true }
-- else
-  .c-marquee
-    h3.u-centered No scores have been recorded at #{name}, yet.
+- content_for :title do
+  = @view_detail.html_title
+h2 = @view_detail.heading
+- if @view_detail.introduction
+  p.u-centered = @view_detail.introduction
+#scores.o-flex-grid.o-flex-grid--space-evenly.u-centered
+  - @scores.each do |score|
+    = render partial: "scores/score",
+      locals: { score: score,
+        path: method(@view_detail.path_helper).call(score) }
+#more.pt3.u-centered
+  - if @pagy.next
+    = link_to "Load more",
+      pagy_url_for(@pagy, @pagy.next),
+      class: "c-button c-button--primary u-large",
+      data: { turbo_method: :post }

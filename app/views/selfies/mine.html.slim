@@ -1,8 +1,11 @@
+- content_for :title do
+  = @view_detail.html_title
 h2 = @view_detail.heading
-p.u-text--quiet.u-centered This feature is a work in progress.
-= paginate @selfies, remote: true
-.o-flex-grid.o-flex-grid--space-evenly.u-centered
-  - # = render partial: "score", collection: @view_detail.content
+#records.o-flex-grid.o-flex-grid--space-evenly.u-centered
   = render @selfies
-.pt3
-  = paginate @selfies, remote: true
+#more.pt3.u-centered
+  - if @pagy.next
+    = link_to "Load more",
+      pagy_url_for(@pagy, @pagy.next),
+      class: "c-button c-button--primary u-large",
+      data: { turbo_method: :post }

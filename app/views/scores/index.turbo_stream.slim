@@ -1,0 +1,11 @@
+= turbo_stream.append "scores" do
+  - @scores.each do |score|
+    = render partial: "scores/score",
+      locals: { score: score,
+        path: method(@view_detail.path_helper).call(score) }
+= turbo_stream.update "more" do
+  - if @pagy.next
+    = link_to "Load more",
+      pagy_url_for(@pagy, @pagy.next),
+      class: "c-button c-button--primary u-large",
+      data: { turbo_method: :post }

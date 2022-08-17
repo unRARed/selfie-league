@@ -1,0 +1,12 @@
+.c-score__item.c-score__item--control
+  .c-score__item.c-score__control-state
+    span Curation Status
+  .c-score__control-actions
+    div
+      span.u-text--quiet>
+        = inline_svg_tag("arrow-up-circle.svg", width: 20)
+      = score.vouches.count
+    div
+      span.u-text--quiet>
+        = inline_svg_tag("arrow-down-circle.svg", width: 20)
+      = score.disputes.count

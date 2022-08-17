@@ -12,9 +12,16 @@ class SelfiesController < ApplicationController
   def mine
     authorize Selfie
     @view_detail = ViewDetail.new(
-      META.merge heading: "My Selfies"
+      META.merge title: 'My Selfies',
+        heading: "My Selfies",
+        path_helper: :selfie_path
     )
-    @selfies = current_user.selfies.page(params[:page])
+    @pagy, @selfies = pagy_countless(current_user.selfies, items: 9)
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
 
   def new

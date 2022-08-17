@@ -5,7 +5,7 @@
     .c-score.c-score--selfie class="#{'c-score--selfie-submitted' if @selfie.is_submitted?}"
       - if @selfie.photo.attached?
         .c-score__item.c-score__item--background
-          = image_tag cdn_image_url(@selfie.photo_thumb(300)),
+          = image_tag cdn_image_url(@selfie.photo_thumb(400)),
             alt: "Selfie Photo"
       - unless params[:static] || @selfie.is_submitted?
         = link_to " ", edit_selfie_path(@selfie),

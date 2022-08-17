@@ -1,0 +1,2 @@
+= turbo_stream.replace("for_curation_score_#{@score.id}", partial: @score, locals: { path: method(@view_detail.path_helper).call(@score) })
+= turbo_stream.update(:toast_flash, partial: "layouts/toast_flash")

@@ -7,6 +7,99 @@ class Admin::ScoresController < AdminController
       :ignore,
     ]
 
+  # Singular Admin GET actions
+
+  def verify_claims; end # single score / one or many claims
+
+  ########################
+  ## collection actions ##
+  ########################
+
+  def arrived
+    authorize [:admin, Score]
+    @view_detail = ViewDetail.new(
+      META.merge title: 'Arrived Scores',
+        heading: "Arrived Scores",
+        path_helper: :score_path,
+        is_admin: true
+    )
+    @pagy, @scores = pagy_countless(Score.submitted, items: 9)
+
+    respond_to do |format|
+      format.turbo_stream { render "scores/index" }
+      format.html { render "scores/index" }
+    end
+  end
+
+  def ignored
+    authorize [:admin, Score]
+    @view_detail = ViewDetail.new(
+      META.merge title: 'Ignored Scores',
+        heading: "Ignored Scores",
+        path_helper: :score_path,
+        is_admin: true
+    )
+    @pagy, @scores = pagy_countless(Score.ignored, items: 9)
+
+    respond_to do |format|
+      format.turbo_stream { render "scores/index" }
+      format.html { render "scores/index" }
+    end
+  end
+
+  def curated
+    authorize [:admin, Score]
+    @view_detail = ViewDetail.new(
+      META.merge title: 'Curated Scores',
+        heading: "Curated Scores",
+        path_helper: :score_path,
+        is_admin: true
+    )
+    @pagy, @scores = pagy_countless(Score.curated, items: 9)
+
+    respond_to do |format|
+      format.turbo_stream { render "scores/index" }
+      format.html { render "scores/index" }
+    end
+  end
+
+  def published
+    authorize [:admin, Score]
+    @view_detail = ViewDetail.new(
+      META.merge title: 'Published Scores',
+        heading: "Published Scores",
+        path_helper: :score_path,
+        is_admin: true
+    )
+    @pagy, @scores = pagy_countless(Score.published, items: 9)
+
+    respond_to do |format|
+      format.turbo_stream { render "scores/index" }
+      format.html { render "scores/index" }
+    end
+  end
+
+  # Admin: index of all currently pending claims
+  def claims
+    authorize [:admin, Score]
+    @view_detail = ViewDetail.new(
+      META.merge title: 'Pending Claims',
+        heading: "Pending Claims",
+        path_helper: :verify_claims_admin_score_path,
+        is_admin: true
+    )
+    @pagy, @scores = pagy_countless(Score.pending_claims, items: 9)
+
+    respond_to do |format|
+      format.turbo_stream { render "scores/index" }
+      format.html { render "scores/index" }
+    end
+  end
+
+  #####################
+  ## mutable actions ##
+  #####################
+
   def resolve_claim
     claim = @score.claims.find(params[:claim_id].to_i)
     claimee = claim.user
@@ -62,58 +155,6 @@ class Admin::ScoresController < AdminController
       }
       format.json  { render :json => @score }
     end
-  end
-
-  # Singular Admin GET actions
-  def verify_claims; end # single score / one or many claims
-
-  def arrived
-    authorize [:admin, Score]
-    @view_detail = ViewDetail.new(
-      META.merge heading: "Admin: Arrived Scores",
-        content: Score.arrived.page(params[:page])
-    )
-    @scores = Score.arrived.page(params[:page])
-  end
-
-  def ignored
-    authorize [:admin, Score]
-    @view_detail = ViewDetail.new(
-      META.merge heading: "Admin: Ignored Scores",
-        content: Score.ignored.page(params[:page])
-    )
-    @scores = Score.ignored.page(params[:page])
-    render :arrived
-  end
-
-  def curated
-    authorize [:admin, Score]
-    @view_detail = ViewDetail.new(
-      META.merge heading: "Admin: Curated Scores",
-        content: Score.curated.page(params[:page])
-    )
-    @scores = Score.curated.page(params[:page])
-    render "scores/evidence"
-  end
-
-  def published
-    authorize [:admin, Score]
-    @view_detail = ViewDetail.new(
-      META.merge heading: "Admin: Published Scores",
-        content: Score.published.page(params[:page])
-    )
-    @scores = Score.published.page(params[:page])
-    render "scores/evidence"
-  end
-
-  # Admin: index of all currently pending claims
-  def claims
-    authorize [:admin, Score]
-    @view_detail = ViewDetail.new(
-      META.merge heading: "Pending Claims",
-        content: Score.pending_claims.page(params[:page])
-    )
-    @scores = Score.pending_claims.page(params[:page])
   end
 
 private

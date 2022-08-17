@@ -6,7 +6,7 @@
       src: score_path(scores.first, params: { static: true }), loading: :lazy
       .c-score.c-score--select
         .c-score__item.c-score__item--background
-          = inline_svg_tag("selfie-league-logo.svg", width: 300)
+          = inline_svg_tag("selfie-league-logo.svg", width: 400)
   - for i in 1..4
     .c-score-board__item
       span #{i} #{scores[i]&.recognition || ""}

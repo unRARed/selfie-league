@@ -6,7 +6,7 @@
       - if @score.evidence.attached?
         .c-score__item.c-score__item--background
           = render partial: "scores/evidence_fit",
-            locals: { score: @score, fit: 300 }
+            locals: { score: @score, fit: 400 }
       .c-score__item.c-score__item--control
         .c-score__control-actions
           - if policy(@score).select?
