@@ -30,7 +30,9 @@ class ScorePolicy < ApplicationPolicy
   end
 
   def update?
-    profile_complete?
+    profile_complete? && (
+      !score.is_published? || user.is_admin?
+    )
   end
 
   def submitted?

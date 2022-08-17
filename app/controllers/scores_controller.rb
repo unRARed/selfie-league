@@ -39,7 +39,7 @@ class ScoresController < ApplicationController
         heading: "Highest Scores",
         path_helper: :score_path
     )
-    @pagy, @scores = pagy_countless(Score.submitted, items: 9)
+    @pagy, @scores = pagy_countless(Score.champs, items: 9)
 
     respond_to do |format|
       format.html

@@ -124,6 +124,25 @@ module ScoreParts
           order("scores.value DESC")
       }
 
+      # Top scores for all games
+      scope :champs, -> {
+        published.
+          joins("INNER JOIN (
+              select
+                id as score_id,
+                value,
+                row_number() over (
+                  partition by title_id
+                  order by value desc
+                ) as row_number
+              from scores
+              where value IS NOT NULL
+            ) as champs ON
+              champs.score_id = scores.id AND
+              row_number = 1
+          ")
+      }
+
       # Submitted with no action whatsoever after 8 hours
       # - For use with PurgeStaleScoresJob
       scope :stale, -> {
