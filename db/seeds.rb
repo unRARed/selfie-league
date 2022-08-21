@@ -9,9 +9,13 @@ ActiveStorage::Current.
   url_options = { protocol: "https", host: "localhost:3000" }
 
 venues = []
-3.times{ venues << FactoryBot.create(:venue) }
+6.times{ venues << FactoryBot.create(:venue) }
 titles = []
-3.times{ titles << FactoryBot.create(:title) }
+6.times{ titles << FactoryBot.create(:title) }
+
+24.times{ FactoryBot.create :residency,
+  title: Title.all.sample, venue: Venue.all.sample
+}
 
 users = []
 FactoryBot.create :user, :admin
@@ -23,7 +27,7 @@ end
 
 # regular non-velma scores
 12.times do
-  FactoryBot.create(:score, :with_base64_evidence)
+  FactoryBot.create :score, :with_base64_evidence
 end
 
 velmas = []
@@ -32,19 +36,19 @@ velmas = []
 velmas.each do |velma|
   # velma-submitted scores
   12.times do
-    FactoryBot.create(:score, :with_base64_evidence, velma: velma)
+    FactoryBot.create :score, :with_base64_evidence, velma: velma
   end
 
   # velma-submitted scores associated with users
   users.sample(5).each do |user|
     3.times do
-      user.profile.scores.create FactoryBot.
+      user.profile.scores.create! FactoryBot.
         attributes_for(:score, :with_base64_evidence).
         merge(velma: velma)
-      user.profile.scores.create FactoryBot.
+      user.profile.scores.create! FactoryBot.
         attributes_for(:published_score, :with_base64_evidence).
         merge(velma: velma)
-      user.profile.scores.create FactoryBot.
+      user.profile.scores.create! FactoryBot.
         attributes_for(:arrived_score, :with_base64_evidence).
         merge(velma: velma)
     end
@@ -53,9 +57,9 @@ velmas.each do |velma|
   # add some more scores with random venues
   users.sample(5).each do |user|
     3.times do
-      user.profile.scores.create FactoryBot.
+      user.profile.scores.create! FactoryBot.
         attributes_for(:published_score, :with_base64_evidence).
-        merge(title: Title.all.sample)
+        merge(title: Title.all.sample, venue: Venue.all.sample)
     end
   end
 end

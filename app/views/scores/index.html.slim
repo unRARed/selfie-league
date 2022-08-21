@@ -7,7 +7,7 @@ h2 = @view_detail.heading
   - @scores.each do |score|
     = render partial: "scores/score",
       locals: { score: score,
-        path: method(@view_detail.path_helper).call(score) }
+        source_path: method(@view_detail.path_helper).call(score) }
 #more.pt3.u-centered
   - if @pagy.next
     = link_to "Load more",

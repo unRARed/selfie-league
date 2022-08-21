@@ -33,6 +33,7 @@ Rails.application.routes.draw do
 
     member do
       get :preview
+      get :status
       get :question
       get :claim
       patch :select

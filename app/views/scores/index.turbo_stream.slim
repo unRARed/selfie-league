@@ -2,7 +2,7 @@
   - @scores.each do |score|
     = render partial: "scores/score",
       locals: { score: score,
-        path: method(@view_detail.path_helper).call(score) }
+        source_path: method(@view_detail.path_helper).call(score) }
 = turbo_stream.update "more" do
   - if @pagy.next
     = link_to "Load more",

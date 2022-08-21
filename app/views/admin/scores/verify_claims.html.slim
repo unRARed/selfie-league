@@ -10,5 +10,5 @@
       - unless params[:static]
         = link_to " ",
           edit_score_path(@score,
-            params: { path: verify_claims_admin_score_path(@score) }),
+            params: { source_path: :verify_claims_admin_score_path }),
           class: "u-absolute-layer"

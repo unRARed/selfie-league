@@ -52,7 +52,7 @@ class Admin::ScoresController < AdminController
     @view_detail = ViewDetail.new(
       META.merge title: 'Curated Scores',
         heading: "Curated Scores",
-        path_helper: :score_path,
+        path_helper: :status_score_path,
         is_admin: true
     )
     @pagy, @scores = pagy_countless(Score.curated, items: 9)
@@ -113,18 +113,20 @@ class Admin::ScoresController < AdminController
     end
     @score.claims.destroy_all
 
-    flash[:success] =
+    flash.now[:success] =
       "Claim from #{claimee.profile.identifier} has been #{result}."
 
     respond_to do |format|
-      # format.turbo_stream
+      format.turbo_stream { render "admin/scores/destroy" }
       format.html {
         redirect_to claim_admin_scores_path(page: params[:page])
       }
-      format.json  { render :json => @score }
     end
   end
 
+  # Marks the score as "is_ignorable" - meaning this
+  #   score is a template for comparing other scores
+  #   to per the IgnoreScoresJob
   def ignore
     unless @score.is_submitted?
       raise ArgumentError, 'Cannot ignore that score.'
@@ -139,7 +141,6 @@ class Admin::ScoresController < AdminController
       format.html {
         redirect_to submitted_scores_path(page: params[:page])
       }
-      format.json  { render :json => @score }
     end
   end
 
@@ -153,7 +154,6 @@ class Admin::ScoresController < AdminController
       format.html {
         redirect_back fallback_location: curated_admin_scores_path
       }
-      format.json  { render :json => @score }
     end
   end
 

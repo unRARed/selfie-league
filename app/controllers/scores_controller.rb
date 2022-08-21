@@ -11,6 +11,7 @@ class ScoresController < ApplicationController
       :update,
       :show,
       :preview,
+      :status,
       :question,
       :claim,
       :verify_claims,
@@ -130,8 +131,8 @@ class ScoresController < ApplicationController
     @score.save!
 
     respond_to do |format|
-      format.turbo_stream
-      format.html { redirect_to @score }
+      # format.turbo_stream
+      # format.html { redirect_to @score }
       format.json  { render :json => @score }
     end
   end
@@ -165,7 +166,6 @@ class ScoresController < ApplicationController
     respond_to do |format|
       format.turbo_stream
       format.html { redirect_to @score }
-      format.json  { render :json => @score }
     end
   end
 
@@ -184,7 +184,6 @@ class ScoresController < ApplicationController
       format.html {
         redirect_to submitted_scores_path(page: params[:page])
       }
-      format.json  { render :json => @score }
     end
   end
 
@@ -197,9 +196,12 @@ class ScoresController < ApplicationController
     flash.now[:success] = "That score has been updated."
 
     respond_to do |format|
-      format.turbo_stream
+      format.turbo_stream {
+        if params[:source_path].present?
+          @view_detail.path_helper = params[:source_path].to_sym
+        end
+      }
       format.html { redirect_to @score }
-      format.json  { render :json => @score }
     end
   end
   ######################

@@ -5,8 +5,6 @@
     .c-score.c-score--show
       = render partial: "scores/show_metadata",
         locals: { score: @score }
-      = render partial: "scores/control_curation",
-        locals: { score: @score }
       - if user_signed_in?
         - unless params[:static]
           = link_to " ", edit_score_path(@score),

@@ -3,6 +3,6 @@ h2 = @view_detail.heading
 .o-flex-grid.o-flex-grid--space-evenly.u-centered
   - @scores.each do |score|
     = render partial: "scores/score",
-      locals: { score: score, path: score_path(score) }
+      locals: { score: score, source_path: score_path(score) }
 .pt3
   = paginate @scores, remote: true
