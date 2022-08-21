@@ -2,8 +2,14 @@ class Venue < ApplicationRecord
   before_validation :ensure_slug
 
   has_many :velmas
+
   has_many :scores
-  has_many :titles, through: :scores
+  # has_many :titles, through: :scores
+
+  has_many :residencies
+  has_many :titles,
+    through: :residencies,
+    class_name: "Title"
 
   validates :name, :slug,
     presence: true,

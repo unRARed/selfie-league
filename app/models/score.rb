@@ -2,11 +2,10 @@ class Score < ApplicationRecord
   include ScoreParts::Association
   include ScoreParts::Validation
   include ScoreParts::Scope
+  include ScoreParts::Hook
   include ActiveStorable
   include Engageable
   include Stampable
-
-  before_validation :init_from_velma
 
   # after_save_commit {
   #   # puts "time diff", (created_at - Time.current).abs.to_s
@@ -60,19 +59,5 @@ class Score < ApplicationRecord
 
   def is_curated?
     Score.curated.include? self
-  end
-
-private
-
-  def single_recognition_value
-    return unless initials.present? && long_name.present?
-    errors.add(:base, "Can only set one of initials or long name.")
-  end
-
-  def init_from_velma
-    return unless new_record?
-    return unless velma.present?
-    self.title = velma.title
-    self.venue = velma.venue
   end
 end

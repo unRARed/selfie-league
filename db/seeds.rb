@@ -13,10 +13,6 @@ venues = []
 titles = []
 6.times{ titles << FactoryBot.create(:title) }
 
-24.times{ FactoryBot.create :residency,
-  title: Title.all.sample, venue: Venue.all.sample
-}
-
 users = []
 FactoryBot.create :user, :admin
 12.times do
@@ -61,5 +57,13 @@ velmas.each do |velma|
         attributes_for(:published_score, :with_base64_evidence).
         merge(title: Title.all.sample, venue: Venue.all.sample)
     end
+  end
+end
+
+# Create 3 "residencies" of random titles at each venue
+# (instance of title at value)
+Venue.all.each do |venue|
+  Title.all.sample(3).each do |title|
+    FactoryBot.create :residency, title: title, venue: venue
   end
 end

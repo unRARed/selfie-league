@@ -43,8 +43,8 @@ class ScoresController < ApplicationController
     @pagy, @scores = pagy_countless(Score.champs, items: 9)
 
     respond_to do |format|
-      format.html
       format.turbo_stream
+      format.html
     end
   end
 

@@ -21,8 +21,6 @@ module ScoreParts
           scope: [ :title_id, :venue_id, :long_name ],
           message: 'has already been recorded for them on this Title'
         }, if: -> { value.present? }
-
-      validate :single_recognition_value
     end
   end
 end

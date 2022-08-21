@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_08_14_232211) do
+ActiveRecord::Schema[7.0].define(version: 2022_08_18_003401) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -63,6 +63,16 @@ ActiveRecord::Schema[7.0].define(version: 2022_08_14_232211) do
     t.string "username"
     t.integer "zipcode"
     t.index ["user_id"], name: "index_profiles_on_user_id"
+  end
+
+  create_table "residencies", force: :cascade do |t|
+    t.bigint "title_id", null: false
+    t.bigint "venue_id", null: false
+    t.boolean "is_current", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["title_id"], name: "index_residencies_on_title_id"
+    t.index ["venue_id"], name: "index_residencies_on_venue_id"
   end
 
   create_table "scores", force: :cascade do |t|
@@ -149,6 +159,8 @@ ActiveRecord::Schema[7.0].define(version: 2022_08_14_232211) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "engagements", "users"
+  add_foreign_key "residencies", "titles"
+  add_foreign_key "residencies", "venues"
   add_foreign_key "scores", "velmas"
   add_foreign_key "selfies", "users"
   add_foreign_key "velmas", "titles"

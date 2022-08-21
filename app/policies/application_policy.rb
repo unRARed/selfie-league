@@ -36,6 +36,11 @@ class ApplicationPolicy
     false
   end
 
+  def super_admin?
+    Rails.env.develoment? ||
+      user&.email == 'ryananthonyrichardson@gmail.com'
+  end
+
   class Scope
     def initialize(user, scope)
       @user = user

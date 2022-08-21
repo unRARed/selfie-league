@@ -1,20 +1,18 @@
-- if policy([:admin, Score]).arrived?
+- if policy([:admin, Score]).claims?
   .c-menu__item
-    = link_to "View Arrived",
-      arrived_admin_scores_path
+    = link_to "Approve/Deny Claims",
+      claim_admin_scores_path
 - if policy([:admin, Score]).curated?
   .c-menu__item
     = link_to "Publish Curated",
       curated_admin_scores_path
-- if policy([:admin, Score]).published?
+- if policy([:admin, Score]).super_admin?
+  .c-menu__item
+    = link_to "Arrived",
+      arrived_admin_scores_path
+  .c-menu__item
+    = link_to "Ignored",
+      ignored_admin_scores_path
   .c-menu__item
     = link_to "Published",
       published_admin_scores_path
-- if policy([:admin, Score]).ignored?
-  .c-menu__item
-    = link_to "View Ignored",
-      ignored_admin_scores_path
-- if policy([:admin, Score]).claims?
-  .c-menu__item
-    = link_to "View Pending Claims",
-      claim_admin_scores_path
