@@ -152,8 +152,8 @@ class ScoresController < ApplicationController
     @score.save!
 
     respond_to do |format|
-      # format.turbo_stream
-      # format.html { redirect_to @score }
+      format.turbo_stream
+      format.html { redirect_to @score }
       format.json  { render :json => @score }
     end
   end

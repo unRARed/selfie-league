@@ -2,7 +2,7 @@
   class: "animate__animated animate__fadeOut",
   data: { animate_out: "animate__fadeIn" }
   - cache(@score) do
-    .c-score
+    .c-score.c-score--claim
       = render partial: "scores/show_metadata",
         locals: { score: @score }
       = render partial: "scores/control_make_claim",

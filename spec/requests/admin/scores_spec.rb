@@ -37,15 +37,19 @@ RSpec.describe "Admin::Scores", type: :request do
 
     describe :curated do
       it "returns curated scores for admin approval" do
+        create :curated_score
+
         get curated_admin_scores_url
 
-        expect(response.body).to include "Curated Scores"
+        expect(response.body).to include "Publish Scores"
         expect(response).to have_http_status(:success)
       end
     end
 
     describe :published do
       it "returns published scores for admin eyes only" do
+        create :published_score
+
         get published_admin_scores_url
 
         expect(response.body).to include "Published Scores"

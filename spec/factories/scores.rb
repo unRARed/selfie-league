@@ -86,8 +86,15 @@ FactoryBot.define do
       velma
     end
 
+    factory :arrived_score do
+      is_processed { false }
+    end
     factory :submitted_score,
       traits: [ :with_blob_evidence ]
+    factory :selected_score,
+      traits: [
+        :selected, :with_blob_evidence
+      ]
     factory :curated_score,
       traits: [
         :selected, :stamped, :recorded, :with_blob_evidence
@@ -96,8 +103,5 @@ FactoryBot.define do
       traits: [
         :selected, :stamped, :recorded, :public, :with_blob_evidence
       ]
-    factory :arrived_score do
-      is_processed { false }
-    end
   end
 end

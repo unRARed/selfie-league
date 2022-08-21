@@ -5,10 +5,10 @@ RSpec.describe "Scores", type: :request do
 
   context :visitor_actions do
     describe :index do
-      it "returns global leaderboard" do
+      it "returns the highest score for each title" do
         get scores_url
 
-        expect(response.body).to include "Selfie League Leaderboard"
+        expect(response.body).to include "Highest Scores"
         expect(response).to have_http_status(:success)
       end
     end
@@ -62,23 +62,27 @@ RSpec.describe "Scores", type: :request do
       it "returns recently submitted scores for selection" do
         get submitted_scores_url
 
-        expect(response.body).to include "Recently Arrived Evidence"
+        expect(response.body).to include "New Evidence"
         expect(response).to have_http_status(:success)
       end
     end
 
     describe :selected do
       it "returns selected scores for curation" do
+        create :selected_score
+
         get selected_scores_url
 
-        expect(response.body).to include "Inspect Selected Evidence"
+        expect(response.body).to include "Process Evidence"
         expect(response).to have_http_status(:success)
       end
     end
 
     describe :questionable do
-      it "returns selected scores for inspection" do
-        get selected_scores_url
+      it "returns curated scores for vouching/disputing" do
+        create :curated_score
+
+        get questionable_scores_url
 
         expect(response.body).to include "Curate Scores"
         expect(response).to have_http_status(:success)
