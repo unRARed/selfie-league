@@ -50,8 +50,9 @@ class Admin::ScoresController < AdminController
   def curated
     authorize [:admin, Score]
     @view_detail = ViewDetail.new(
-      META.merge title: 'Curated Scores',
-        heading: "Curated Scores",
+      META.merge title: 'Publish Scores',
+        heading: "Publish Scores",
+        introduction: "Adjust and approve curated scores for publishing.",
         path_helper: :status_score_path,
         is_admin: true
     )
@@ -59,7 +60,17 @@ class Admin::ScoresController < AdminController
 
     respond_to do |format|
       format.turbo_stream { render "scores/index" }
-      format.html { render "scores/index" }
+      format.html {
+        if @scores.empty?
+          return redirect_to root_path,
+            flash: {
+              info: "No scores awaiting publishing right now. " \
+                "Check back later."
+            }
+        end
+
+        render "scores/index"
+      }
     end
   end
 
@@ -83,8 +94,8 @@ class Admin::ScoresController < AdminController
   def claims
     authorize [:admin, Score]
     @view_detail = ViewDetail.new(
-      META.merge title: 'Pending Claims',
-        heading: "Pending Claims",
+      META.merge title: 'Acknowledge Claims',
+        heading: "Acknowledge Claims",
         path_helper: :verify_claims_admin_score_path,
         is_admin: true
     )
@@ -92,7 +103,17 @@ class Admin::ScoresController < AdminController
 
     respond_to do |format|
       format.turbo_stream { render "scores/index" }
-      format.html { render "scores/index" }
+      format.html {
+        if @scores.empty?
+          return redirect_to root_path,
+            flash: {
+              info: "No pending claims to acknowledge right now. " \
+                "Check back later."
+            }
+        end
+
+        render "scores/index"
+      }
     end
   end
 

@@ -38,6 +38,7 @@ class ScoresController < ApplicationController
     @view_detail = ViewDetail.new(
       META.merge title: 'Highest Scores',
         heading: "Highest Scores",
+        introduction: "The highest scores on all the Titles across all eligible Venues.",
         path_helper: :score_path
     )
     @pagy, @scores = pagy_countless(Score.champs, items: 9)
@@ -69,7 +70,7 @@ class ScoresController < ApplicationController
     @view_detail = ViewDetail.new(
       META.merge title: 'Claimable Scores',
         heading: "Claimable Scores",
-        introduction: "Set a score on a qualified machine? Find it here and claim it!",
+        introduction: "Set a score on a qualified machine? Find it here and claim it!<br>Please only make a claim if you are confident the evidence is your own.",
         path_helper: :claim_score_path
     )
     @pagy, @scores = pagy_countless(Score.claimable, items: 9)
@@ -83,16 +84,26 @@ class ScoresController < ApplicationController
   def selected
     authorize Score
     @view_detail = ViewDetail.new(
-      META.merge title: 'Inspect Evidence',
-        heading: "Inspect Evidence",
-        introduction: "Inspect the attached evidence and update the score details to reflect.",
+      META.merge title: 'Process Evidence',
+        heading: "Process Evidence",
+        introduction: "Click to inspect evidence and update score details to reflect.",
         path_helper: :score_path
     )
     @pagy, @scores = pagy_countless(Score.selected, items: 9)
 
     respond_to do |format|
       format.turbo_stream { render :index } # POST
-      format.html { render :index }
+      format.html {
+        if @scores.empty?
+          return redirect_to submitted_scores_path,
+            flash: {
+              info: "No evidence selected for processing right now. " \
+                "Please select some first."
+            }
+        end
+
+        render :index
+      }
     end
   end
 
@@ -103,14 +114,24 @@ class ScoresController < ApplicationController
     @view_detail = ViewDetail.new(
       META.merge title: 'Curate Scores',
         heading: "Curate Scores",
-        introduction: "Should these scores be published?",
+        introduction: "Vouch for or dispute curated scores.",
         path_helper: :question_score_path
     )
     @pagy, @scores = pagy_countless(Score.curated, items: 9)
 
     respond_to do |format|
       format.turbo_stream { render :index } # POST
-      format.html { render :index }
+      format.html {
+        if @scores.empty?
+          return redirect_to selected_scores_path,
+            flash: {
+              info: "No processed evidence to vouch/dispute for right now. " \
+                "Please process some first."
+            }
+        end
+
+        render :index
+      }
     end
   end
 

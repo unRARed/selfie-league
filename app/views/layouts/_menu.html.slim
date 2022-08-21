@@ -15,12 +15,6 @@
         - Venue.joins(:scores).distinct.order(name: :asc).each do |venue|
           .c-menu__item = link_to venue.name,
             landing_pages_leaderboard_path(params: {venue_id: venue.id})
-    .c-menu__sub-menu
-      span.c-menu__item.c-menu__item--parent Games
-      .c-menu__group
-        - Title.joins(:scores).distinct.order(name: :asc).each do |title|
-          .c-menu__item = link_to title.name,
-            landing_pages_leaderboard_path(params: {title_id: title.id})
     - if user_signed_in?
       .c-menu__sub-menu
         span.c-menu__item.c-menu__item--parent Curate

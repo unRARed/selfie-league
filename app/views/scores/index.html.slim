@@ -2,7 +2,7 @@
   = @view_detail.html_title
 h2 = @view_detail.heading
 - if @view_detail.introduction
-  p.u-centered = @view_detail.introduction
+  p.u-centered == @view_detail.introduction
 #scores.o-flex-grid.o-flex-grid--space-evenly.u-centered
   - @scores.each do |score|
     = render partial: "scores/score",

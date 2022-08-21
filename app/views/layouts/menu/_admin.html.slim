@@ -1,10 +1,10 @@
 - if policy([:admin, Score]).claims?
   .c-menu__item
-    = link_to "Approve/Deny Claims",
+    = link_to "Acknowlege Claims",
       claim_admin_scores_path
 - if policy([:admin, Score]).curated?
   .c-menu__item
-    = link_to "Publish Curated",
+    = link_to "Publish Scores",
       curated_admin_scores_path
 - if policy([:admin, Score]).super_admin?
   .c-menu__item
