@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+if ! command -v foreman &> /dev/null
+then
+  echo "Installing foreman..."
+  gem install foreman
+fi
+
+RAILS_ENV=native_dev rails assets:precompile
+foreman start -f Procfile.native_dev

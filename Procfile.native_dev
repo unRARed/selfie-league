@@ -1,0 +1,2 @@
+tunnel: lt --local-https true --port 3000 --subdomain selfieleague --local-cert ./.ssl/localhost.crt --local-key ./.ssl/localhost.key --allow-invalid-cert
+web: RAILS_ENV=native_dev bundle exec puma -C config/puma.rb

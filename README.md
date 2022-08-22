@@ -20,6 +20,10 @@ DATA=$( base64 ./app/assets/images/evidence-example.jpg ) && echo \
 Development
 -----------
 
+### Tunnel to get around iOS self-signed Bullshit
+
+Run: `bin/native_dev`
+
 ### User accounts
 
     Email: user1@example.com # user2@, user3@, etc. (up to 12)
