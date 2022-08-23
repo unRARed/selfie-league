@@ -367,7 +367,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/hotwired/turbo-ios";
 			requirement = {
-				branch = "7.0.0-rc.5";
+				branch = "7.0.0-rc.7";
 				kind = branch;
 			};
 		};
