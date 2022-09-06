@@ -1,0 +1,100 @@
+h2 Register a Venue
+= form_for @venue, data: { turbo: false } do |form|
+  = render partial: "shared/model_errors",
+    locals: { record: @venue }
+  .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
+    .o-grid__cell.pb4 class="o-grid__cell--width-50"
+      .o-field
+        .c-label Name
+        p.mt0.mb2.u-text--quiet
+          | (example: Marks Pinball Pub)
+      = form.text_field :name,
+        class: "c-field c-field--required u-xlarge",
+        tabindex: 1
+      .o-field
+        .c-label Identifier
+        p.mt0.mb2.u-text--quiet
+          | (example: marks-pinball-pub)
+      = form.text_field :slug,
+        class: "c-field u-xlarge",
+        tabindex: 2
+      .o-grid.o-grid--wrap.o-grid--small-full.o-grid--medium-full.o-grid--large-fit.o-grid--no-gutter
+        .o-grid__cell.mt4 class="o-grid__cell--width-100"
+          .o-field
+            .c-label Street Address
+            p.mt0.mb2.u-text--quiet
+              | (example: 123 Some St.)
+          = form.number_field :street_address,
+            class: "c-field u-xlarge",
+            tabindex: 3
+        .o-grid__cell class="o-grid__cell--width-70"
+          .o-field
+            .c-label City
+          = form.text_field :city,
+            class: "c-field u-xlarge",
+            tabindex: 4
+        .o-grid__cell class="o-grid__cell--offset-5"
+          .o-field
+            .c-label State
+          = form.text_field :state,
+            class: "c-field u-xlarge",
+            pattern: "[A-Za-z]{2}",
+            tabindex: 5
+        .o-grid__cell class="o-grid__cell--width-30"
+          .o-field
+            .c-label Postal Code
+          = form.text_field :postal_code,
+            class: "c-field c-field--required u-xlarge",
+            placeholder: "99999",
+            tabindex: 6
+        .o-grid__cell class="o-grid__cell--offset-5"
+          .o-field
+            .c-label Phone
+          = form.text_field :phone,
+            class: "c-field c-field--required u-xlarge",
+            placeholder: "+1 (999) 999-9999",
+            tabindex: 7
+        .o-grid__cell class="o-grid__cell--width-100"
+          .o-field.mt4
+            .c-label Hours of Operation
+            p.mt0.mb2.u-text--quiet
+              | (example: Weekdays Tues-Sun 11am-10pm)
+          = form.text_field :hours_of_operation,
+            class: "c-field u-xlarge",
+            tabindex: 8
+        .o-grid__cell class="o-grid__cell--width-100"
+          .o-field
+            .c-label Website
+          = form.text_field :website,
+            class: "c-field u-xlarge",
+            tabindex: 9
+    .o-grid__cell class="o-grid__cell--offset-5"
+      .c-card.pb3
+        .c-card__item
+          h4 Ownership Information
+          p.mt0.mb2.u-text--quiet Please include the owners contact
+            information. We'll use this information to confirm
+            registration.
+          .o-field
+            .c-label Owner Name
+          = form.text_field :owner_name,
+            class: "c-field c-field--required u-xlarge",
+            placeholder: "John Doe",
+            tabindex: 10
+          .o-field
+            .c-label Owner Email
+          = form.email_field :owner_email,
+            autofocus: true, autocomplete: "email",
+            class: 'c-field c-field--required u-large',
+            placeholder: "jdoe@example.com",
+            tabindex: 11
+          .o-field
+            .c-label Owner Phone
+          = form.text_field :owner_phone,
+            class: 'c-field c-field--required u-large',
+            placeholder: "+1 (999) 999-9999",
+            tabindex: 12
+  .actions.u-centered
+    = form.button "Register venue",
+      class: "c-button c-button--green u-xlarge",
+      tabindex: 13

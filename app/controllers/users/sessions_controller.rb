@@ -10,13 +10,31 @@ class Users::SessionsController < Devise::SessionsController
   # end
 
   # POST /resource/sign_in
-  # def create
-  #   super
-  # end
+  def create
+    super do
+      flash.keep
+
+      respond_to do |format|
+        format.turbo_stream {
+          return redirect_to my_selfies_path,
+            status: :see_other, format: :html
+        }
+      end
+    end
+  end
 
   # DELETE /resource/sign_out
   # def destroy
   #   super
+  # end
+  # def destroy
+  #   super do
+  #     respond_to do |format|
+  #       format.turbo_stream {
+  #         return redirect_to my_selfies_path, status: :see_other
+  #       }
+  #     end
+  #   end
   # end
 
   # protected

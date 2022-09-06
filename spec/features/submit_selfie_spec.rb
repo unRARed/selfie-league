@@ -25,6 +25,8 @@ RSpec.feature "Submit Selfie", :type => :feature do
     sign_in user
     visit "/selfies/mine"
     page.find('.c-score--selfie').click
+
+    # TODO: flakey test - seed 27103
     page.find(".new_score")
     within(".new_score") do
       fill_in "Value", with: 8675309

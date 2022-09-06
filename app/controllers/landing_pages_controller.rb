@@ -3,6 +3,12 @@ class LandingPagesController < PublicController
     redirect_to scores_path
   end
 
+  def signed_in
+    respond_to do |format|
+      format.turbo_stream
+    end
+  end
+
   def how_it_works; end
 
   def suggest; end

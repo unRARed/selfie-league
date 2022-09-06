@@ -11,14 +11,14 @@ module ApplicationHelper
   end
 
   def is_turbo?
-    request.user_agent.include?("Turbo-")
+    request.user_agent&.include?("Turbo-")
   end
 
   def is_turbo_ios?
-    request.user_agent.include?("Turbo-iOS")
+    request.user_agent&.include?("Turbo-iOS")
   end
 
   def is_turbo_android?
-    request.user_agent.include?("Turbo-Android")
+    request.user_agent&.include?("Turbo-Android")
   end
 end

@@ -6,5 +6,5 @@ then
   gem install foreman
 fi
 
-RAILS_ENV=native_dev rails assets:precompile
+RAILS_ENV=native_dev rails assets:clobber assets:precompile
 foreman start -f Procfile.native_dev

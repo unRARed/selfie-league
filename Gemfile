@@ -52,7 +52,7 @@ gem 'active_storage_validations'
 # gem "rails_admin", "~> 3.0" - no propshaft support yet... =(
 
 # User authentication
-gem "devise", "~> 4.8"
+gem "devise"
 
 gem "inline_svg"
 

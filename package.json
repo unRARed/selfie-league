@@ -6,7 +6,7 @@
     "@blaze/atoms": "^12.1.0",
     "@blaze/css": "^10.0.4",
     "@hotwired/stimulus": "^3.0.1",
-    "@hotwired/turbo-rails": "^7.1.2",
+    "@hotwired/turbo-rails": "^7.2.0-beta.2",
     "@tabler/icons": "^1.71.0",
     "animate.css": "^4.1.1",
     "esbuild": "^0.14.39",

@@ -80,12 +80,14 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :venues, path: 'at', only: [:show]
+  # only admins can destroy venues
+  resources :venues, except: [:destroy]
 
   namespace :landing_pages, path: '/' do
     get "how-it-works", to: "how_it_works"
     get "suggest"
     get "leaderboard"
+    get "signed-in", to: "signed_in"
 
     # dev-only
     get "ui"

@@ -6,4 +6,5 @@ then
   gem install foreman
 fi
 
+rails assets:clobber
 foreman start -f Procfile.dev

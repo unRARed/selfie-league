@@ -27,6 +27,9 @@ module CurrentHighScore
     #   'Cache-Control' => 'public, max-age=31536000'
     # }
 
+    config.active_record.yaml_column_permitted_classes =
+      [ActiveSupport::HashWithIndifferentAccess]
+
     config.force_ssl = true
 
     config.exceptions_app = self.routes

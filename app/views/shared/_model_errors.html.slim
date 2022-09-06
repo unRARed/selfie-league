@@ -3,5 +3,6 @@
     class="c-alert--alert c-alert--model-errors"
     role="alert"
   )
-    - record.errors.full_messages.each do |error|
-      p = error
+    strong> Please fix content in form data:
+    br
+    = record.errors.full_messages.to_sentence + "."
