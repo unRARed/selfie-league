@@ -13,6 +13,15 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # def create
   #   super
   # end
+  # def create
+  #   super do
+  #     respond_to do |format|
+  #       format.turbo_stream {
+  #         return redirect_to root_path, status: :see_other
+  #       }
+  #     end
+  #   end
+  # end
 
   # GET /resource/edit
   # def edit

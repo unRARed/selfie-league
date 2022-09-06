@@ -53,6 +53,12 @@ gem 'active_storage_validations'
 
 # User authentication
 gem "devise"
+# gem "devise",
+#   git: "https://github.com/ghiculescu/devise.git",
+#   branch: "error-code-422"
+
+# gem "devise", github: "ghiculescu/devise", branch: "error-code-422" # https://github.com/heartcombo/devise/pull/5340 not yet merged
+# gem "responders", github: "heartcombo/responders" # https://github.com/heartcombo/responders/pull/223 not yet released
 
 gem "inline_svg"
 
@@ -117,10 +123,7 @@ group :test do
   gem 'pundit-matchers'
 end
 
-group :development do
-  # Use console on exceptions pages [https://github.com/rails/web-console]
-  gem "web-console"
-
+group :development, :native_dev do
   # Add speed badges [https://github.com/MiniProfiler/rack-mini-profiler]
   # gem "rack-mini-profiler"
 
@@ -128,4 +131,9 @@ group :development do
   # gem "spring"
 
   gem "letter_opener"
+end
+
+group :development do
+  # Use console on exceptions pages [https://github.com/rails/web-console]
+  gem "web-console"
 end

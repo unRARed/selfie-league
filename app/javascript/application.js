@@ -2,6 +2,9 @@
 import { Turbo } from "@hotwired/turbo-rails"
 window.Turbo = Turbo;
 import "./controllers"
+// import "trix"
+// import "@rails/actiontext"
+
 
 // Libraries
 // import "@blaze/atoms/dist"
@@ -15,3 +18,17 @@ import "./modules/animation.js"
 import "./modules/scroller.js"
 import "./modules/mobile-menu.js"
 import "./modules/capture_photo.js"
+
+// TODO: Fix when devise fixed for Turbo
+window.goHome = function () {
+  // the failures/errors work fine, just not the success paths
+  setTimeout(function () {
+    if (document.querySelector("#toast_flash").innerHTML.length === 0) {
+      location.href = "/";
+    }
+  }, 750);
+};
+
+// window.addEventListener("turbo:submit-end", (submitEvent) => {
+//   window.e = submitEvent;
+// });

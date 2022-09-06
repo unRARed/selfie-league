@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/faker-ruby/faker.git
-  revision: f54db334a271b22121e54de77a3a231b5f3c4ca9
+  revision: a89b54cfd5426b4e25f9eee0554e21034165a1d5
   branch: master
   specs:
     faker (2.23.0)
