@@ -52,13 +52,13 @@ gem 'active_storage_validations'
 # gem "rails_admin", "~> 3.0" - no propshaft support yet... =(
 
 # User authentication
-gem "devise"
+gem "devise",
+  git: "https://github.com/heartcombo/devise.git", branch: "main"
+# gem "devise", github: "ghiculescu/devise", branch: "error-code-422" # https://github.com/heartcombo/devise/pull/5340 not yet merged
+# gem "responders", github: "heartcombo/responders" # https://github.com/heartcombo/responders/pull/223 not yet released
 # gem "devise",
 #   git: "https://github.com/ghiculescu/devise.git",
 #   branch: "error-code-422"
-
-# gem "devise", github: "ghiculescu/devise", branch: "error-code-422" # https://github.com/heartcombo/devise/pull/5340 not yet merged
-# gem "responders", github: "heartcombo/responders" # https://github.com/heartcombo/responders/pull/223 not yet released
 
 gem "inline_svg"
 

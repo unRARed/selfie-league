@@ -11,15 +11,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource
   # def create
-  #   super
-  # end
-  # def create
   #   super do
-  #     respond_to do |format|
-  #       format.turbo_stream {
-  #         return redirect_to root_path, status: :see_other
-  #       }
-  #     end
+  #     return redirect_to landing_pages_how_it_works_path,
+  #       status: :see_other
   #   end
   # end
 

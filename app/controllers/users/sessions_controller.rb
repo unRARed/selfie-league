@@ -9,15 +9,12 @@ class Users::SessionsController < Devise::SessionsController
   # end
 
   # POST /resource/sign_in
-  def create
-    super do
-      respond_to do |format|
-        format.turbo_stream {
-          return redirect_to root_path, status: :see_other
-        }
-      end
-    end
-  end
+  # def create
+  #   super do
+  #     return redirect_to landing_pages_how_it_works_path,
+  #       status: :see_other
+  #   end
+  # end
   #   super do
   #     flash.keep
 
@@ -31,18 +28,18 @@ class Users::SessionsController < Devise::SessionsController
   # end
 
   # DELETE /resource/sign_out
-  def destroy
-    super do
-      # Turbo requires redirects be :see_other (303);
-      # so override Devise default (302)
-      respond_to do |format|
-        format.turbo_stream {
-          return redirect_to after_sign_out_path_for(resource_name),
-            status: :see_other
-        }
-      end
-    end
-  end
+  # def destroy
+  #   super do
+  #     # Turbo requires redirects be :see_other (303);
+  #     # so override Devise default (302)
+  #     respond_to do |format|
+  #       format.turbo_stream {
+  #         return redirect_to after_sign_out_path_for(resource_name),
+  #           status: :see_other
+  #       }
+  #     end
+  #   end
+  # end
   # def destroy
   #   super
   # end

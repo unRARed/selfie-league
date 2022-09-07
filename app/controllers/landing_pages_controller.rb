@@ -1,7 +1,8 @@
 class LandingPagesController < PublicController
-  def index
-    redirect_to scores_path
-  end
+  # HOMEPAGE
+  # NOTE: Cannot redirect from here as this is landing
+  #       from the devise sign up / login
+  def index; end
 
   def signed_in
     respond_to do |format|

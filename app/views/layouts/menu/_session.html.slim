@@ -10,13 +10,9 @@
     .c-menu__item
       = link_to "My Selfies", my_selfies_path
   .c-menu__item
-    - # TODO: Fix when devise fixed for Turbo
-    - # button_to NSURLErrorDomain error-999
-    - # link_to opens externally in mobile Safari
-    = button_to "Log out",
+    = link_to "Log out",
       destroy_user_session_url,
-      data: { turbo_method: :delete, turbo_frame: "_top" },
-      onClick: "goHome()"
+      data: { turbo_method: :get }
 - else
   .c-menu__item
     = link_to "Log in", new_session_path(:user)
