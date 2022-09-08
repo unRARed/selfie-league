@@ -1,40 +1,39 @@
-- unless is_turbo?
-  .c-menu.c-menu--desktop
-    .c-menu__mobile-banner Selfie League
-    .c-menu__group
-      .c-menu__item.c-menu__item--acronym SL
-      .c-menu__item.c-menu__item--logo
-        = link_to root_path
-          = image_tag asset_path("e.png"), height: 40
+.c-menu.c-menu--desktop
+  .c-menu__mobile-banner Selfie League
+  .c-menu__group
+    .c-menu__item.c-menu__item--acronym SL
+    .c-menu__item.c-menu__item--logo
+      = link_to root_path
+        = image_tag asset_path("e.png"), height: 40
+    .c-menu__sub-menu
+      span.c-menu__item.c-menu__item--parent Selfie League
+      .c-menu__group
+        = render partial: "layouts/menu/global"
+    .c-menu__sub-menu
+      span.c-menu__item.c-menu__item--parent Places
+      .c-menu__group
+        - Venue.joins(:scores).distinct.order(name: :asc).each do |venue|
+          .c-menu__item = link_to venue.name,
+            landing_pages_leaderboard_path(params: {venue_id: venue.id})
+    - if user_signed_in?
       .c-menu__sub-menu
-        span.c-menu__item.c-menu__item--parent Selfie League
+        span.c-menu__item.c-menu__item--parent Curate
         .c-menu__group
-          = render partial: "layouts/menu/global"
+          = render partial: "layouts/menu/curation"
+    - if policy([:admin, Score]).curated?
+      .c-menu__sub-menu.c-menu__sub-menu--admin
+        span.c-menu__item.c-menu__item--parent Admin
+        .c-menu__group
+          = render partial: "layouts/menu/admin"
+  .c-menu__group.c-menu__group--right
+    - if user_signed_in?
       .c-menu__sub-menu
-        span.c-menu__item.c-menu__item--parent Places
+        span.c-menu__item.c-menu__item--parent My Account
         .c-menu__group
-          - Venue.joins(:scores).distinct.order(name: :asc).each do |venue|
-            .c-menu__item = link_to venue.name,
-              landing_pages_leaderboard_path(params: {venue_id: venue.id})
-      - if user_signed_in?
-        .c-menu__sub-menu
-          span.c-menu__item.c-menu__item--parent Curate
-          .c-menu__group
-            = render partial: "layouts/menu/curation"
-      - if policy([:admin, Score]).curated?
-        .c-menu__sub-menu.c-menu__sub-menu--admin
-          span.c-menu__item.c-menu__item--parent Admin
-          .c-menu__group
-            = render partial: "layouts/menu/admin"
-    .c-menu__group.c-menu__group--right
-      - if user_signed_in?
-        .c-menu__sub-menu
-          span.c-menu__item.c-menu__item--parent My Account
-          .c-menu__group
-            = render partial: "layouts/menu/session"
-      - else
-        .c-menu__item
-          = link_to "Log in", new_session_path(:user)
+          = render partial: "layouts/menu/session"
+    - else
+      .c-menu__item
+        = link_to "Log in", new_session_path(:user)
 
 .c-menu.c-menu--mobile
   .c-menu__group
@@ -50,9 +49,7 @@
       .c-menu__icon = inline_svg_tag("map.svg")
       div Locations
     .c-menu__sub-menu
-      - Venue.joins(:scores).distinct.order(name: :asc).each do |venue|
-        .c-menu__item = link_to venue.name,
-          landing_pages_leaderboard_path(params: {venue_id: venue.id})
+      = render partial: "layouts/menu/locations"
   .c-menu__group
     .c-menu__item.c-menu__item--parent
       .c-menu__icon = inline_svg_tag("antenna-bars-4.svg")

@@ -101,7 +101,7 @@ class TurboController: UINavigationController {
         if (tabBar.items!.count > 0) {
             tabBar.frame = CGRect(x: 0, y: self.view.frame.height - self.view.safeAreaInsets.bottom + 49.0, width: self.view.frame.width, height: 49)
             tabBar.isHidden = false
-            tabBar.layer.zPosition = 0
+            tabBar.layer.zPosition = 1
         }
         else {
             tabBar.frame = CGRect(x: 0, y: self.view.frame.height, width: self.view.frame.width, height: 0)
@@ -164,7 +164,7 @@ class TurboController: UINavigationController {
     }
 
     func loadSettings() -> Dictionary<String, AnyObject> {
-        let url = turboUrl("/turbo.json")
+        let url = turboUrl("/turbo/ios.json")
         let text: String = URLSession.shared.fetchData(url)
         if let json = stringToDictionary(text: text) {
             return (json["settings"] as? Dictionary<String, AnyObject>)!
@@ -197,7 +197,7 @@ class TurboController: UINavigationController {
     }
 
     private lazy var pathConfiguration = PathConfiguration(sources: [
-        .server(turboUrl("/turbo.json")),
+        .server(turboUrl("/turbo/ios.json")),
         .file(Bundle.main.url(forResource: "Turbo", withExtension: "json")!)
     ])
 

@@ -18,6 +18,9 @@ import "./modules/scroller.js"
 import "./modules/mobile-menu.js"
 import "./modules/capture_photo.js"
 
+import Bridge from "./turbo_bridge.js";
+window.bridge = Bridge;
+
 // TODO: Fix when devise fixed for Turbo
 window.goHome = function () {
   // the failures/errors work fine, just not the success paths

@@ -1,0 +1,59 @@
+# These are the settings for turbo-ios
+default: &default
+  settings:
+    navbar:
+      background: "#2A2A2A"
+      foreground: "#F976B9"
+    tabbar:
+      background: "#2A2A2A"
+      selected: "#FF78BD"
+      unselected: "#F976B9"
+    tabs:
+    - title: Selfie League
+      script: window.bridge.showMenu("global");
+      icon_ios: house
+      protected: false
+    - title: Locations
+      script: window.bridge.showMenu("locations");
+      icon_ios: text.badge.star
+      protected: true
+    - title: Snap Selfie
+      visit: "/selfies/new"
+      icon_ios: camera
+      protected: true
+    - title: My Account
+      script: window.bridge.showMenu("session");
+      icon_ios: person
+      protected: true
+    buttons:
+    - path: "/"
+      side: left
+      icon_ios: line.horizontal.3
+      script: window.bridge.showMenu("global");
+      protected: false
+    #- path: "/"
+    #  side: right
+    #  title: Add
+    #  visit: "/posts/new"
+    #  protected: true
+  rules:
+  - patterns:
+    - "/selfies/new$"
+    - "/edit$"
+    properties:
+      presentation: modal
+  - patterns:
+    - "/users/sign_in"
+    properties:
+      presentation: modal
+  - patterns:
+    - "/users/sign_out"
+    properties:
+      presentation: replace
+
+development:
+  <<: *default
+native_dev:
+  <<: *default
+production:
+  <<: *default

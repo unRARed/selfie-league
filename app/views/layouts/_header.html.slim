@@ -5,4 +5,8 @@
         class="o-grid o-grid--wrap o-grid--small-full \
           o-grid--medium-full.o-grid--large-fit"
       )
-        .o-grid__cell = render partial: "layouts/menu"
+        .o-grid__cell
+          = render partial: "layouts/turbo_menu"
+          - if is_turbo?
+          - else
+            = render partial: "layouts/menu"

@@ -1,0 +1,3 @@
+- Venue.joins(:scores).distinct.order(name: :asc).each do |venue|
+  .c-menu__item = link_to venue.name,
+    landing_pages_leaderboard_path(params: {venue_id: venue.id})

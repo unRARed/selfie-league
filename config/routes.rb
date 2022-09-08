@@ -8,9 +8,10 @@ Rails.application.routes.draw do
     get 'typography', to: "landing_pages#typography"
   end
 
-  # for native apps to read config from backend
-  get 'turbo', to: "turbo#index", as: :turbo
-
+  scope :turbo do
+    # for iOS app to read config from Rails server
+    get 'ios', to: "turbo#ios"
+  end
   devise_for :users, controllers: {
     sessions: 'users/sessions'
   }

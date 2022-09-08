@@ -58,7 +58,8 @@ module CurrentHighScore
     config.middleware.insert_before 0, Rack::Cors do
       allow do
         origins ["https://selfieleague.com"]
-        resource '/assets/*', headers: :any, methods: [:get, :post, :options]
+        resource '/assets/*',
+          headers: :any, methods: [:get, :post, :options]
       end
     end
 
@@ -73,5 +74,9 @@ module CurrentHighScore
         view_specs:       false,
         routing_specs:    false
     end
+
+    config.ios = config_for(:ios)
+    # for the auto-reloading hack
+    config.eager_load_paths << Rails.root.join("config/ios.yml")
   end
 end

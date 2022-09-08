@@ -107,9 +107,6 @@ group :development, :test do
   end
 
   gem 'faker', :git => 'https://github.com/faker-ruby/faker.git', :branch => 'master'
-
-  # byebug and binding.pry benefits
-  gem 'pry-byebug'
 end
 
 group :test do
@@ -123,13 +120,12 @@ group :test do
   gem 'pundit-matchers'
 end
 
+group :development, :native_dev, :test do
+  # byebug and binding.pry benefits
+  gem 'pry-byebug'
+end
+
 group :development, :native_dev do
-  # Add speed badges [https://github.com/MiniProfiler/rack-mini-profiler]
-  # gem "rack-mini-profiler"
-
-  # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
-  # gem "spring"
-
   gem "letter_opener"
 end
 

@@ -1,0 +1,13 @@
+.c-menu.c-menu--turbo
+  .c-menu__sub-menu#turbo-menu--global
+    = render partial: "layouts/menu/global"
+  .c-menu__sub-menu#turbo-menu--locations
+    = render partial: "layouts/menu/locations"
+  - if user_signed_in?
+    .c-menu__sub-menu#turbo-menu--curation
+      = render partial: "layouts/menu/curation"
+    .c-menu__sub-menu#turbo-menu--session
+      = render partial: "layouts/menu/session"
+    - if current_user.is_admin?
+      .c-menu__sub-menu#turbo-menu--admin
+        = render partial: "layouts/menu/admin"
