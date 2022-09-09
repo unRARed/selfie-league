@@ -10,20 +10,18 @@ default: &default
       unselected: "#F976B9"
     tabs:
     - title: Selfie League
-      script: window.bridge.showMenu("global");
+      visit: "/scores"
       icon_ios: house
       protected: false
-    - title: Locations
-      script: window.bridge.showMenu("locations");
+    - title: Leaderboard
+      visit: "/leaderboard"
       icon_ios: text.badge.star
-      protected: true
+      # make this protected before shipping since
+      # location should be based on vicinity to user zip
+      protected: false
     - title: Snap Selfie
       visit: "/selfies/new"
       icon_ios: camera
-      protected: true
-    - title: My Account
-      script: window.bridge.showMenu("session");
-      icon_ios: person
       protected: true
     buttons:
     - path: "/"
@@ -31,17 +29,18 @@ default: &default
       icon_ios: line.horizontal.3
       script: window.bridge.showMenu("global");
       protected: false
-    #- path: "/"
-    #  side: right
-    #  title: Add
-    #  visit: "/posts/new"
-    #  protected: true
+    - path: "/"
+      side: right
+      title: My Account
+      icon_ios: line.horizontal.3
+      script: window.bridge.showMenu("session");
+      protected: true
   rules:
   - patterns:
     - "/selfies/new$"
-    - "/edit$"
+    - "/"
     properties:
-      presentation: modal
+      presentation: replace
   - patterns:
     - "/users/sign_in"
     properties:

@@ -26,7 +26,6 @@ window.addEventListener('turbo:load', (loadEvent) => {
       // Show the content for the group clicked on
       let subMenu = group.querySelectorAll(".c-menu__sub-menu")[0];
       subMenu.style.display = "block";
-      subMenu.style.transform = "translateX(x)";
       subMenu.animate(
         [
           {

@@ -92,8 +92,24 @@
     display: none
     z-index: 2 !important
   &.c-menu--turbo
+    transform: translateX(-500px)
+    height: 100%
+    width: 40%
+    position: fixed
+    z-index: 1
+    background-image: $dark-pixel
+    padding-left: 16px
+    padding-right: 16px
     .c-menu__sub-menu
+      position: absolute
+      top: 0
+      padding-top: 16px
       display: none
+    .c-menu__close-button
+      font-size: 36px
+      position: absolute
+      top: 0
+      right: 3%
   .c-menu__mobile-banner
     display: none
 
