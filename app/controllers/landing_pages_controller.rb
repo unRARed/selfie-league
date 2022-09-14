@@ -4,6 +4,13 @@ class LandingPagesController < PublicController
   #       from the devise sign up / login
   def index; end
 
+  def stamp
+    redirect_to root_path, flash: {
+      success: "Thanks for scanning our QR code! " \
+        "Create an account today to start recording your best scores."
+    }
+  end
+
   def signed_in
     respond_to do |format|
       format.turbo_stream

@@ -3,5 +3,5 @@
     class="o-grid__cell--width-50@medium o-grid__cell--offset-25@medium"
   )
     = inline_svg_tag("selfie-league-logo.svg")
-
-h3 = link_to "Log in", new_session_path(:user)
+- if is_turbo?
+  h3 = link_to "Log in", new_session_path(:user)

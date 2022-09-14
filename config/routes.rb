@@ -4,6 +4,8 @@ Rails.application.routes.draw do
 
   root to: "landing_pages#index"
 
+  get "stamp", to: "landing_pages#stamp"
+
   if Rails.env.development?
     get 'typography', to: "landing_pages#typography"
   end
