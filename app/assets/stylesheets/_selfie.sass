@@ -1,5 +1,12 @@
 .c-selfie
+  position: relative
   margin-bottom: 12px
+  &.c-selfie--editable
+    &:before
+      content: "Touch to Edit"
+      position: absolute
+      bottom: 0
+      right: 0
   .c-selfie__item
     &.c-selfie__item--photo
       img

@@ -2,7 +2,7 @@
   class: "animate__animated animate__fadeOut",
   data: { animate_out: "animate__fadeIn" }
   - cache(@selfie) do
-    .c-score.c-score--selfie class="#{'c-score--selfie-submitted' if @selfie.is_submitted?}"
+    .c-score.c-score--selfie class="#{'c-score--selfie-editable' unless @selfie.is_submitted?}"
       - if @selfie.photo.attached?
         .c-score__item.c-score__item--background
           = image_tag cdn_image_url(@selfie.photo_thumb(400)),
@@ -10,5 +10,3 @@
       - unless params[:static] || @selfie.is_submitted?
         = link_to " ", edit_selfie_path(@selfie),
           class: "u-absolute-layer"
-    - if @selfie.is_submitted?
-      .c-score__item Submitted for Publication

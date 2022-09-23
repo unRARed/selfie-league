@@ -4,3 +4,33 @@
       &.c-score__item--background
         &:before
           display: none
+    &:before
+      opacity: 0.8
+      content: "Submitted"
+      background-color: $green
+      position: absolute
+      top: 75%
+      left: 70%
+      padding: 16px 150px 300px
+      transform: rotate(-45deg)
+      text-align: center
+      white-space: pre
+      min-width: 100px
+  &.c-score--selfie-editable
+    opacity: 0.7
+    &:before
+      content: "Touch to Edit \A and Submit"
+      background-color: $blue
+      background-image: $darker-pixel
+      padding: 16px 200px 400px
+      top: 65%
+      left: 60%
+    &:hover
+      opacity: 1
+
+// @media screen and (max-width: 768px)
+//   .c-score
+//     &.c-score--selfie
+//       &:before
+//         bottom: 0
+//         right: -35%
