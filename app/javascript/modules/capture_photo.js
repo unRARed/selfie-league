@@ -27,6 +27,7 @@ window.document.addEventListener('turbo:load', () => {
   let mediaStream;
   let device;
   let isSnapped = false;
+  let count = 3;
 
   const canvas = cam.querySelector('canvas');
   const img = cam.querySelector('img');
@@ -36,8 +37,11 @@ window.document.addEventListener('turbo:load', () => {
   const fitButton = cam.querySelector('#fitCamera');
   const submitButton = cam.querySelector('#submitSelfie');
   const form = cam.querySelector('form');
+  const notice = cam.querySelector('.c-camera__notice');
+  const countIndicator = cam.
+    querySelector(".c-camera__ctrl__button--count-down");
 
-  snapButton.onclick = grabFrame;
+  snapButton.onclick = countDown;
   getStream;
 
   // Get a list of available media input (and output) devices
@@ -55,6 +59,23 @@ window.document.addEventListener('turbo:load', () => {
   //     console.log('enumerateDevices() error: ', error);
   //   })
   //   .then(getStream);
+
+  function countDown() {
+    console.log("countDown called");
+    console.log(count);
+    if (count < 1) {
+      count = 3;
+      countIndicator.classList.add("u-hidden");
+      return grabFrame();
+    }
+
+    countIndicator.classList.remove("u-hidden");
+    countIndicator.innerText = count;
+    setTimeout(function () {
+      count -= 1;
+      countDown();
+    }, 1000)
+  }
 
   // From the list of media devices available, get a video
   // stream from the default camera source.
@@ -132,6 +153,7 @@ window.document.addEventListener('turbo:load', () => {
       canvas.classList.remove('u-hidden');
       submitButton.classList.remove('u-hidden');
       retakeButton.classList.remove('u-hidden');
+      notice.classList.remove("u-hidden");
 
       video.classList.add('u-hidden');
       fitButton.classList.add('u-hidden');
@@ -144,6 +166,7 @@ window.document.addEventListener('turbo:load', () => {
       fitButton.classList.remove('u-hidden');
       snapButton.classList.remove('u-hidden');
 
+      notice.classList.add("u-hidden");
       canvas.classList.add('u-hidden');
       submitButton.classList.add('u-hidden');
       retakeButton.classList.add('u-hidden');

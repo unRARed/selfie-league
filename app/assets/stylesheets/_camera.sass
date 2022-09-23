@@ -10,6 +10,12 @@
     display: block
     margin: 0 auto
 
+  .c-camera__notice
+    background-image: $darker-pixel
+    padding: 8px
+    width: 100%
+    opacity: 0.4
+    text-align: center
   .c-camera__ctrl
     // background-color: #333
     width: 100%
@@ -26,6 +32,9 @@
       background-color: white !important
       display: inline-block
       vertical-align: middle
+      &.c-camera__ctrl__button--count-down
+        font-size: 44px
+        color: $pink
       + .c-camera__ctrl__button
         margin-left: 12px
       &:hover
@@ -48,6 +57,7 @@
       &.c-camera__ctrl__button--secondary
         background-color: transparent !important
         border: 4px solid white
+        opacity: 0.4
         color: white !important
         &:hover
           border-color: darken($pink, 30%) !important
@@ -64,10 +74,20 @@
 @media screen and (max-width: 48em)
   .c-camera
     min-height: 100%
+    // .c-camera__notice
+    //   position: fixed
+    //   bottom: 75px
+    //   left: 0
+    //   z-index: 1
     .c-camera__ctrl
       position: fixed
-      bottom: 75px
-      left: 0
+      top: 82px
+      right: 0
+      width: 25%
+      .c-camera__ctrl__button
+        + .c-camera__ctrl__button
+          margin-left: unset
+          margin-top: 8px
     .c-camera__video
       // width: 100%
       height: 90vh

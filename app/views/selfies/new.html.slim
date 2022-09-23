@@ -1,28 +1,34 @@
 - content_for :main_modifier do
   | c-layout-main--only-portrait
-h2 Snap a Selfie
-.c-camera
-  canvas.u-hidden.c-camera__canvas
-  /* img.c-camera__preview */
-  <video autoplay playsinline class="u-hidden c-camera__video">
-    Loading
-  </video>
-  .c-camera__ctrl
-    button#snapPhoto(
-      class="c-camera__ctrl__button c-camera__ctrl__button--snap u-hidden"
-    ) Snap
-    button#fitCamera(
-      class="c-camera__ctrl__button c-camera__ctrl__button--secondary"
-    )
-      .c-camera__icon.c-camera__icon--zoom-in.u-hidden
-        = inline_svg_tag("zoom-in.svg")
-      .c-camera__icon.c-camera__icon--zoom-out
-        = inline_svg_tag("zoom-out.svg")
-    button#submitSelfie class="c-camera__ctrl__button u-hidden" Submit
-    button#retakePhoto(
-      class="c-camera__ctrl__button c-camera__ctrl__button--secondary \
-      u-hidden"
-    ) Retry
-
+- if is_turbo?
   = form_with model: @selfie do |form|
-    = form.hidden_field :photo
+    = form.file_field :photo
+- else
+  .c-camera
+    canvas.u-hidden.c-camera__canvas
+    /* img.c-camera__preview */
+    <video autoplay playsinline class="u-hidden c-camera__video">
+      Loading
+    </video>
+    .c-camera__notice.u-hidden
+      ' Ensure your score is visible and legible in the shot.
+    .c-camera__ctrl
+      button#fitCamera(
+        class="c-camera__ctrl__button c-camera__ctrl__button--secondary"
+      )
+        .c-camera__icon.c-camera__icon--zoom-in.u-hidden
+          = inline_svg_tag("zoom-in.svg")
+        .c-camera__icon.c-camera__icon--zoom-out
+          = inline_svg_tag("zoom-out.svg")
+      button#snapPhoto(
+        class="c-camera__ctrl__button c-camera__ctrl__button--snap u-hidden"
+      ) Snap
+      button#submitSelfie class="c-camera__ctrl__button u-hidden" Submit
+      button#retakePhoto(
+        class="c-camera__ctrl__button c-camera__ctrl__button--secondary \
+        u-hidden"
+      ) Retry
+      .c-camera__ctrl__button.c-camera__ctrl__button--count-down.u-hidden
+
+    = form_with model: @selfie do |form|
+      = form.hidden_field :photo
