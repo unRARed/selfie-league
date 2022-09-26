@@ -23,7 +23,7 @@
               class: "c-label"
             = form.text_field :value, class: "c-field u-xlarge",
               placeholder: "Enter score..."
-    = render partial: "scores/residency_fields", locals: { score: score }
+    = render partial: "scores/residency_fields", locals: { form: form }
     .c-score__item--control.mt4
       .c-score__control-actions
         = form.button nil, class: "c-button c-button--green"
