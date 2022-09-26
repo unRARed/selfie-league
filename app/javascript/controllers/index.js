@@ -2,7 +2,15 @@
 // Run that command whenever you add a new controller or create them with
 // ./bin/rails generate stimulus controllerName
 
+import { Application } from "@hotwired/stimulus"
+// import { definitionsFromContext } from "@hotwired/stimulus/webpack-helpers"
+
+// const application = Application.start()
+// const context = require.context("controllers", true, /_controller\.(js|ts)$/)
+// application.load(definitionsFromContext(context))
 import { application } from "./application"
 
 import HelloController from "./hello_controller"
+import SelectController from "./select_controller"
 application.register("hello", HelloController)
+application.register("select", SelectController)

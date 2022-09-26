@@ -84,7 +84,11 @@ Rails.application.routes.draw do
   end
 
   # only admins can destroy venues
-  resources :venues, except: [:destroy]
+  resources :venues, except: [:destroy] do
+    collection do
+      get :titles
+    end
+  end
 
   namespace :landing_pages, path: '/' do
     get "how-it-works", to: "how_it_works"
