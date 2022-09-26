@@ -29,27 +29,7 @@
               maxlength: score.is_title_long? ? 10 : 3,
               class: "c-field u-xlarge",
               placeholder: score.is_title_long? ? "YOURNAME" : "YOU"
-    .c-score__item.c-score__item--venue
-      .c-label Venue
-      = form.select :venue_id,
-        options_for_select(Venue.all.\
-          collect{|v| [v.name, v.id]}, selected: score.venue_id),
-        { prompt: " - Select Venue - "  },
-        class: "c-field u-xlarge"
-    .c-score__item.c-score__item--title
-      .c-label Title
-      - if score.venue.present?
-        = form.select :title_id,
-          options_for_select(Title.at_venue(score.venue).\
-            collect{|t| [t.name, t.id]}, selected: score.title_id),
-          { prompt: " - Select Title - "  },
-          class: "c-field u-xlarge"
-      - else
-        = form.select :title_id,
-          options_for_select(Title.all.\
-            collect{|t| [t.name, t.id]}, selected: score.title_id),
-          { prompt: " - Select Title - "  },
-          class: "c-field u-xlarge"
+    = render partial: "scores/residency_fields", locals: { form: form }
     - if current_user&.is_admin?
       .c-score__item.c-score__item--publish
         .o-form-element

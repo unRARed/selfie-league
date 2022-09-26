@@ -23,30 +23,7 @@
               class: "c-label"
             = form.text_field :value, class: "c-field u-xlarge",
               placeholder: "Enter score..."
-    div(
-      data-controller="select"
-      data-select-url-value="#{titles_venues_path}"
-      data-select-param-value="venue_id"
-    )
-      .c-score__item.c-score__item--venue
-        = form.label :venue_id, "Venue",
-          class: "c-label"
-        = form.select :venue_id,
-          options_for_select(Venue.all.\
-            collect{|v| [v.name, v.id]}),
-          { prompt: " - Select Venue - "  },
-          class: "c-field u-xlarge",
-          data: { action: "change->select#change" }
-      .c-score__item.c-score__item--title
-        = form.label :title_id, "Title",
-          class: "c-label"
-        = form.select :title_id,
-          options_for_select(Title.all.\
-            collect{|t| [t.name, t.id]}),
-          { prompt: " - Select Title - "  },
-          id: nil,
-          class: "c-field u-xlarge",
-          data: { select_target: "select" }
+    = render partial: "scores/residency_fields", locals: { score: score }
     .c-score__item--control.mt4
       .c-score__control-actions
         = form.button nil, class: "c-button c-button--green"
