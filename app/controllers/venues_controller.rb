@@ -1,5 +1,5 @@
 class VenuesController < ApplicationController
-  before_action :set_venue, except: [:new, :create]
+  before_action :set_venue, except: [:new, :create, :titles]
 
   # legacy - consider removing / replacing
   def show
@@ -39,6 +39,20 @@ class VenuesController < ApplicationController
 
   def edit; end
   def update; end
+
+  def titles
+    # TODO - limit per param
+    venue = Venue.find(params[:venue_id])
+    authorize venue
+
+    @titles = venue.titles
+    puts @titles.to_s
+    @target = params[:target]
+
+    respond_to do |format|
+      format.turbo_stream
+    end
+  end
 
 private
 

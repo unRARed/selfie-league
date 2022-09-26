@@ -11,6 +11,10 @@ class VenuePolicy < ApplicationPolicy
     user.present?
   end
 
+  def titles?
+    true
+  end
+
   class Scope < Scope
     # NOTE: Be explicit about which records you allow access to!
     # def resolve
