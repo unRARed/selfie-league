@@ -9,19 +9,15 @@ export default class extends Controller {
   static values = { url: String, param: String }
 
   connect() {
-    console.log('select connected')
     if (this.selectTarget.id !== "") { return; }
 
     this.selectTarget.id = Math.random().toString(36)
   }
 
   change(event) {
-    console.log('select changed')
     let params = new URLSearchParams()
     params.append(this.paramValue, event.target.selectedOptions[0].value)
     params.append("target", this.selectTarget.id)
-
-    console.log(params)
 
     get(`${this.urlValue}?${params}`, {
       responseKind: "turbo-stream"
