@@ -15,7 +15,7 @@ window.document.addEventListener('turbo:load', () => {
   let isSecureOrigin = location.protocol === 'https:' ||
     location.host === 'localhost';
 
-  console.log(location.host);
+  // console.log(location.host);
   if (!isSecureOrigin) {
     alert('getUserMedia() must be run from a secure origin: HTTPS or localhost.' +
       '\n\nChanging protocol to HTTPS');
@@ -61,8 +61,8 @@ window.document.addEventListener('turbo:load', () => {
   //   .then(getStream);
 
   function countDown() {
-    console.log("countDown called");
-    console.log(count);
+    // console.log("countDown called");
+    // console.log(count);
     if (count < 1) {
       count = 3;
       countIndicator.classList.add("u-hidden");
