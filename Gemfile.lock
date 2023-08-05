@@ -1,12 +1,4 @@
 GIT
-  remote: https://github.com/faker-ruby/faker.git
-  revision: a89b54cfd5426b4e25f9eee0554e21034165a1d5
-  branch: master
-  specs:
-    faker (2.23.0)
-      i18n (>= 1.8.11, < 2)
-
-GIT
   remote: https://github.com/heartcombo/devise.git
   revision: 6d32d2447cc0f3739d9732246b5a5bde98d9e032
   branch: main
@@ -199,6 +191,8 @@ GEM
     factory_bot_rails (6.2.0)
       factory_bot (~> 6.2.0)
       railties (>= 5.0.0)
+    faker (2.23.0)
+      i18n (>= 1.8.11, < 2)
     ffi (1.15.5)
     globalid (1.0.0)
       activesupport (>= 5.0)
@@ -273,6 +267,8 @@ GEM
     nokogiri (1.13.8-aarch64-linux)
       racc (~> 1.4)
     nokogiri (1.13.8-arm64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.13.8-x86_64-linux)
       racc (~> 1.4)
     orm_adapter (0.5.0)
     pagy (5.10.1)
@@ -409,6 +405,7 @@ PLATFORMS
   aarch64-linux
   arm64-darwin-21
   ruby
+  x86_64-linux
 
 DEPENDENCIES
   active_storage_base64
@@ -422,7 +419,7 @@ DEPENDENCIES
   devise!
   dockerfile-rails (>= 1.0.0)
   factory_bot_rails
-  faker!
+  faker
   image_processing (~> 1.2)
   inline_svg
   jbuilder
