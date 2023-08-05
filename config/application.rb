@@ -49,7 +49,10 @@ module CurrentHighScore
 
     config.active_storage.resolve_model_to_route = :rails_storage_proxy
 
-    config.middleware.insert_after ActionDispatch::Static, Rack::Deflater
+    config.active_job.queue_adapter = :sidekiq
+
+    # GZip all responses
+    config.middleware.use Rack::Deflater
 
     # Per "direct :cdn_image" in config/routes.rb
     config.asset_host =
