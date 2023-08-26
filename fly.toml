@@ -6,28 +6,23 @@
 app = "selfieleague"
 primary_region = "sea"
 console_command = "/rails/bin/rails console"
+kill_signal = "SIGINT"
+kill_timeout = 5
+swap_size_mb = 256
 
-[http_service]
-  internal_port = 3000
-  force_https = true
-  auto_stop_machines = true
-  auto_start_machines = true
-  min_machines_running = 1
-  processes = ["app"]
-
-[[statics]]
-  guest_path = "/rails/public"
-  url_prefix = "/"
+[build]
+  [build.args]
+    BUNDLER_VERSION = "2.3.7"
+    NODE_VERSION = "18.17.0"
+    RUBY_VERSION = "3.1.2"
+    YARN_VERSION = "1"
 
 [deploy]
   release_command = "./bin/rails db:prepare"
 
-[processes]
-  app = "./bin/rails server"
-  sidekiq = "bundle exec sidekiq"
-
 [env]
   LOG_LEVEL = "warn"
+  LANG = "en_US.UTF-8"
   ASSET_HOST = "https://d210gwkmdl60pa.cloudfront.net"
   AWS_S3_BUCKET = "selfieleague"
   SELFIE_LEAGUE_API_TOKEN = "68DxN1G%ktTj#g6E!n1ma3Bs"
@@ -39,3 +34,35 @@ console_command = "/rails/bin/rails console"
   SMTP_HOST = "smtp.mailgun.org"
   SMTP_PORT = "587"
   AWS_S3_REGION = "us-west-2"
+  RAILS_MAX_THREADS = "2"
+  WEB_CONCURRENCY = "1"
+
+[experimental]
+  allowed_public_ports = []
+  auto_rollback = true
+
+[processes]
+  web = "bundle exec puma -C config/puma.rb"
+  # TODO: worker = "bundle exec sidekiq"
+
+[http_service]
+  processes = ["web"]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 1
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "60s"
+    method = "GET"
+    timeout = "10s"
+    path = "/"
+
+[[statics]]
+  guest_path = "/app/public"
+  url_prefix = "/"
