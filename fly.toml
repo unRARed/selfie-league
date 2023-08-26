@@ -42,7 +42,7 @@ swap_size_mb = 256
   auto_rollback = true
 
 [processes]
-  app = "bundle exec puma -C config/puma.rb"
+  app = "./bin/rails server"
   sidekiq = "bundle exec sidekiq"
 
 [http_service]
@@ -64,5 +64,5 @@ swap_size_mb = 256
     path = "/"
 
 [[statics]]
-  guest_path = "/app/public"
+  guest_path = "/rails/public"
   url_prefix = "/"
