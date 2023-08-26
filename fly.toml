@@ -42,11 +42,11 @@ swap_size_mb = 256
   auto_rollback = true
 
 [processes]
-  web = "bundle exec puma -C config/puma.rb"
-  # TODO: worker = "bundle exec sidekiq"
+  app = "bundle exec puma -C config/puma.rb"
+  sidekiq = "bundle exec sidekiq"
 
 [http_service]
-  processes = ["web"]
+  processes = ["app"]
   internal_port = 3000
   force_https = true
   auto_stop_machines = true
