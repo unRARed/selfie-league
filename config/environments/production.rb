@@ -4,7 +4,7 @@ Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
   config.x.host = "selfieleague.com"
   config.hosts << config.x.host
-  confix.hosts << "selfieleague.fly.dev"
+  config.hosts << "selfieleague.fly.dev"
   config.x.protocol = "https://"
   url_options = { host: config.x.host, protocol: config.x.protocol }
   Rails.application.routes.default_url_options[:host] = config.x.host
