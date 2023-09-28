@@ -30,8 +30,6 @@ module CurrentHighScore
     config.active_record.yaml_column_permitted_classes =
       [ActiveSupport::HashWithIndifferentAccess]
 
-    config.force_ssl = true
-
     config.exceptions_app = self.routes
 
     # Configuration for the application, engines, and railties goes here.

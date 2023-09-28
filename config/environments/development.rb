@@ -13,7 +13,7 @@ Rails.application.configure do
 
   config.x.host = "localhost:3000"
   config.hosts << config.x.host
-  config.x.protocol = "https://"
+  config.x.protocol = "http://"
   url_options = { host: config.x.host, protocol: config.x.protocol }
   Rails.application.routes.default_url_options[:host] = config.x.host
   Rails.application.routes.
@@ -88,6 +88,6 @@ Rails.application.configure do
   # Uncomment if you wish to allow Action Cable access from any origin.
   # config.action_cable.disable_request_forgery_protection = true
   config.action_cable.allowed_request_origins = [
-    "https://#{config.x.host}"
+    "http://#{config.x.host}"
   ]
 end
