@@ -23,13 +23,13 @@ default: &default
 
 development:
   <<: *default
-  database: current_high_score_development
+  database: selfieleague_development
 
   # The specified database role being used to connect to postgres.
   # To create additional roles in postgres see `$ createuser --help`.
   # When left blank, postgres will use the default role. This is
   # the same name as the operating system user running Rails.
-  #username: current_high_score
+  #username: selfieleague
 
   # The password associated with the postgres role (username).
   #password:
@@ -58,11 +58,11 @@ development:
 
 native_dev:
   <<: *default
-  database: current_high_score_development
+  database: selfieleague_development
 
 test:
   <<: *default
-  database: current_high_score_test
+  database: selfieleague_test
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
@@ -86,6 +86,6 @@ test:
 #
 production:
   <<: *default
-  database: current_high_score_production
-  username: current_high_score
-  password: <%= ENV["CURRENT_HIGH_SCORE_DATABASE_PASSWORD"] %>
+  database: selfieleague_production
+  username: selfieleague
+  password: <%= ENV["SELFIELEAGUE_DATABASE_PASSWORD"] %>
