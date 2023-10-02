@@ -3,8 +3,9 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
   config.x.host = "selfieleague.com"
-  config.x.host = "www.selfieleague.com"
   config.hosts << config.x.host
+  # other allowed hosts
+  config.hosts << "www.selfieleague.com"
   config.hosts << "selfieleague.fly.dev"
   config.x.protocol = "https://"
   url_options = { host: config.x.host, protocol: config.x.protocol }
