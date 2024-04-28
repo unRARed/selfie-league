@@ -3,10 +3,12 @@ Selfie League
 
 The original Selfie League: a high-score tracker for pinball leagues built
 around **Velma**, a simple ESP32-CAM IoT device (firmware in the companion
-[`velma`](https://github.com/unRARed/velma) repo) wired into a pinball
-machine's coin door. Each Velma snaps a photo of the backglass/DMD roughly
-once a minute and submits it to this Rails app as "evidence" of the current
-high score, identified by the device's MAC address.
+[`velma`](https://github.com/unRARed/velma) repo). Each Velma taps into
+whatever 5v (or 12v, stepped down to 5v) power it can find inside the
+machine and mounts on the playfield with a view of the backglass/DMD. It
+snaps a photo roughly once a minute and submits it to this Rails app as
+"evidence" of the current high score, identified by the device's MAC
+address.
 
 Scores are curated from that photo evidence, credited to a player, and
 published to a leaderboard per machine/venue — no manual score entry, no
